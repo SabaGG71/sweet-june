@@ -1,0 +1,49 @@
+// The hero slideshow, in play order (Saba, 2026-12-08). Only Sweet June's own
+// photos. Captions say only what the photo shows, as recorded in the photo
+// research manifest: no invented venues, cities or dates.
+// focus = object-position (0..1 from the top left), kept for every frame size.
+export type HeroSlide = {
+  src: string
+  alt: string
+  caption: string
+  focus: readonly [number, number]
+}
+
+export const heroSlides: HeroSlide[] = [
+  {
+    src: "/photos/hero/alexis-and-zach-behind-the-sweet-june-coffee-cart.webp",
+    alt: "Alexis and Zach of Sweet June Coffee smiling behind their espresso cart on a sunny terrace with palm trees",
+    caption: "Alexis and Zach, owners and baristas",
+    focus: [0.5, 0.5],
+  },
+  {
+    src: "/photos/hero/sweet-june-coffee-cart-at-a-bridal-shower.webp",
+    alt: "The Sweet June coffee cart with gold letters, fresh flowers and a custom menu at a bridal shower",
+    caption: "Bridal shower",
+    focus: [0.5, 0.6],
+  },
+  {
+    src: "/photos/hero/sweet-june-espresso-bar-at-a-garden-party.webp",
+    alt: "View over the Sweet June espresso bar onto a garden party with white tables and a pink balloon arch",
+    caption: "Garden party",
+    focus: [0.5, 0.5],
+  },
+  {
+    src: "/photos/hero/sweet-june-coffee-cart-at-a-vuori-store-pop-up.webp",
+    alt: "The Sweet June coffee cart with a Vuori front panel inside a Vuori store",
+    caption: "Brand pop-up at Vuori",
+    focus: [0.5, 0.5],
+  },
+  {
+    src: "/photos/hero/sweet-june-coffee-cart-at-a-rooftop-event.webp",
+    alt: "The Sweet June coffee cart with raised letters on a sunny rooftop deck with a city skyline behind",
+    caption: "Rooftop event",
+    focus: [0.5, 0.55],
+  },
+  {
+    src: "/photos/hero/two-sweet-june-coffee-carts-at-a-resort-event.webp",
+    alt: "Two Sweet June coffee carts joined into one long espresso bar in a resort courtyard",
+    caption: "Two carts, one long bar",
+    focus: [0.5, 0.4],
+  },
+]

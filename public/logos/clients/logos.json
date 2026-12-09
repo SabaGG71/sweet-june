@@ -1,0 +1,68 @@
+[
+  {
+    "name": "RYZE Mushroom Coffee",
+    "src": "/logos/clients/ryze.png",
+    "width": 322,
+    "height": 72
+  },
+  {
+    "name": "Reddit",
+    "src": "/logos/clients/reddit.png",
+    "width": 464,
+    "height": 160
+  },
+  {
+    "name": "Disney",
+    "src": "/logos/clients/disney.png",
+    "width": 381,
+    "height": 160
+  },
+  {
+    "name": "General Motors",
+    "src": "/logos/clients/general-motors.png",
+    "width": 599,
+    "height": 160
+  },
+  {
+    "name": "Sweet James",
+    "src": "/logos/clients/sweet-james.png",
+    "width": 396,
+    "height": 122
+  },
+  {
+    "name": "Snapdragon",
+    "src": "/logos/clients/snapdragon.png",
+    "width": 850,
+    "height": 160
+  },
+  {
+    "name": "SDG&E",
+    "src": "/logos/clients/sdge.png",
+    "width": 592,
+    "height": 160
+  },
+  {
+    "name": "Madewell",
+    "src": "/logos/clients/madewell.png",
+    "width": 677,
+    "height": 160
+  },
+  {
+    "name": "Vuori",
+    "src": "/logos/clients/vuori.png",
+    "width": 314,
+    "height": 73
+  },
+  {
+    "name": "Aston Martin",
+    "src": "/logos/clients/aston-martin.png",
+    "width": 405,
+    "height": 160
+  },
+  {
+    "name": "Health Net",
+    "src": "/logos/clients/health-net.png",
+    "width": 572,
+    "height": 122
+  }
+]

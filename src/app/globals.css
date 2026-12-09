@@ -7,9 +7,25 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-sans);
+  --font-sans: var(--font-general), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-gambarino), ui-serif, Georgia, serif;
+  --font-heading: var(--font-gambarino), ui-serif, Georgia, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-milk: var(--milk);
+  --color-sage: var(--sage);
+  --color-sage-soft: var(--sage-soft);
+  --color-sage-mist: var(--sage-mist);
+  --color-sage-deep: var(--sage-deep);
+  --color-sage-ink: var(--sage-ink);
+  --color-honey: var(--honey);
+  --color-honey-soft: var(--honey-soft);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-line: var(--line);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -48,73 +64,59 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/* Sweet June Coffee Co. Light and warm like their cart: milk paper, cream
+   cabinet, natural wood, the sage of their logo and the honey-gold of the
+   letters on the cart. Links, buttons and nav use deep sage (house rule 2:
+   no black or grey links; rule 14: one button colour, never red). Swap the
+   values here when the client's new brand kit arrives. */
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-}
+  --paper: #f7f3ea;
+  --paper-2: #efe8da;
+  --milk: #fffdf8;
+  --sage: #9c9e80;
+  --sage-soft: #e5e6d8;
+  --sage-mist: #eef0e6;
+  --sage-deep: #56603f;
+  --sage-ink: #3f472d;
+  --honey: #c59b56;
+  --honey-soft: #f1e2c1;
+  --ink: #2c3026;
+  --ink-2: #4d5243;
+  --ink-3: #74786a;
+  --line: #ddd6c6;
 
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: var(--milk);
+  --card-foreground: var(--ink);
+  --popover: var(--milk);
+  --popover-foreground: var(--ink);
+  --primary: var(--sage-deep);
+  --primary-foreground: #ffffff;
+  --secondary: var(--sage-soft);
+  --secondary-foreground: var(--sage-ink);
+  --muted: var(--paper-2);
+  --muted-foreground: var(--ink-2);
+  --accent: var(--sage-mist);
+  --accent-foreground: var(--sage-ink);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: var(--line);
+  --input: var(--line);
+  --ring: var(--sage-deep);
+  --chart-1: var(--sage);
+  --chart-2: var(--sage-deep);
+  --chart-3: var(--honey);
+  --chart-4: var(--ink-2);
+  --chart-5: var(--ink-3);
+  --radius: 0.75rem;
+  --sidebar: var(--milk);
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--sage-deep);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: var(--sage-mist);
+  --sidebar-accent-foreground: var(--sage-ink);
+  --sidebar-border: var(--line);
+  --sidebar-ring: var(--sage-deep);
 }
 
 @layer base {
@@ -130,4 +132,401 @@
   html {
     @apply font-sans;
   }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@layer components {
+  /* The tagline ribbon under the hero: two identical rows slide left forever. */
+  .sweet-ribbon {
+    animation: sweet-ribbon 60s linear infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sweet-ribbon {
+      animation: none;
+    }
+  }
+}
+
+@keyframes sweet-ribbon {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* hero slideshow: the progress line under the photo, and the caption easing in */
+@layer components {
+  .sj-progress {
+    animation-name: sj-progress;
+    animation-timing-function: linear;
+    animation-fill-mode: forwards;
+  }
+  .sj-caption-in {
+    animation: sj-caption-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .sj-marquee {
+    animation: sj-marquee 55s linear infinite;
+  }
+  .sj-marquee:hover {
+    animation-play-state: paused;
+  }
+  .sj-marquee-mask {
+    mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sj-caption-in {
+      animation: none;
+    }
+    .sj-marquee {
+      animation: none;
+      width: auto;
+      flex-wrap: wrap;
+      justify-content: center;
+      row-gap: 0.5rem;
+    }
+    .sj-marquee > [data-copy="1"] {
+      display: none;
+    }
+    .sj-marquee-mask {
+      mask-image: none;
+    }
+  }
+}
+
+@keyframes sj-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes sj-caption-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.45em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes sj-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Glass (Saba, 2026-12-08): frosted milk over whatever passes behind it, with
+   a light rim that is brightest at the top left, like a pane catching the
+   light. Needs a photo or moving page behind it to show; on plain paper it
+   is only a paler patch. --glass-tint and --glass-blur tune it per use. */
+@layer components {
+  .sj-glass {
+    position: relative;
+    isolation: isolate;
+    background-color: rgb(255 253 248 / var(--glass-tint, 0.42));
+    background-image: linear-gradient(
+      150deg,
+      rgb(255 255 255 / 0.42),
+      rgb(255 255 255 / 0.08) 36%,
+      rgb(255 255 255 / 0) 64%,
+      rgb(255 255 255 / 0.16)
+    );
+    -webkit-backdrop-filter: blur(var(--glass-blur, 16px)) saturate(1.6);
+    backdrop-filter: blur(var(--glass-blur, 16px)) saturate(1.6);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.7),
+      inset 0 -1px 0 rgb(255 255 255 / 0.16),
+      0 1px 2px rgb(44 48 38 / 0.06),
+      0 22px 44px -24px rgb(44 48 38 / 0.42);
+  }
+  .sj-glass::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      160deg,
+      rgb(255 255 255 / 0.95),
+      rgb(255 255 255 / 0.3) 28%,
+      rgb(255 255 255 / 0.06) 62%,
+      rgb(255 255 255 / 0.55)
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+    pointer-events: none;
+  }
+  /* the header once the page moves under it: a full-width pane, lit along its lower edge */
+  .sj-glass-bar {
+    background-color: rgb(247 243 234 / 0.58);
+    -webkit-backdrop-filter: blur(22px) saturate(1.7);
+    backdrop-filter: blur(22px) saturate(1.7);
+    box-shadow:
+      inset 0 -1px 0 rgb(255 255 255 / 0.6),
+      0 1px 0 rgb(63 71 45 / 0.08),
+      0 14px 34px -24px rgb(44 48 38 / 0.4);
+  }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .sj-glass {
+      background-color: rgb(255 253 248 / 0.9);
+    }
+    .sj-glass-bar {
+      background-color: rgb(247 243 234 / 0.96);
+    }
+  }
+}
+
+/* reviews: the honey ring drawn round the chosen line, the review easing in,
+   and the honey line under the words the sign quotes */
+@layer components {
+  .sj-ring {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: sj-ring-draw 0.8s cubic-bezier(0.55, 0.05, 0.25, 1) 0.05s forwards;
+  }
+  .sj-review-in {
+    animation: sj-review-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .sj-quoted {
+    background-image: linear-gradient(var(--color-honey), var(--color-honey));
+    background-repeat: no-repeat;
+    background-position: 0 92%;
+    background-size: 100% 0.08em;
+  }
+  .sj-quoted-in {
+    animation: sj-quoted 0.9s cubic-bezier(0.55, 0.05, 0.25, 1) 0.3s both;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sj-ring {
+      stroke-dashoffset: 0;
+      animation: none;
+    }
+    .sj-review-in,
+    .sj-quoted-in {
+      animation: none;
+    }
+  }
+}
+
+@keyframes sj-ring-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes sj-review-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.6rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes sj-quoted {
+  from {
+    background-size: 0% 0.08em;
+  }
+  to {
+    background-size: 100% 0.08em;
+  }
+}
+
+/* Why Sweet June: their photos stand in the sentence like words (a tile is
+   sized in em, so it follows the type at every size) and open whole in a
+   plain view over the softened page. */
+@layer components {
+  .sj-tile {
+    position: relative;
+    /* inline-flex, not inline-block: Safari puts an empty button's baseline
+       at its middle, which dropped every tile half a tile lower there */
+    display: inline-flex;
+    height: 0.96em;
+    width: 1.74em;
+    vertical-align: -0.12em;
+    overflow: hidden;
+    border-radius: 0.2em;
+    background-color: var(--color-paper-2);
+    box-shadow: 0 0 0 1px rgb(63 71 45 / 0.08);
+    cursor: zoom-in;
+    outline: none;
+    transition:
+      transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .sj-tile:hover {
+    transform: translateY(-0.03em) scale(1.06);
+    box-shadow:
+      0 0 0 1px rgb(63 71 45 / 0.1),
+      0 12px 22px -12px rgb(44 48 38 / 0.5);
+  }
+  .sj-tile:focus-visible {
+    /* the transparent outline shows as a ring in Windows high contrast,
+       where box-shadow is dropped */
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+    box-shadow:
+      0 0 0 2px var(--color-paper),
+      0 0 0 4px var(--color-sage-deep);
+  }
+  .sj-photo-dialog {
+    margin: auto;
+    padding: 0;
+    border: 0;
+    max-width: none;
+    max-height: none;
+    overflow: visible;
+    background: transparent;
+  }
+  .sj-photo-dialog::backdrop {
+    background-color: rgb(247 243 234 / 0.8);
+    -webkit-backdrop-filter: blur(10px) saturate(1.2);
+    backdrop-filter: blur(10px) saturate(1.2);
+  }
+  .sj-photo-dialog[open]::backdrop {
+    animation: sj-fade-in 0.28s ease-out;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sj-tile,
+    .sj-tile:hover {
+      transform: none;
+      transition: none;
+    }
+    .sj-photo-dialog[open]::backdrop {
+      animation: none;
+    }
+  }
+}
+
+@keyframes sj-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* How it works: three engraved plates on one honey line (across under the
+   plates on desktop, down beside them on phones), and the section's one
+   play-once motion: each plate is drawn in from the left and the line runs
+   on to the next (plate-track.tsx sets data-state; "still" is the default,
+   so without JS, or with less motion, everything is simply there). */
+@layer components {
+  .sj-track {
+    --plate-w: min(42vw, 13rem);
+    --step-gap: 2.5rem;
+  }
+  .sj-shelf {
+    position: absolute;
+    z-index: 0;
+    left: calc(var(--plate-w) / 2);
+    top: calc(var(--plate-w) * 0.7 + 0.7rem);
+    bottom: calc(0.7rem - var(--step-gap));
+    width: 2px;
+    translate: -50% 0;
+    background-color: var(--color-line);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .sj-shelf.is-last {
+    display: none;
+  }
+  .sj-shelf > span {
+    position: absolute;
+    inset: 0;
+    background-color: var(--color-honey);
+    transform-origin: top;
+  }
+  .sj-track:is([data-state="armed"], [data-state="play"]) .sj-plate {
+    -webkit-mask-image: linear-gradient(90deg, #000 44%, transparent 56%);
+    mask-image: linear-gradient(90deg, #000 44%, transparent 56%);
+    -webkit-mask-size: 300% 100%;
+    mask-size: 300% 100%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+  }
+  .sj-track[data-state="armed"] .sj-plate {
+    -webkit-mask-position: 100% 0;
+    mask-position: 100% 0;
+  }
+  .sj-track[data-state="armed"] .sj-shelf > span {
+    transform: scale(1, 0);
+  }
+  .sj-track[data-state="play"] .sj-plate {
+    -webkit-mask-position: 0% 0;
+    mask-position: 0% 0;
+    transition:
+      -webkit-mask-position 1.3s cubic-bezier(0.45, 0, 0.25, 1) var(--d, 0s),
+      mask-position 1.3s cubic-bezier(0.45, 0, 0.25, 1) var(--d, 0s);
+  }
+  .sj-track[data-state="play"] .sj-shelf > span {
+    transition: transform 0.8s cubic-bezier(0.55, 0, 0.45, 1) var(--l, 0s);
+  }
+  @media (min-width: 1024px) {
+    .sj-track {
+      --step-gap: 3rem;
+    }
+    /* under the plate, and on across the gap to the next one */
+    .sj-shelf,
+    .sj-shelf.is-last {
+      display: block;
+      left: 0;
+      top: calc(70cqw + 0.4rem);
+      bottom: auto;
+      width: calc(100% + var(--step-gap));
+      height: 2px;
+      translate: 0 0;
+    }
+    .sj-shelf.is-last {
+      width: 100%;
+    }
+    .sj-shelf > span {
+      transform-origin: left;
+    }
+    .sj-track[data-state="armed"] .sj-shelf > span {
+      transform: scale(0, 1);
+    }
+  }
+  @media (min-width: 1280px) {
+    .sj-track {
+      --step-gap: 4rem;
+    }
+  }
+}
+
+/* Our catering services: with less motion the chosen service's photo and
+   thread change at once, without the fade, the settle or the drawing */
+@media (prefers-reduced-motion: reduce) {
+  .sj-services *,
+  .sj-services *::before {
+    transition: none !important;
+  }
+}
+
+/* Where we serve: Leaflet's own credit line in the brand's link colour on
+   paper. leaflet.css is unlayered, so this is too; the id outranks it. */
+#where-we-serve .leaflet-control-attribution {
+  background: rgb(247 243 234 / 0.85);
+  color: var(--ink-2);
+}
+#where-we-serve .leaflet-control-attribution a {
+  color: var(--sage-deep);
 }

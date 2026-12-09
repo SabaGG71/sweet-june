@@ -1,0 +1,422 @@
+"use client"
+
+import "leaflet/dist/leaflet.css"
+import type * as Leaflet from "leaflet"
+import { Fragment, useCallback, useEffect, useRef, useState } from "react"
+import { cn } from "@/lib/utils"
+import { counties, feeMiles, home, losAngeles, serviceFee, type County } from "@/lib/service-area"
+
+// The map and its county list for Where we serve (lib/service-area.ts).
+// A real street map (Leaflet, keyless OpenStreetMap tiles, credited) toned
+// into Sweet June's paper and sage by an SVG filter, so their own marks carry
+// it: home in Laguna Niguel as the honeysuckle from their logo on a milk
+// badge, the 60-mile line from their FAQ as a dashed ring, and a honey dot
+// for every city they have a page for. On desktop the county list lies on
+// the map as a glass card; on phones it follows the map. Pointing at,
+// tapping or tabbing to a county flies the map to it and its cities open up
+// with their names (each a link); "All counties" shows them all again. The map
+// never takes the page's scroll, has its own zoom buttons, and loads only
+// when the section comes near.
+const SAGE_DEEP = "#56603f"
+const SAGE_INK = "#3f472d"
+const HONEY = "#c59b56"
+const M_PER_MILE = 1609.344
+
+type L = typeof Leaflet
+
+// home, every city and every county's name: the whole area in view
+const allPoints = (): [number, number][] => [
+  [home.lat, home.lng],
+  ...counties.flatMap((c) => [c.label, ...c.cities.map((x) => [x.lat, x.lng] as [number, number])]),
+]
+
+// a paper halo, so names stay readable over roads and other names
+const HALO = "0 0 2px #f7f3ea, 0 0 5px #f7f3ea, 0 0 9px #f7f3ea"
+
+// a city's honey dot, and its name (a link); where the name
+// sits round the dot is worked out after every zoom (placeNames)
+function cityIcon(Lf: L, name: string, href: string) {
+  return Lf.divIcon({
+    className: "",
+    iconSize: [14, 14],
+    iconAnchor: [7, 7],
+    html: `<div aria-hidden="true" data-on="false" data-dim="false" data-hot="false" data-show="true" class="group/pin relative size-3.5">
+      <span class="absolute inset-0 rounded-full shadow-[0_1px_3px_rgba(44,48,38,0.35)] ring-2 ring-milk transition-[scale,opacity] duration-500 group-data-[dim=true]/pin:opacity-40 group-data-[on=true]/pin:scale-[1.3] group-data-[hot=true]/pin:scale-[1.65]" style="background:${HONEY}"></span>
+      <a href="${href}" tabindex="-1" style="color:${SAGE_INK};left:18px;top:-1px" class="absolute rounded-[0.35rem] bg-milk/90 px-1.5 py-[3px] text-[11px] leading-none font-semibold whitespace-nowrap shadow-[0_1px_6px_-2px_rgba(44,48,38,0.35)] transition-opacity duration-300 group-data-[dim=true]/pin:opacity-45 group-data-[show=false]/pin:pointer-events-none group-data-[show=false]/pin:opacity-0 group-data-[hot=true]/pin:opacity-100">${name}</a>
+    </div>`,
+  })
+}
+
+type Pin = { county: string; el: HTMLElement; name: HTMLElement; at: [number, number] }
+type Rect = { x: number; y: number; w: number; h: number }
+const hits = (a: Rect, b: Rect) => a.x < b.x + b.w + 3 && b.x < a.x + a.w + 3 && a.y < b.y + b.h + 2 && b.y < a.y + a.h + 2
+
+export function ServiceArea() {
+  const mapEl = useRef<HTMLDivElement>(null)
+  const panel = useRef<HTMLDivElement>(null)
+  const map = useRef<Leaflet.Map | null>(null)
+  const lib = useRef<L | null>(null)
+  const pins = useRef(new Map<string, Pin>()) // city href -> its pin
+  const names = useRef(new Map<string, HTMLElement>()) // county id -> its name on the map
+  const fixed = useRef<HTMLElement[]>([]) // the home badge and the ring's name: city names keep clear
+  const chosen = useRef<string | null>(null)
+  const hover = useRef<number | undefined>(undefined)
+  const [active, setActive] = useState<string | null>(null)
+  const [ready, setReady] = useState(false)
+
+  const still = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  const wide = () => window.matchMedia("(min-width: 1024px)").matches
+
+  // room on the left for the glass card on desktop
+  const padding = (): Leaflet.FitBoundsOptions => {
+    const card = wide() ? (panel.current?.offsetWidth ?? 0) + 48 : 28
+    return { paddingTopLeft: [card, 36], paddingBottomRight: [36, 36] }
+  }
+
+  // every city's name goes right of its dot, else left, above or below,
+  // wherever it clears the other dots and names, the county names, the home
+  // badge and the card; with no room it waits for a closer zoom. The chosen
+  // county's cities go first.
+  const placeNames = useCallback(() => {
+    const m = map.current
+    if (!m) return
+    const box = m.getContainer().getBoundingClientRect()
+    const rel = (el: Element): Rect => {
+      const r = el.getBoundingClientRect()
+      return { x: r.left - box.left, y: r.top - box.top, w: r.width, h: r.height }
+    }
+    const taken: Rect[] = [...fixed.current.map(rel), ...[...names.current.values()].map(rel)]
+    if (wide() && panel.current) taken.push(rel(panel.current))
+    const list = [...pins.current.values()]
+    for (const pin of list) {
+      const p = m.latLngToContainerPoint(pin.at)
+      taken.push({ x: p.x - 8, y: p.y - 8, w: 16, h: 16 })
+    }
+    list.sort((a, b) => Number(b.county === chosen.current) - Number(a.county === chosen.current))
+    for (const pin of list) {
+      const p = m.latLngToContainerPoint(pin.at)
+      const w = pin.name.offsetWidth
+      const h = pin.name.offsetHeight
+      const spots: [number, number][] = [
+        [11, -h / 2],
+        [-11 - w, -h / 2],
+        [-w / 2, -11 - h],
+        [-w / 2, 11],
+      ]
+      const spot = spots.find(([dx, dy]) => !taken.some((t) => hits(t, { x: p.x + dx, y: p.y + dy, w, h })))
+      if (spot) {
+        taken.push({ x: p.x + spot[0], y: p.y + spot[1], w, h })
+        pin.name.style.left = `${7 + spot[0]}px`
+        pin.name.style.top = `${7 + spot[1]}px`
+      }
+      pin.el.dataset.show = String(Boolean(spot))
+    }
+  }, [])
+
+  // load Leaflet and draw the map once the section is near
+  useEffect(() => {
+    const el = mapEl.current
+    const pinMap = pins.current
+    const nameMap = names.current
+    if (!el) return
+    let cancelled = false
+    const near = new IntersectionObserver(
+      async (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return
+        near.disconnect()
+        const mod = await import("leaflet")
+        const Lf = ((mod as unknown as { default?: L }).default ?? mod) as L
+        if (cancelled || map.current) return
+        lib.current = Lf
+
+        const m = Lf.map(el, {
+          zoomControl: false,
+          scrollWheelZoom: false,
+          zoomSnap: 0.25,
+          zoomDelta: 0.5,
+          maxZoom: 13,
+          attributionControl: true,
+        })
+        // a view first, so layers draw at once
+        m.fitBounds(Lf.latLngBounds(allPoints()), padding())
+        m.options.minZoom = Math.max(6, m.getZoom() - 1)
+        m.attributionControl.setPrefix(false)
+
+        Lf.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+          maxZoom: 19,
+        }).addTo(m)
+        const tiles = m.getPane("tilePane")
+        if (tiles) tiles.style.filter = "url(#sj-map-tone)"
+
+        // the counties' names, written on the map near their cities (Saba
+        // turned down tinted county areas: "I didn't like the division")
+        const nameIcon = (text: string, extra = "") =>
+          Lf.divIcon({
+            className: "",
+            iconSize: [0, 0],
+            html: `<span aria-hidden="true" class="absolute block w-max max-w-[9.5rem] -translate-x-1/2 -translate-y-1/2 text-center font-display text-[15px] leading-[1.05] tracking-[0.1em] uppercase ${extra}" style="color:${SAGE_DEEP};text-shadow:${HALO}">${text}</span>`,
+          })
+        const la = Lf.marker(losAngeles.label, {
+          interactive: false,
+          keyboard: false,
+          icon: nameIcon(losAngeles.name, "opacity-55"),
+        }).addTo(m)
+        for (const county of counties) {
+          const label = Lf.marker(county.label, {
+            keyboard: false,
+            icon: nameIcon(county.name, "cursor-pointer opacity-85 transition-opacity duration-500 data-[dim=true]:opacity-35"),
+          })
+            .on("click", () => setActive(county.id))
+            .addTo(m)
+          const labelEl = label.getElement()?.firstElementChild as HTMLElement | null
+          if (labelEl) nameMap.set(county.id, labelEl)
+        }
+        const laEl = la.getElement()?.firstElementChild as HTMLElement | null
+
+        // the 60-mile line from their FAQ, its name on its east side (always in view)
+        Lf.circle([home.lat, home.lng], {
+          radius: feeMiles * M_PER_MILE,
+          color: SAGE_DEEP,
+          weight: 1.5,
+          opacity: 0.55,
+          dashArray: "2 7",
+          lineCap: "round",
+          fill: false,
+          interactive: false,
+        }).addTo(m)
+        const ring = Lf.marker([home.lat, home.lng + (feeMiles * M_PER_MILE) / (111_320 * Math.cos((home.lat * Math.PI) / 180))], {
+          interactive: false,
+          keyboard: false,
+          icon: Lf.divIcon({
+            className: "",
+            iconSize: [0, 0],
+            html: `<span aria-hidden="true" class="absolute -translate-x-1/2 -translate-y-1/2 rounded-[0.4rem] bg-paper px-2 py-[3px] text-[10px] leading-none font-semibold tracking-[0.16em] whitespace-nowrap uppercase" style="color:${SAGE_DEEP}">${feeMiles} miles</span>`,
+          }),
+        }).addTo(m)
+
+        // home: the honeysuckle from their logo, as is, on a milk badge
+        const homeMarker = Lf.marker([home.lat, home.lng], {
+          keyboard: false,
+          interactive: false,
+          zIndexOffset: 1000,
+          icon: Lf.divIcon({
+            className: "",
+            iconSize: [64, 64],
+            iconAnchor: [32, 32],
+            html: `<div aria-hidden="true" class="relative size-[64px]">
+              <span class="absolute inset-0 rounded-full bg-milk shadow-[0_6px_18px_-6px_rgba(44,48,38,0.5)] ring-1 ring-line"></span>
+              <img src="/brand/sweet-june-honeysuckle.png" alt="" style="position:absolute;left:3px;top:2px;width:58px;height:58px;max-width:none" />
+              <span class="absolute top-full left-1/2 mt-1.5 -translate-x-1/2 rounded-[0.4rem] bg-sage-deep px-2 py-[3px] text-[11px] leading-none font-semibold whitespace-nowrap text-milk shadow-[0_2px_8px_-3px_rgba(44,48,38,0.4)]">Home, ${home.name}</span>
+            </div>`,
+          }),
+        }).addTo(m)
+
+        for (const county of counties) {
+          for (const c of county.cities) {
+            const marker = Lf.marker([c.lat, c.lng], { keyboard: false, icon: cityIcon(Lf, c.name, c.href) }).addTo(m)
+            const pin = marker.getElement()?.firstElementChild as HTMLElement | null
+            const name = pin?.querySelector("a")
+            if (pin && name) pinMap.set(c.href, { county: county.id, el: pin, name, at: [c.lat, c.lng] })
+          }
+        }
+
+        const homeEl = homeMarker.getElement()?.firstElementChild as HTMLElement | null
+        fixed.current = [homeEl, ...(homeEl ? [...homeEl.children] : []), ring.getElement()?.firstElementChild, laEl].filter(
+          (x): x is HTMLElement => x instanceof HTMLElement,
+        )
+        m.on("zoomend moveend", placeNames)
+        map.current = m
+        placeNames()
+        setReady(true)
+      },
+      { rootMargin: "700px 0px" },
+    )
+    near.observe(el)
+    const onResize = () => placeNames()
+    window.addEventListener("resize", onResize)
+    return () => {
+      cancelled = true
+      near.disconnect()
+      window.removeEventListener("resize", onResize)
+      window.clearTimeout(hover.current)
+      map.current?.remove()
+      map.current = null
+      pinMap.clear()
+      nameMap.clear()
+    }
+    // padding reads the card's size when it runs
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [placeNames])
+
+  // the chosen county: its cities and name stay, the rest fade, and the map
+  // flies to it; none chosen: the whole area in view
+  useEffect(() => {
+    const m = map.current
+    const Lf = lib.current
+    if (!m || !Lf || !ready) return
+    chosen.current = active
+    for (const { county, el } of pins.current.values()) {
+      el.dataset.on = String(county === active)
+      el.dataset.dim = String(active !== null && county !== active)
+    }
+    for (const [id, el] of names.current) el.setAttribute("data-dim", String(active !== null && id !== active))
+    const county = counties.find((c) => c.id === active)
+    const points = county ? county.cities.map((x) => [x.lat, x.lng] as [number, number]) : allPoints()
+    const bounds = Lf.latLngBounds(points)
+    const opts = { ...padding(), maxZoom: county ? 10.25 : 9 }
+    if (still()) m.fitBounds(bounds, { ...opts, animate: false })
+    else m.flyToBounds(bounds, { ...opts, duration: 1.1 })
+    // padding reads the card's size when it runs
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [active, ready])
+
+  const choose = (id: string) => {
+    window.clearTimeout(hover.current)
+    setActive(id)
+  }
+  const lean = (id: string) => {
+    window.clearTimeout(hover.current)
+    hover.current = window.setTimeout(() => setActive(id), 160)
+  }
+  const zoom = (step: 1 | -1) => {
+    if (step > 0) map.current?.zoomIn()
+    else map.current?.zoomOut()
+  }
+  const glow = (href: string, on: boolean) => {
+    const pin = pins.current.get(href)
+    if (pin) pin.el.dataset.hot = String(on)
+  }
+
+  return (
+    <div className="relative">
+      {/* tones the street map into their paper and sage; water found by its blue */}
+      <svg aria-hidden width="0" height="0" className="absolute">
+        <filter id="sj-map-tone" colorInterpolationFilters="sRGB">
+          <feColorMatrix
+            in="SourceGraphic"
+            type="matrix"
+            values="0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0 0 0 1 0"
+            result="lum"
+          />
+          <feComponentTransfer in="lum" result="land">
+            <feFuncR type="table" tableValues="0.62 0.70 0.78 0.84 0.88 0.91 0.93 0.95 0.962 0.972 0.99" />
+            <feFuncG type="table" tableValues="0.63 0.70 0.77 0.83 0.87 0.90 0.92 0.94 0.948 0.958 0.985" />
+            <feFuncB type="table" tableValues="0.55 0.62 0.69 0.75 0.80 0.84 0.87 0.89 0.912 0.925 0.965" />
+          </feComponentTransfer>
+          <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -9 0 9 0 -0.12" result="wet" />
+          <feFlood floodColor="#d6dfd6" result="water-colour" />
+          <feComposite in="water-colour" in2="wet" operator="in" result="water" />
+          <feMerge>
+            <feMergeNode in="land" />
+            <feMergeNode in="water" />
+          </feMerge>
+        </filter>
+      </svg>
+
+      <div className="relative isolate overflow-hidden rounded-[1.6rem] bg-[#f1ece0] ring-1 ring-line/70 has-[.leaflet-container:focus-visible]:ring-2 has-[.leaflet-container:focus-visible]:ring-sage-deep">
+        <div
+          ref={mapEl}
+          role="region"
+          aria-label="Map of the counties and cities Sweet June serves, around Laguna Niguel"
+          className="h-[20rem] w-full sm:h-[28rem] lg:h-[clamp(36rem,44vw,41rem)]"
+        />
+        <div className="absolute right-4 bottom-9 z-[1000] flex flex-col overflow-hidden rounded-[0.8rem] bg-milk shadow-[0_8px_20px_-10px_rgba(44,48,38,0.5)] ring-1 ring-line/70">
+          {(
+            [
+              ["Zoom in", "M8 3.5v9M3.5 8h9", 1],
+              ["Zoom out", "M3.5 8h9", -1],
+            ] as const
+          ).map(([label, d, step]) => (
+            <button
+              key={label}
+              type="button"
+              aria-label={label}
+              onClick={() => zoom(step)}
+              className="grid size-10 cursor-pointer place-items-center text-sage-ink transition-colors not-first:border-t not-first:border-line/70 hover:bg-white focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-sage-deep"
+            >
+              <svg aria-hidden viewBox="0 0 16 16" className="size-4">
+                <path d={d} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+              </svg>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* the counties: a glass card on the map on desktop, under it on phones */}
+      <div
+        ref={panel}
+        className="sj-glass mt-5 rounded-[1.25rem] px-5 py-4 [--glass-tint:0.72] lg:absolute lg:top-5 lg:left-5 lg:z-10 lg:mt-0 lg:w-[23.5rem] lg:px-6 lg:py-5"
+      >
+        <ul className="divide-y divide-line/80">
+          {counties.map((county: County) => {
+            const on = active === county.id
+            return (
+              <li
+                key={county.id}
+                onPointerEnter={(e) => e.pointerType === "mouse" && lean(county.id)}
+                onPointerLeave={() => window.clearTimeout(hover.current)}
+                onFocusCapture={(e) => (e.target as HTMLElement).matches(":focus-visible") && choose(county.id)}
+                className="py-3 first:pt-0.5 last:pb-1.5"
+              >
+                <h3>
+                  <button
+                    type="button"
+                    aria-pressed={on}
+                    onClick={() => choose(county.id)}
+                    className="flex w-full cursor-pointer items-center gap-2.5 rounded-[0.4rem] text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-deep"
+                  >
+                    <span
+                      aria-hidden
+                      className={cn(
+                        "size-2.5 shrink-0 rounded-full ring-2 transition-colors duration-300",
+                        on ? "bg-honey ring-honey/30" : "bg-sage/50 ring-transparent",
+                      )}
+                    />
+                    <span className="font-display text-[1.3rem] leading-tight text-sage-ink">{county.name}</span>
+                  </button>
+                </h3>
+                <p className="mt-1 pl-5 text-[0.88rem] leading-[1.6] text-ink-2">
+                  {county.cities.map((c, i) => (
+                    <Fragment key={c.href}>
+                      <a
+                        href={c.href}
+                        onPointerEnter={() => glow(c.href, true)}
+                        onPointerLeave={() => glow(c.href, false)}
+                        onFocus={() => glow(c.href, true)}
+                        onBlur={() => glow(c.href, false)}
+                        className="text-sage-deep underline decoration-sage/35 underline-offset-[3px] transition-colors hover:decoration-sage-deep"
+                      >
+                        {c.name}
+                      </a>
+                      {i < county.cities.length - 1 ? ", " : null}
+                    </Fragment>
+                  ))}
+                  <br />
+                  <a
+                    href={county.href}
+                    className="text-[0.82rem] font-semibold text-sage-deep underline decoration-sage/35 underline-offset-[3px] hover:decoration-sage-deep"
+                  >
+                    All of {county.name}
+                  </a>
+                </p>
+              </li>
+            )
+          })}
+        </ul>
+        <div className="mt-1.5 flex items-center justify-between gap-4 border-t border-line/80 pt-3">
+          <p className="text-[0.82rem] text-ink-2">{serviceFee}</p>
+          {active && (
+            <button
+              type="button"
+              onClick={() => setActive(null)}
+              className="shrink-0 cursor-pointer rounded-[0.3rem] text-[0.82rem] font-semibold text-sage-deep underline decoration-sage/35 underline-offset-[3px] hover:decoration-sage-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-deep"
+            >
+              All counties
+            </button>
+          )}
+        </div>
+      </div>
+    </div>
+  )
+}
