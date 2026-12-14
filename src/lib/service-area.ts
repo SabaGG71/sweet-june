@@ -16,6 +16,8 @@ export type County = {
   href: string
   /** where its name is written on the map (near its cities, not its middle) */
   label: [number, number]
+  /** the link to its own page, when "All of" + name reads wrong */
+  all?: string
   cities: City[]
 }
 
@@ -67,6 +69,7 @@ export const counties: County[] = [
     id: "inland-empire",
     name: "Inland Empire",
     href: "/inland-empire-coffee-catering",
+    all: "All of the Inland Empire",
     label: [33.72, -116.92],
     cities: [
       city("Riverside", "riverside", 33.9806, -117.3755),

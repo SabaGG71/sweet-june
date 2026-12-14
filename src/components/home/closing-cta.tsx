@@ -19,26 +19,28 @@ import { cn } from "@/lib/utils"
 // gallery's (lib/gallery.ts), here only as a backdrop, so screen readers
 // skip them. They stand still for visitors who ask for less motion, and the
 // button in the corner stops and starts them.
-const top = galleryPhotos.filter((_, i) => i % 2 === 0)
-const bottom = galleryPhotos.filter((_, i) => i % 2 === 1)
+// the gallery's first eighteen photos, nine a row, so the band stays light
+const wall = galleryPhotos.slice(0, 18)
+const top = wall.filter((_, i) => i % 2 === 0)
+const bottom = wall.filter((_, i) => i % 2 === 1)
 
 function Row({ photos, reverse, paused }: { photos: GalleryPhoto[]; reverse?: boolean; paused: boolean }) {
   return (
     <div
       className={cn(
-        "flex w-max animate-[sj-marquee_110s_linear_infinite] motion-reduce:animate-none",
+        "flex w-max animate-[sj-marquee-third_110s_linear_infinite] motion-reduce:animate-none",
         reverse && "[animation-direction:reverse]",
         paused && "[animation-play-state:paused]",
       )}
     >
-      {[0, 1].map((copy) =>
+      {[0, 1, 2].map((copy) =>
         photos.map((p) => (
           <div
             key={`${copy}-${p.id}`}
             className="relative mr-2.5 h-[10.5rem] shrink-0 overflow-hidden rounded-[0.9rem] bg-paper-2 sm:h-[13rem] lg:mr-3.5 lg:h-[16.5rem] lg:rounded-[1.1rem]"
             style={{ aspectRatio: `${p.w} / ${p.h}` }}
           >
-            <Image src={p.src} alt="" fill sizes="(min-width: 1024px) 14rem, 9rem" className="object-cover" />
+            <Image src={p.src} alt="" fill sizes="(min-width: 1024px) 22rem, (min-width: 640px) 17.5rem, 14rem" className="object-cover" />
           </div>
         )),
       )}

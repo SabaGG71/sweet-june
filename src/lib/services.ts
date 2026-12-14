@@ -11,7 +11,9 @@
 // lines are cut down from the old cards. Paid add-ons are never called
 // included: the branded cart and branded cups are FlashQuotes add-ons. No
 // service has its own page yet; link each one when its page exists.
-// Photos (scripts/images/photos.mjs, services/): manifest nos. 01, 06 and 15.
+// Photos (scripts/images/photos.mjs, services/): manifest nos. 01 and 06, and
+// the RYZE cart the client sent on 2026-12-13 (the Vuori photo it replaces
+// was also in the hero).
 // pos is the object-position in the wide frame below 1024px (3 by 2), posLg in
 // the tall frame on desktop (4 by 5).
 export type Service = {
@@ -54,9 +56,9 @@ export const services: Service[] = [
     lead: "Specialty coffee cart catering for",
     name: "Brand activations",
     text: "Coffee made to order for your customers and fans, in store or at your event. A branded cart and branded cups are add-ons.",
-    photo: "/photos/services/sweet-june-coffee-cart-wrapped-for-a-vuori-store-pop-up.webp",
-    alt: "The Sweet June coffee cart with a Vuori panel inside a Vuori store, syrup bottles on the counter and clothing shelves behind",
-    pos: "30% 40%",
-    posLg: "8% 50%",
+    photo: "/photos/services/sweet-june-coffee-cart-for-ryze-mushroom-coffee.webp",
+    alt: "The Sweet June coffee cart wrapped in an orange RYZE Mushroom Coffee panel, RYZE coffee bags on the counter and a RYZE banner beside it",
+    pos: "50% 62%",
+    posLg: "50% 50%",
   },
 ]

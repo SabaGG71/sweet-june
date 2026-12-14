@@ -36,7 +36,7 @@ export function FaqList() {
                 aria-expanded={on}
                 aria-controls={a}
                 onClick={() => setOpen(on ? -1 : i)}
-                className="group/faq flex w-full cursor-pointer items-center justify-between gap-5 rounded-[1.3rem] px-5 py-4 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-deep sm:px-6 lg:px-7 lg:py-5"
+                className="group/faq flex w-full cursor-pointer items-center justify-between gap-5 rounded-[1.3rem] px-5 py-3.5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-deep sm:px-6 lg:px-7 lg:py-5"
               >
                 <span className="font-display text-[1.2rem] leading-[1.2] text-sage-ink lg:text-[1.38rem]">
                   {f.q}

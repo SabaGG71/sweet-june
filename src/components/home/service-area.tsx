@@ -24,9 +24,10 @@ const M_PER_MILE = 1609.344
 
 type L = typeof Leaflet
 
-// home, every city and every county's name: the whole area in view
+// home, every city and every county's name (LA's too): the whole area in view
 const allPoints = (): [number, number][] => [
   [home.lat, home.lng],
+  losAngeles.label,
   ...counties.flatMap((c) => [c.label, ...c.cities.map((x) => [x.lat, x.lng] as [number, number])]),
 ]
 
@@ -58,6 +59,9 @@ export function ServiceArea() {
   const lib = useRef<L | null>(null)
   const pins = useRef(new Map<string, Pin>()) // city href -> its pin
   const names = useRef(new Map<string, HTMLElement>()) // county id -> its name on the map
+  const laName = useRef<HTMLElement | null>(null)
+  const zoomBox = useRef<HTMLDivElement>(null)
+  const frame = useRef<HTMLDivElement>(null)
   const fixed = useRef<HTMLElement[]>([]) // the home badge and the ring's name: city names keep clear
   const chosen = useRef<string | null>(null)
   const hover = useRef<number | undefined>(undefined)
@@ -67,26 +71,63 @@ export function ServiceArea() {
   const still = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches
   const wide = () => window.matchMedia("(min-width: 1024px)").matches
 
-  // room on the left for the glass card on desktop
+  // room on the left for the glass card on desktop, and at the bottom right
+  // for the zoom buttons and the map credit
   const padding = (): Leaflet.FitBoundsOptions => {
     const card = wide() ? (panel.current?.offsetWidth ?? 0) + 48 : 28
-    return { paddingTopLeft: [card, 36], paddingBottomRight: [36, 36] }
+    return { paddingTopLeft: [card, 36], paddingBottomRight: [64, 80] }
   }
 
-  // every city's name goes right of its dot, else left, above or below,
-  // wherever it clears the other dots and names, the county names, the home
-  // badge and the card; with no room it waits for a closer zoom. The chosen
-  // county's cities go first.
+  // The county names first: each is nudged back inside the map (and off the
+  // card on desktop) and hidden where it would sit under the zoom buttons or
+  // the map credit. Then every city's name goes right of its dot, else left,
+  // above or below, wherever it stays inside the map and clears the other
+  // dots and names, the county names, the home badge, the card, the zoom
+  // buttons and the credit; with no room it waits for a closer zoom. The
+  // chosen county's cities go first.
   const placeNames = useCallback(() => {
     const m = map.current
     if (!m) return
-    const box = m.getContainer().getBoundingClientRect()
+    const container = m.getContainer()
+    const box = container.getBoundingClientRect()
     const rel = (el: Element): Rect => {
       const r = el.getBoundingClientRect()
       return { x: r.left - box.left, y: r.top - box.top, w: r.width, h: r.height }
     }
-    const taken: Rect[] = [...fixed.current.map(rel), ...[...names.current.values()].map(rel)]
-    if (wide() && panel.current) taken.push(rel(panel.current))
+    const inside = (r: Rect) => r.x >= 4 && r.y >= 4 && r.x + r.w <= box.width - 4 && r.y + r.h <= box.height - 4
+    const card = wide() && panel.current ? rel(panel.current) : null
+    const furniture: Rect[] = []
+    if (card) furniture.push(card)
+    if (zoomBox.current) furniture.push(rel(zoomBox.current))
+    const credit = container.querySelector(".leaflet-control-attribution")
+    if (credit) furniture.push(rel(credit))
+    const taken: Rect[] = [...furniture, ...fixed.current.map(rel)]
+
+    const countyNames = [...names.current.values(), laName.current].filter((x): x is HTMLElement => Boolean(x))
+    for (const el of countyNames) {
+      el.style.marginLeft = "0px"
+      el.style.marginTop = "0px"
+      el.style.visibility = ""
+      let r = rel(el)
+      let dx = 0
+      let dy = 0
+      if (card && hits(card, r)) dx = card.x + card.w + 8 - r.x
+      else if (r.x < 4) dx = 4 - r.x
+      if (r.x + dx + r.w > box.width - 4) dx = box.width - 4 - (r.x + r.w)
+      if (r.y < 4) dy = 4 - r.y
+      else if (r.y + r.h > box.height - 4) dy = box.height - 4 - (r.y + r.h)
+      if (dx || dy) {
+        el.style.marginLeft = `${dx}px`
+        el.style.marginTop = `${dy}px`
+        r = { ...r, x: r.x + dx, y: r.y + dy }
+      }
+      if (!inside(r) || furniture.some((f) => hits(f, r))) {
+        el.style.visibility = "hidden"
+        continue
+      }
+      taken.push(r)
+    }
+
     const list = [...pins.current.values()]
     for (const pin of list) {
       const p = m.latLngToContainerPoint(pin.at)
@@ -103,7 +144,10 @@ export function ServiceArea() {
         [-w / 2, -11 - h],
         [-w / 2, 11],
       ]
-      const spot = spots.find(([dx, dy]) => !taken.some((t) => hits(t, { x: p.x + dx, y: p.y + dy, w, h })))
+      const spot = spots.find(([dx, dy]) => {
+        const r = { x: p.x + dx, y: p.y + dy, w, h }
+        return inside(r) && !taken.some((t) => hits(t, r))
+      })
       if (spot) {
         taken.push({ x: p.x + spot[0], y: p.y + spot[1], w, h })
         pin.name.style.left = `${7 + spot[0]}px`
@@ -132,6 +176,8 @@ export function ServiceArea() {
         const m = Lf.map(el, {
           zoomControl: false,
           scrollWheelZoom: false,
+          // on touch screens one finger scrolls the page, two fingers zoom
+          dragging: !window.matchMedia("(pointer: coarse)").matches,
           zoomSnap: 0.25,
           zoomDelta: 0.5,
           maxZoom: 13,
@@ -155,24 +201,24 @@ export function ServiceArea() {
           Lf.divIcon({
             className: "",
             iconSize: [0, 0],
-            html: `<span aria-hidden="true" class="absolute block w-max max-w-[9.5rem] -translate-x-1/2 -translate-y-1/2 text-center font-display text-[15px] leading-[1.05] tracking-[0.1em] uppercase ${extra}" style="color:${SAGE_DEEP};text-shadow:${HALO}">${text}</span>`,
+            html: `<span aria-hidden="true" class="absolute block w-max max-w-[7.5rem] -translate-x-1/2 -translate-y-1/2 text-center font-display text-[12px] leading-[1.05] tracking-[0.1em] uppercase sm:max-w-[9.5rem] sm:text-[15px] ${extra}" style="color:${SAGE_DEEP};text-shadow:${HALO}">${text}</span>`,
           })
         const la = Lf.marker(losAngeles.label, {
           interactive: false,
           keyboard: false,
-          icon: nameIcon(losAngeles.name, "opacity-55"),
+          icon: nameIcon(losAngeles.name),
         }).addTo(m)
         for (const county of counties) {
           const label = Lf.marker(county.label, {
             keyboard: false,
-            icon: nameIcon(county.name, "cursor-pointer opacity-85 transition-opacity duration-500 data-[dim=true]:opacity-35"),
+            icon: nameIcon(county.name, "cursor-pointer transition-opacity duration-500 data-[dim=true]:opacity-35"),
           })
             .on("click", () => setActive(county.id))
             .addTo(m)
           const labelEl = label.getElement()?.firstElementChild as HTMLElement | null
           if (labelEl) nameMap.set(county.id, labelEl)
         }
-        const laEl = la.getElement()?.firstElementChild as HTMLElement | null
+        laName.current = la.getElement()?.firstElementChild as HTMLElement | null
 
         // the 60-mile line from their FAQ, its name on its east side (always in view)
         Lf.circle([home.lat, home.lng], {
@@ -222,7 +268,7 @@ export function ServiceArea() {
         }
 
         const homeEl = homeMarker.getElement()?.firstElementChild as HTMLElement | null
-        fixed.current = [homeEl, ...(homeEl ? [...homeEl.children] : []), ring.getElement()?.firstElementChild, laEl].filter(
+        fixed.current = [homeEl, ...(homeEl ? [...homeEl.children] : []), ring.getElement()?.firstElementChild].filter(
           (x): x is HTMLElement => x instanceof HTMLElement,
         )
         m.on("zoomend moveend", placeNames)
@@ -262,7 +308,13 @@ export function ServiceArea() {
     }
     for (const [id, el] of names.current) el.setAttribute("data-dim", String(active !== null && id !== active))
     const county = counties.find((c) => c.id === active)
-    const points = county ? county.cities.map((x) => [x.lat, x.lng] as [number, number]) : allPoints()
+    const points: [number, number][] = county
+      ? [
+          county.label,
+          ...county.cities.map((x) => [x.lat, x.lng] as [number, number]),
+          ...(county.id === "orange" ? [[home.lat, home.lng] as [number, number]] : []),
+        ]
+      : allPoints()
     const bounds = Lf.latLngBounds(points)
     const opts = { ...padding(), maxZoom: county ? 10.25 : 9 }
     if (still()) m.fitBounds(bounds, { ...opts, animate: false })
@@ -274,6 +326,14 @@ export function ServiceArea() {
   const choose = (id: string) => {
     window.clearTimeout(hover.current)
     setActive(id)
+  }
+  // on phones the list sits under the map: bring the map up if most of it is out of view
+  const showMap = () => {
+    const f = frame.current
+    if (!f || wide()) return
+    const r = f.getBoundingClientRect()
+    const seen = Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 72)
+    if (seen < r.height / 2) f.scrollIntoView({ block: "start", behavior: still() ? "auto" : "smooth" })
   }
   const lean = (id: string) => {
     window.clearTimeout(hover.current)
@@ -314,14 +374,16 @@ export function ServiceArea() {
         </filter>
       </svg>
 
-      <div className="relative isolate overflow-hidden rounded-[1.6rem] bg-[#f1ece0] ring-1 ring-line/70 has-[.leaflet-container:focus-visible]:ring-2 has-[.leaflet-container:focus-visible]:ring-sage-deep">
+      <div
+        ref={frame}
+        className="relative isolate scroll-mt-24 overflow-hidden rounded-[1.6rem] bg-[#f1ece0] ring-1 ring-line/70 has-[.leaflet-container:focus-visible]:ring-2 has-[.leaflet-container:focus-visible]:ring-sage-deep">
         <div
           ref={mapEl}
           role="region"
           aria-label="Map of the counties and cities Sweet June serves, around Laguna Niguel"
           className="h-[20rem] w-full sm:h-[28rem] lg:h-[clamp(36rem,44vw,41rem)]"
         />
-        <div className="absolute right-4 bottom-9 z-[1000] flex flex-col overflow-hidden rounded-[0.8rem] bg-milk shadow-[0_8px_20px_-10px_rgba(44,48,38,0.5)] ring-1 ring-line/70">
+        <div ref={zoomBox} className="absolute right-4 bottom-9 z-[1000] flex flex-col overflow-hidden rounded-[0.8rem] bg-milk shadow-[0_8px_20px_-10px_rgba(44,48,38,0.5)] ring-1 ring-line/70">
           {(
             [
               ["Zoom in", "M8 3.5v9M3.5 8h9", 1],
@@ -363,7 +425,10 @@ export function ServiceArea() {
                   <button
                     type="button"
                     aria-pressed={on}
-                    onClick={() => choose(county.id)}
+                    onClick={() => {
+                      choose(county.id)
+                      showMap()
+                    }}
                     className="flex w-full cursor-pointer items-center gap-2.5 rounded-[0.4rem] text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-deep"
                   >
                     <span
@@ -397,7 +462,7 @@ export function ServiceArea() {
                     href={county.href}
                     className="text-[0.82rem] font-semibold text-sage-deep underline decoration-sage/35 underline-offset-[3px] hover:decoration-sage-deep"
                   >
-                    All of {county.name}
+                    {county.all ?? `All of ${county.name}`}
                   </a>
                 </p>
               </li>
@@ -412,7 +477,7 @@ export function ServiceArea() {
               onClick={() => setActive(null)}
               className="shrink-0 cursor-pointer rounded-[0.3rem] text-[0.82rem] font-semibold text-sage-deep underline decoration-sage/35 underline-offset-[3px] hover:decoration-sage-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-deep"
             >
-              All counties
+              All areas
             </button>
           )}
         </div>

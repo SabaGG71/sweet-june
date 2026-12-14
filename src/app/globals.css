@@ -82,7 +82,7 @@
   --honey-soft: #f1e2c1;
   --ink: #2c3026;
   --ink-2: #4d5243;
-  --ink-3: #74786a;
+  --ink-3: #6c7062; /* 4.6:1 on paper (was #74786a, 4.1:1) */
   --line: #ddd6c6;
 
   --background: var(--paper);
@@ -121,7 +121,7 @@
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border outline-ring;
   }
   body {
     @apply bg-background text-foreground;
@@ -136,6 +136,8 @@
 
 html {
   scroll-behavior: smooth;
+  /* the gallery viewer locks the page's scroll: keep the scrollbar's room so nothing shifts */
+  scrollbar-gutter: stable;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -224,6 +226,13 @@ html {
 @keyframes sj-marquee {
   to {
     transform: translateX(-50%);
+  }
+}
+
+/* the closing call's photo rows run three copies, so they reach past 1920px screens */
+@keyframes sj-marquee-third {
+  to {
+    transform: translateX(calc(-100% / 3));
   }
 }
 

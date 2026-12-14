@@ -20,7 +20,7 @@ export function Faq() {
   const link = "font-semibold text-sage-deep underline decoration-sage-deep/30 underline-offset-4 transition-colors hover:decoration-sage-deep"
 
   return (
-    <section id="faqs" aria-labelledby="faq-title" className="scroll-mt-20 px-5 pt-16 pb-20 sm:px-8 lg:scroll-mt-24 lg:px-10 lg:pt-24 lg:pb-28">
+    <section id="faqs" aria-labelledby="faq-title" className="scroll-mt-20 px-5 pt-12 pb-14 sm:px-8 lg:scroll-mt-24 lg:px-10 lg:pt-24 lg:pb-28">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <div className="mx-auto grid max-w-[86rem] gap-6 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:gap-10">
         {/* a butter card for the title and a way to ask, the honeysuckle
@@ -33,7 +33,7 @@ export function Faq() {
             width={500}
             height={500}
             unoptimized
-            className="pointer-events-none absolute -right-12 -bottom-10 -z-10 w-[12.5rem] rotate-[-24deg] select-none lg:-right-14 lg:-bottom-12 lg:w-[15rem]"
+            className="pointer-events-none absolute -right-12 -bottom-[4.75rem] -z-10 w-[12.5rem] rotate-[-24deg] select-none lg:-right-[4.5rem] lg:-bottom-[4.5rem] xl:-right-14 xl:-bottom-12 xl:w-[15rem]"
           />
           <h2
             id="faq-title"
@@ -42,9 +42,9 @@ export function Faq() {
             {faqTitle}
           </h2>
           <p className="mt-4 text-[1.04rem] leading-[1.6] text-ink-2">{faqLine}</p>
-          <p className="mt-7 max-w-[18rem] text-[0.95rem] leading-[1.7] text-ink-2 lg:mt-10">
+          <p className="mt-7 max-w-[18rem] text-[0.95rem] leading-[1.7] text-ink-2 lg:mt-10 lg:max-w-[20rem]">
             Something else on your mind?{" "}
-            <a href={`tel:${site.phone.tel}`} className={link}>
+            <a href={`tel:${site.phone.tel}`} className={`${link} whitespace-nowrap`}>
               Call {site.phone.display}
             </a>
             {", "}

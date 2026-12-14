@@ -2,10 +2,11 @@
 // photos"). All of Sweet June's own photos, whole and uncut, in one place
 // that opens into a viewer. Saba asked for more photos, so this is the one
 // section where photos from the hero, Why Sweet June, the reviews and the
-// services show again. The ones only here: manifest nos. 14, 13 and 21
-// (exports in scripts/images/photos.mjs, gallery/). Saba took no. 08, Zach
-// laughing by the palms, out ("remove this entirely"). Captions and alts say
-// only what the photo shows. The title is the old homepage's own line, "We'll
+// services show again. The ones only here: manifest nos. 14, 13 and 21, and
+// the ten the client sent on WhatsApp on 2026-12-13 (exports in
+// scripts/images/photos.mjs, gallery/), the best of them among the first
+// eight. Saba took no. 08, Zach laughing by the palms, out ("remove this
+// entirely"). Captions and alts say only what the photo shows. The title is the old homepage's own line, "We'll
 // bring the coffee shop experience to you!", and the line under it is from
 // their FAQ ("We can fit almost anywhere").
 // Not here, and why: manifest nos. 02, 03 and 19 are customer photos (need
@@ -39,6 +40,23 @@ export const galleryPhotos: GalleryPhoto[] = [
     h: 2617,
   },
   {
+    id: "signature",
+    src: "/photos/gallery/signature-drinks-sign-for-the-bride-and-groom.webp",
+    alt: "A round Signature Drinks sign on the Sweet June cart, The Bride and The Groom with a latte each, a cup with latte art beside it",
+    caption: "Signature drinks for the bride and groom",
+    w: 1067,
+    h: 1600,
+    pos: "50% 35%",
+  },
+  {
+    id: "ryze",
+    src: "/photos/gallery/sweet-june-coffee-cart-for-ryze-mushroom-coffee.webp",
+    alt: "The Sweet June coffee cart wrapped in an orange RYZE Mushroom Coffee panel, RYZE coffee bags on the counter and a RYZE banner beside it",
+    caption: "RYZE Mushroom Coffee pop-up",
+    w: 768,
+    h: 1024,
+  },
+  {
     id: "garden",
     src: "/photos/hero/sweet-june-espresso-bar-at-a-garden-party.webp",
     alt: "View over the Sweet June espresso bar onto a garden party with white tables and a pink balloon arch",
@@ -47,20 +65,37 @@ export const galleryPhotos: GalleryPhoto[] = [
     h: 3413,
   },
   {
-    id: "lobby",
-    src: "/photos/gallery/sweet-june-coffee-cart-in-a-modern-lobby.webp",
-    alt: "The Sweet June coffee cart set up in a modern lobby, a grinder, an espresso machine and syrups on its counter, a black steel grid screen and palm trees in the windows behind",
-    caption: "A modern lobby",
-    w: 2560,
-    h: 3202,
+    id: "golf",
+    src: "/photos/gallery/sweet-june-coffee-cart-at-a-golf-themed-party.webp",
+    alt: "The Sweet June coffee cart under a white umbrella at a golf-themed baby shower, a sign on its front reading This Baby is TaylorMade, a pink gingham signpost and pink and white balloons",
+    caption: "Golf-themed baby shower",
+    w: 901,
+    h: 1600,
+    pos: "50% 45%",
+  },
+  {
+    id: "gm",
+    src: "/photos/gallery/latte-with-the-gm-logo-printed-on-the-foam.webp",
+    alt: "A latte with the GM logo printed on the foam, held over a pine garland with a red ribbon",
+    caption: "GM logo printed on a latte",
+    w: 768,
+    h: 1024,
   },
   {
     id: "bridal",
     src: "/photos/hero/sweet-june-coffee-cart-at-a-bridal-shower.webp",
-    alt: "The Sweet June coffee cart with gold letters, fresh flowers and a custom menu at a bridal shower",
+    alt: "The Sweet June coffee cart with raised wooden letters, pink flowers and a custom bridal shower menu",
     caption: "Bridal shower",
     w: 2560,
     h: 3413,
+  },
+  {
+    id: "olive",
+    src: "/photos/gallery/sweet-june-coffee-cart-for-olive-and-june-and-avery-woods.webp",
+    alt: "The Sweet June coffee cart in a store, wrapped in a yellow Olive & June and Avery Woods panel that reads Coffee and cute nails cure everything, yellow flowers on the counter",
+    caption: "Olive & June and Avery Woods pop-up",
+    w: 768,
+    h: 1024,
   },
   {
     id: "terrace",
@@ -70,6 +105,14 @@ export const galleryPhotos: GalleryPhoto[] = [
     w: 2500,
     h: 1875,
     pos: "42% 50%",
+  },
+  {
+    id: "lexs",
+    src: "/photos/gallery/zach-at-a-custom-lexs-coffee-club-cart.webp",
+    alt: "Zach at the Sweet June cart, its front branded Lex's Coffee Club, with flowers and a small menu on the counter",
+    caption: "A custom Lex's Coffee Club cart",
+    w: 768,
+    h: 1024,
   },
   {
     id: "rooftop",
@@ -96,12 +139,36 @@ export const galleryPhotos: GalleryPhoto[] = [
     h: 3333,
   },
   {
+    id: "lovelatte",
+    src: "/photos/gallery/sweet-june-coffee-cart-with-a-we-love-you-a-latte-banner.webp",
+    alt: "The Sweet June coffee cart in the sun with a banner reading We love you a latte, a grinder and espresso machine on the counter",
+    caption: "We love you a latte",
+    w: 1067,
+    h: 1600,
+  },
+  {
     id: "cups",
     src: "/photos/reviews/iced-matcha-and-iced-latte-in-sweet-june-coffee-cups.webp",
     alt: "An iced matcha and an iced latte in clear cups with round Sweet June Coffee Co. stickers, on a brick ledge in front of green leaves",
     caption: "Iced matcha and an iced latte",
     w: 2560,
     h: 3413,
+  },
+  {
+    id: "vuori",
+    src: "/photos/hero/sweet-june-coffee-cart-at-a-vuori-store-pop-up.webp",
+    alt: "The Sweet June coffee cart with a Vuori front panel inside a Vuori store",
+    caption: "Brand pop-up at Vuori",
+    w: 2560,
+    h: 3413,
+  },
+  {
+    id: "monogram",
+    src: "/photos/gallery/sweet-june-coffee-cart-with-a-gold-monogram-on-a-terrace.webp",
+    alt: "The Sweet June coffee cart with a gold looped monogram on its front, on a tiled terrace with a stone balustrade",
+    caption: "A gold monogram on a terrace",
+    w: 768,
+    h: 1024,
   },
   {
     id: "office",
@@ -120,12 +187,12 @@ export const galleryPhotos: GalleryPhoto[] = [
     h: 3750,
   },
   {
-    id: "vuori",
-    src: "/photos/hero/sweet-june-coffee-cart-at-a-vuori-store-pop-up.webp",
-    alt: "The Sweet June coffee cart with a Vuori front panel inside a Vuori store",
-    caption: "Brand pop-up at Vuori",
-    w: 2560,
-    h: 3413,
+    id: "vuori-front",
+    src: "/photos/gallery/sweet-june-coffee-cart-wrapped-for-vuori.webp",
+    alt: "The Sweet June coffee cart wrapped with a large Vuori wordmark inside a Vuori store, clothing racks behind",
+    caption: "Vuori store, from the front",
+    w: 768,
+    h: 1024,
   },
   {
     id: "pour",
@@ -144,12 +211,29 @@ export const galleryPhotos: GalleryPhoto[] = [
     h: 1339,
   },
   {
+    id: "deck",
+    src: "/photos/gallery/sweet-june-coffee-cart-on-a-sunny-deck.webp",
+    alt: "The Sweet June coffee cart on a sunny wooden deck beside a white house",
+    caption: "A sunny deck",
+    w: 1067,
+    h: 1600,
+    pos: "50% 60%",
+  },
+  {
     id: "backyard",
     src: "/photos/why/sweet-june-coffee-cart-under-a-white-umbrella-in-a-backyard.webp",
     alt: "The Sweet June coffee cart set up under a white umbrella on a backyard lawn, with a menu sign, grinder and espresso machine",
     caption: "A backyard",
     w: 2560,
     h: 3173,
+  },
+  {
+    id: "lobby",
+    src: "/photos/gallery/sweet-june-coffee-cart-in-a-modern-lobby.webp",
+    alt: "The Sweet June coffee cart set up in a modern lobby, a grinder, an espresso machine and syrups on its counter, a black steel grid screen and palm trees in the windows behind",
+    caption: "A modern lobby",
+    w: 2560,
+    h: 3202,
   },
   {
     id: "lobby-owners",

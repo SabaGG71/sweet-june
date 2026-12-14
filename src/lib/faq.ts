@@ -14,7 +14,7 @@
 // - milk, travel, space and power, customizing: the old /faqs page;
 // - branding: their FlashQuotes add-ons (branded cart, branded hot and iced
 //   cups, latte art printer), never called included;
-// - set up and pack down: their FlashQuotes service "1 hour set up | 1 hour
+// - setup and breakdown: their FlashQuotes service "1 hour set up | 1 hour
 //   break down".
 // The line under the title is the old /faqs page's own H2.
 export type Faq = { q: string; a: string }
@@ -56,7 +56,7 @@ export const faqs: Faq[] = [
     a: "We fit almost anywhere, but we need at least a 6 by 8 foot space for the cart and our team, and one dedicated 15-amp circuit for the espresso bar.",
   },
   {
-    q: "How long do set up and pack down take?",
-    a: "We arrive an hour before service to set up, and take an hour to pack down after.",
+    q: "How long do setup and breakdown take?",
+    a: "We arrive an hour before service to set up, and take an hour to break down after.",
   },
 ]

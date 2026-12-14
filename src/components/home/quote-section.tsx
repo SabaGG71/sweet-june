@@ -73,7 +73,7 @@ export function QuoteSection() {
 
         {/* the form, lying over the sheet's right edge */}
         <div className="relative z-10 mt-8 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:-ml-[5rem] lg:w-[26.5rem] lg:self-center">
-          <div className="rounded-[1.6rem] bg-sage-deep p-2.5 shadow-[0_2px_4px_rgba(63,71,45,0.14),0_40px_70px_-34px_rgba(63,71,45,0.6)] sm:p-3">
+          <div className="rounded-[1.6rem] bg-sage-deep p-2.5 shadow-[0_2px_4px_rgba(63,71,45,0.14),0_40px_70px_-34px_rgba(63,71,45,0.6)] max-[379px]:-mx-2 sm:p-3">
             <p className="px-2 pt-1.5 pb-3 text-[0.62rem] font-semibold tracking-[0.22em] text-honey-soft uppercase sm:pt-2">
               Your details
             </p>

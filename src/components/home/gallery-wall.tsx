@@ -8,7 +8,7 @@ import { GalleryGrid } from "./gallery-grid"
 // (components/home/gallery-grid.tsx). Which photos and why: lib/gallery.ts.
 export function GalleryWall() {
   return (
-    <section id="gallery" aria-labelledby="gallery-title" className="px-5 pt-16 pb-20 sm:px-8 lg:px-10 lg:pt-24 lg:pb-28">
+    <section id="gallery" aria-labelledby="gallery-title" className="scroll-mt-20 px-5 pt-16 pb-20 sm:px-8 lg:scroll-mt-24 lg:px-10 lg:pt-24 lg:pb-28">
       <div className="mx-auto max-w-[86rem]">
         <div className="text-center">
           <h2

@@ -50,7 +50,9 @@ export function ReviewsBoard({ groups, first, google }: { groups: ReviewGroup[];
   const reduced = useSyncExternalStore(watchReducedMotion, () => window.matchMedia(REDUCED).matches, () => false)
   const [choice, setChoice] = useState<boolean | null>(null)
   const playing = choice ?? !reduced
-  const [held, setHeld] = useState(false) // pointer or keyboard on the reviews
+  const [hovered, setHovered] = useState(false) // a mouse over the reviews
+  const [focused, setFocused] = useState(false) // keyboard focus in the reviews (a tap doesn't count)
+  const held = hovered || focused
   const [seen, setSeen] = useState(false) // the section is on screen and the tab is showing
   const running = playing && !held && seen
   const runningNow = useRef(running)
@@ -131,11 +133,11 @@ export function ReviewsBoard({ groups, first, google }: { groups: ReviewGroup[];
   return (
     <div
       ref={root}
-      onPointerEnter={(e) => e.pointerType === "mouse" && setHeld(true)}
-      onPointerLeave={(e) => e.pointerType === "mouse" && setHeld(false)}
-      onFocusCapture={() => setHeld(true)}
+      onPointerEnter={(e) => e.pointerType === "mouse" && setHovered(true)}
+      onPointerLeave={(e) => e.pointerType === "mouse" && setHovered(false)}
+      onFocusCapture={(e) => setFocused((e.target as HTMLElement).matches(":focus-visible"))}
       onBlurCapture={(e) => {
-        if (!root.current?.contains(e.relatedTarget as Node | null)) setHeld(false)
+        if (!root.current?.contains(e.relatedTarget as Node | null)) setFocused(false)
       }}
       className="grid grid-cols-1 gap-x-14 gap-y-10 lg:grid-cols-12 xl:gap-x-20"
     >
@@ -150,7 +152,7 @@ export function ReviewsBoard({ groups, first, google }: { groups: ReviewGroup[];
           style={{ objectPosition: "50% 78%" }}
         />
         <div className="relative px-5 py-10 sm:px-12 sm:py-14 lg:px-[clamp(2rem,4.6vw,4.5rem)] lg:py-[clamp(3.5rem,5.2vw,5.25rem)]">
-          <div className="sj-glass mx-auto max-w-[26.5rem] rounded-[1.15rem] px-5 pt-8 pb-6 text-center [--glass-blur:18px] [--glass-tint:0.62] sm:px-8 lg:pt-7">
+          <div className="sj-glass mx-auto max-w-[26.5rem] rounded-[1.15rem] px-5 pt-8 pb-6 text-center [--glass-blur:18px] [--glass-tint:0.78] sm:px-8 lg:pt-7">
             <WavyFrame inset={10} amplitude={2.3} wavelength={26} radius={10} strokeWidth={1.3} className="text-honey" />
 
             <h2 id="reviews-title" className="font-display text-[2.05rem] leading-none tracking-[0.12em] text-sage-ink uppercase">
@@ -166,7 +168,7 @@ export function ReviewsBoard({ groups, first, google }: { groups: ReviewGroup[];
             >
               {groups.map((g) => (
                 <div key={g.label}>
-                  <p aria-hidden className="text-[0.7rem] font-semibold tracking-[0.24em] text-sage-deep uppercase">
+                  <p aria-hidden className="text-[0.7rem] font-semibold tracking-[0.24em] text-sage-ink uppercase">
                     {g.label}
                   </p>
                   <div className="mt-2 flex flex-col items-center">
@@ -186,8 +188,7 @@ export function ReviewsBoard({ groups, first, google }: { groups: ReviewGroup[];
                           tabIndex={on ? 0 : -1}
                           onClick={() => pick(i, { reveal: true })}
                           className={cn(
-                            "rounded-md px-3 py-[0.3rem] font-display text-[1.04rem] leading-[1.22] tracking-[0.05em] uppercase outline-none transition-colors focus-visible:ring-2 focus-visible:ring-sage-deep/40 lg:text-[1.06rem]",
-                            on ? "text-sage-ink" : "text-sage-ink/80 hover:text-sage-ink",
+                            "rounded-md px-3 py-[0.3rem] font-display text-[1.04rem] leading-[1.22] tracking-[0.05em] text-sage-ink uppercase focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-deep lg:text-[1.06rem]",
                           )}
                         >
                           <span className="relative inline-block max-w-[22rem] text-balance">
@@ -205,7 +206,7 @@ export function ReviewsBoard({ groups, first, google }: { groups: ReviewGroup[];
             <p id="reviews-hint" className="mt-6 text-[0.66rem] font-semibold tracking-[0.22em] text-ink-2 uppercase">
               Pick a line to read the review
             </p>
-            <p className="mt-1 text-[0.66rem] tracking-[0.22em] text-ink-3 uppercase">
+            <p className="mt-1 text-[0.66rem] tracking-[0.22em] text-ink-2 uppercase">
               {google.rating.toFixed(1)} on Google · {google.count} reviews
             </p>
             <p className="mt-3 font-display text-[0.84rem] tracking-[0.18em] text-sage-ink uppercase">Sweet June Coffee</p>
@@ -216,8 +217,21 @@ export function ReviewsBoard({ groups, first, google }: { groups: ReviewGroup[];
       {/* the whole review */}
       <div ref={stage} className="flex min-w-0 scroll-mt-24 flex-col lg:col-span-6 lg:pt-[clamp(1rem,3.2vw,3.25rem)]">
         {/* announced when a visitor moves it, not every six seconds */}
-        <div aria-live={running ? "off" : "polite"} className="lg:min-h-[23rem]">
-          <ReviewText key={review.id} review={review} animate={moved} />
+        {/* every review sits in the same cell, so the box keeps the tallest one's
+            height and nothing below jumps when they change by themselves; only
+            the one on show is visible, read and announced */}
+        <div aria-live={running ? "off" : "polite"} className="grid">
+          {all.map((r) =>
+            r.id === review.id ? (
+              <div key={`${r.id}-shown`} className="[grid-area:1/1]">
+                <ReviewText review={r} animate={moved} />
+              </div>
+            ) : (
+              <div key={`${r.id}-held`} aria-hidden inert className="invisible [grid-area:1/1]">
+                <ReviewText review={r} animate={false} />
+              </div>
+            ),
+          )}
         </div>
 
         <div className="mt-10 flex flex-wrap items-center justify-between gap-x-6 gap-y-4 border-t border-line pt-5">
@@ -225,7 +239,7 @@ export function ReviewsBoard({ groups, first, google }: { groups: ReviewGroup[];
             href={google.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-2 text-[0.95rem] font-semibold text-sage-deep outline-none hover:text-sage-ink focus-visible:underline"
+            className="group inline-flex items-center gap-2 rounded-[0.3rem] text-[0.95rem] font-semibold text-sage-deep hover:text-sage-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-deep"
           >
             <span className="underline-offset-4 group-hover:underline">Read all {google.count} reviews on Google</span>
             <svg viewBox="0 0 16 16" aria-hidden className="size-3.5 fill-none stroke-current" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
@@ -241,7 +255,7 @@ export function ReviewsBoard({ groups, first, google }: { groups: ReviewGroup[];
               type="button"
               onClick={() => setChoice(!playing)}
               aria-label={playing ? "Stop moving through the reviews" : "Move through the reviews by themselves"}
-              className="relative grid size-10 cursor-pointer place-items-center rounded-full text-sage-deep transition-colors outline-none hover:bg-sage-deep/[0.07] hover:text-sage-ink focus-visible:ring-2 focus-visible:ring-sage/60"
+              className="relative grid size-10 cursor-pointer place-items-center rounded-full text-sage-deep transition-colors hover:bg-sage-deep/[0.07] hover:text-sage-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-deep"
             >
               {/* the six seconds, filling round the button */}
               <svg aria-hidden viewBox="0 0 40 40" className="absolute inset-0 size-full -rotate-90">
@@ -408,7 +422,7 @@ function StepButton({ label, onClick, children }: { label: string; onClick: () =
       type="button"
       onClick={onClick}
       aria-label={label}
-      className="grid size-10 place-items-center rounded-full text-sage-deep transition-colors outline-none hover:bg-sage-deep/[0.07] hover:text-sage-ink focus-visible:ring-2 focus-visible:ring-sage/60"
+      className="grid size-10 place-items-center rounded-full text-sage-deep transition-colors hover:bg-sage-deep/[0.07] hover:text-sage-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-deep"
     >
       <svg viewBox="0 0 16 16" aria-hidden className="size-[1.05rem] fill-none stroke-current" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
         {children}

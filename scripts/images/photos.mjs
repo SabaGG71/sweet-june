@@ -45,11 +45,10 @@ export const PHOTOS = [
   // Manifest nos. 01 (Alexis and Zach at their espresso bar on a hillside
   // terrace, a man holding an iced drink in a Sweet June cup) and 06 (the two
   // of them behind the cart in a modern lobby) are new to the page; no. 15
-  // also runs in the hero slider (it is their only brand activation photo),
-  // cut here without the wall poster.
+  // ran in the hero slider too until the client sent new photos on 12-13;
+  // brand activations now show their RYZE Mushroom Coffee cart (below).
   { src: "alexis-zach-serving-guest.jpg", out: "services/alexis-and-zach-at-the-sweet-june-espresso-bar-on-a-terrace" },
   { src: "owners-cart-office-lobby.jpg", out: "services/alexis-and-zach-behind-the-sweet-june-coffee-cart-in-a-modern-lobby" },
-  { src: "cart-vuori-activation.jpg", out: "services/sweet-june-coffee-cart-wrapped-for-a-vuori-store-pop-up", crop: [0, 0.2, 1, 0.78] },
   // gallery (Saba, 2026-12-09): their photos not shown anywhere else on the
   // page. Manifest nos. 14 (the cart in a modern lobby), 13 (the cart in an
   // office with glass walls, the owner's own Google upload), 21 (their
@@ -59,6 +58,22 @@ export const PHOTOS = [
   { src: "cart-modern-lobby.jpg", out: "gallery/sweet-june-coffee-cart-in-a-modern-lobby", crop: [0.02, 0, 0.958, 1] },
   { src: "cart-office-glass-walls.jpg", out: "gallery/sweet-june-coffee-cart-in-an-office-with-glass-walls", crop: [0, 0.2031, 0.85, 0.7969] },
   { src: "checkered-menu-sip-the-sweet-life.jpg", out: "gallery/sweet-june-checkered-menu-sign", crop: [0.0915, 0, 0.9085, 1] },
+  // the client's own photos, sent on WhatsApp 2026-12-13 (Saba: "use them on
+  // the website"); originals in media/originals/client-2026-12-13. WhatsApp
+  // shrank them (768 to 1067 wide), so they only ever show at gallery and
+  // service-frame sizes. Captions say only what each photo shows.
+  { src: "client-2026-12-13/wedding-signature-drinks-sign.jpeg", out: "gallery/signature-drinks-sign-for-the-bride-and-groom" },
+  { src: "client-2026-12-13/ryze-mushroom-coffee-cart.jpeg", out: "gallery/sweet-june-coffee-cart-for-ryze-mushroom-coffee" },
+  { src: "client-2026-12-13/golf-party-cart-umbrella.jpeg", out: "gallery/sweet-june-coffee-cart-at-a-golf-themed-party" },
+  { src: "client-2026-12-13/olive-june-avery-woods-popup.jpeg", out: "gallery/sweet-june-coffee-cart-for-olive-and-june-and-avery-woods" },
+  { src: "client-2026-12-13/gm-logo-latte.jpeg", out: "gallery/latte-with-the-gm-logo-printed-on-the-foam" },
+  { src: "client-2026-12-13/lexs-coffee-club-cart-zach.jpeg", out: "gallery/zach-at-a-custom-lexs-coffee-club-cart" },
+  { src: "client-2026-12-13/we-love-you-a-latte-cart.jpeg", out: "gallery/sweet-june-coffee-cart-with-a-we-love-you-a-latte-banner" },
+  { src: "client-2026-12-13/gold-monogram-cart-terrace.jpeg", out: "gallery/sweet-june-coffee-cart-with-a-gold-monogram-on-a-terrace" },
+  { src: "client-2026-12-13/vuori-cart-front.jpeg", out: "gallery/sweet-june-coffee-cart-wrapped-for-vuori" },
+  { src: "client-2026-12-13/cart-deck-white-house.jpeg", out: "gallery/sweet-june-coffee-cart-on-a-sunny-deck" },
+  // brand activations in Our catering services: the RYZE cart, cut 4 by 5
+  { src: "client-2026-12-13/ryze-mushroom-coffee-cart.jpeg", out: "services/sweet-june-coffee-cart-for-ryze-mushroom-coffee" },
 ]
 
 const only = process.argv[2]

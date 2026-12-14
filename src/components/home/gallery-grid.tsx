@@ -53,6 +53,12 @@ function boxOf(el: Element | null | undefined): Box | null {
 
 const px = (b: Box) => ({ left: `${b.left}px`, top: `${b.top}px`, width: `${b.width}px`, height: `${b.height}px` })
 
+// a tile is 4 by 5: a wider photo is drawn wider than its tile, so ask for that width
+function tileSizes(p: GalleryPhoto) {
+  const k = Math.max(1, p.w / p.h / 0.8)
+  return `(min-width: 1024px) ${Math.ceil(25 * k)}vw, (min-width: 640px) ${Math.ceil(33 * k)}vw, ${Math.ceil(50 * k)}vw`
+}
+
 // the page behind the open viewer stays put
 function lockPage(on: boolean) {
   document.documentElement.style.overflow = on ? "hidden" : ""
@@ -72,6 +78,7 @@ export function GalleryGrid() {
   const box = useRef<Box | null>(null) // where the open photo sits now
   const closing = useRef(false)
   const opened = useRef<number | null>(null) // the index the open animation starts from
+  const opener = useRef(0) // the tile that opened the viewer
   const swipe = useRef<number | null>(null)
 
   const still = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -86,6 +93,7 @@ export function GalleryGrid() {
   const open = (i: number) => {
     closing.current = false
     opened.current = i
+    opener.current = i
     setFade(false)
     setIndex(i)
     dialog.current?.showModal()
@@ -105,14 +113,17 @@ export function GalleryGrid() {
       lockPage(false)
       // the tile is hidden while its photo is open: show it, then focus it
       flushSync(() => setIndex(null))
-      tiles.current[index]?.focus({ preventScroll: true })
+      // back to the photo's own tile, or the one that opened it if that tile is folded away
+      const t = tiles.current[index]
+      ;(t?.offsetParent ? t : tiles.current[opener.current])?.focus({ preventScroll: true })
       box.current = null
       closing.current = false
     }
     const tile = boxOf(tiles.current[index])
     const f = frame.current
     const from = box.current
-    if (!f || !from || !tile || still()) {
+    // a tile folded away under "Show all" has no size: fade out instead
+    if (!f || !from || !tile || !tile.width || still()) {
       shade.current?.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: "forwards" })
       if (f) f.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: "forwards" }).finished.then(end)
       else end()
@@ -208,12 +219,12 @@ export function GalleryGrid() {
                 src={p.src}
                 alt={p.alt}
                 fill
-                sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
+                sizes={tileSizes(p)}
                 style={p.pos ? { objectPosition: p.pos } : undefined}
                 className="object-cover transition-[scale] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none [@media(hover:hover)]:group-hover/tile:scale-[1.04]"
               />
               {/* the caption on a glass slip, on hover and on keyboard focus */}
-              <span className="sj-glass pointer-events-none absolute bottom-3 left-3 rounded-full px-3.5 py-1.5 text-left text-[0.8rem] leading-tight font-medium text-sage-ink opacity-0 transition-[opacity,translate] duration-500 group-focus-visible/tile:translate-y-0 group-focus-visible/tile:opacity-100 [@media(hover:hover)]:translate-y-1 [@media(hover:hover)]:group-hover/tile:translate-y-0 [@media(hover:hover)]:group-hover/tile:opacity-100">
+              <span className="sj-glass pointer-events-none absolute bottom-3 left-3 rounded-full [--glass-tint:0.85] px-3.5 py-1.5 text-left text-[0.8rem] leading-tight font-medium text-sage-ink opacity-0 transition-[opacity,translate] duration-500 group-focus-visible/tile:translate-y-0 group-focus-visible/tile:opacity-100 [@media(hover:hover)]:translate-y-1 [@media(hover:hover)]:group-hover/tile:translate-y-0 [@media(hover:hover)]:group-hover/tile:opacity-100">
                 {p.caption}
               </span>
             </button>
@@ -290,14 +301,17 @@ export function GalleryGrid() {
                 src={current.src}
                 alt={current.alt}
                 fill
-                sizes="(min-width: 768px) 70vw, 94vw"
+                sizes={`(min-width: 768px) calc((100vh - 216px) * ${(current.w / current.h).toFixed(3)}), 94vw`}
                 className={cn("object-cover select-none", fade && "animate-[sj-fade-in_420ms_ease-out] motion-reduce:animate-none")}
                 draggable={false}
               />
             </div>
 
-            <p ref={caption} className="absolute inset-x-5 text-center text-[0.95rem] text-ink-2">
+            <p ref={caption} className="absolute inset-x-16 text-center text-[0.95rem] text-ink-2 md:inset-x-5">
               {current.caption}
+            </p>
+            <p className="sr-only" aria-live="polite">
+              Photo {index! + 1} of {photos.length}: {current.caption}
             </p>
 
             {(
@@ -312,7 +326,7 @@ export function GalleryGrid() {
                 onClick={() => go(step)}
                 aria-label={label}
                 className={cn(
-                  "absolute top-1/2 hidden size-12 -translate-y-1/2 cursor-pointer place-items-center rounded-full bg-milk text-sage-ink shadow-[0_8px_20px_-10px_rgba(44,48,38,0.45)] ring-1 ring-line/70 transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-deep md:grid",
+                  "absolute bottom-5 grid size-11 cursor-pointer place-items-center rounded-full bg-milk text-sage-ink shadow-[0_8px_20px_-10px_rgba(44,48,38,0.45)] ring-1 ring-line/70 transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-deep md:top-1/2 md:bottom-auto md:size-12 md:-translate-y-1/2",
                   side,
                 )}
               >

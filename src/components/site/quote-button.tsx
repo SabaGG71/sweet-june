@@ -18,7 +18,7 @@ export function QuoteButton({
     <a
       href={QUOTE_HREF}
       className={cn(
-        "group/quote inline-flex shrink-0 items-center justify-center gap-2.5 rounded-[0.8rem] font-medium tracking-[0.005em] whitespace-nowrap transition-[background-color,color,transform] duration-200 outline-none focus-visible:ring-3 focus-visible:ring-sage/60 active:translate-y-px",
+        "group/quote inline-flex shrink-0 items-center justify-center gap-2.5 rounded-[0.8rem] font-medium tracking-[0.005em] whitespace-nowrap transition-[background-color,color,transform] duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-deep active:translate-y-px",
         size === "sm" && "h-10 px-4 text-[0.9rem]",
         size === "md" && "h-12 px-5.5 text-[0.98rem]",
         size === "lg" && "h-14 px-7 text-[1.05rem]",
