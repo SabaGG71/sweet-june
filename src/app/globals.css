@@ -239,7 +239,9 @@ html {
 /* Glass (Saba, 2026-12-08): frosted milk over whatever passes behind it, with
    a light rim that is brightest at the top left, like a pane catching the
    light. Needs a photo or moving page behind it to show; on plain paper it
-   is only a paler patch. --glass-tint and --glass-blur tune it per use. */
+   is only a paler patch. --glass-tint tunes it per use. The blur is written
+   out, as some Safari 18 versions drop a blur that comes from a variable
+   (WebKit bugs 289149 and 297620); sj-glass-deep is the phone menu's. */
 @layer components {
   .sj-glass {
     position: relative;
@@ -252,13 +254,17 @@ html {
       rgb(255 255 255 / 0) 64%,
       rgb(255 255 255 / 0.16)
     );
-    -webkit-backdrop-filter: blur(var(--glass-blur, 16px)) saturate(1.6);
-    backdrop-filter: blur(var(--glass-blur, 16px)) saturate(1.6);
+    -webkit-backdrop-filter: blur(16px) saturate(1.6);
+    backdrop-filter: blur(16px) saturate(1.6);
     box-shadow:
       inset 0 1px 0 rgb(255 255 255 / 0.7),
       inset 0 -1px 0 rgb(255 255 255 / 0.16),
       0 1px 2px rgb(44 48 38 / 0.06),
       0 22px 44px -24px rgb(44 48 38 / 0.42);
+  }
+  .sj-glass-deep {
+    -webkit-backdrop-filter: blur(28px) saturate(1.6);
+    backdrop-filter: blur(28px) saturate(1.6);
   }
   .sj-glass::before {
     content: "";
@@ -285,7 +291,7 @@ html {
   }
   /* the header once the page moves under it: a full-width pane, lit along its lower edge */
   .sj-glass-bar {
-    background-color: rgb(247 243 234 / 0.58);
+    background-color: rgb(247 243 234 / 0.76);
     -webkit-backdrop-filter: blur(22px) saturate(1.7);
     backdrop-filter: blur(22px) saturate(1.7);
     box-shadow:
@@ -538,4 +544,33 @@ html {
 }
 #where-we-serve .leaflet-control-attribution a {
   color: var(--sage-deep);
+}
+
+/* The menu page's sign (components/menu-page/sign-words.tsx): the chosen part
+   is inked letter by letter, after the one before it has faded. It is
+   fill-opacity, as Chrome gives every letter with a fading opacity a layer of
+   its own and draws it soft. */
+.sj-ink {
+  opacity: 0;
+  transition: opacity 0.22s ease-out;
+}
+.sj-ink[data-on] {
+  opacity: 1;
+}
+.sj-ink[data-on] text {
+  animation: sj-ink 0.5s ease-out both;
+  animation-delay: calc(0.18s + var(--c) * 16ms);
+}
+@keyframes sj-ink {
+  from {
+    fill-opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sj-ink {
+    transition: none;
+  }
+  .sj-ink[data-on] text {
+    animation: none;
+  }
 }

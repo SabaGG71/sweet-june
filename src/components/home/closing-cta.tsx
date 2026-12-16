@@ -67,7 +67,7 @@ export function ClosingCta() {
       {/* the card: over the middle of the wall on wide screens, over its
           lower row on phones (where it is taller than the wall) */}
       <div className="relative z-10 -mt-[9.5rem] px-4 sm:-mt-[11rem] lg:pointer-events-none lg:absolute lg:inset-x-0 lg:top-10 lg:bottom-28 lg:mt-0 lg:grid lg:place-items-center">
-        <div className="sj-glass pointer-events-auto mx-auto w-full max-w-[36rem] rounded-[1.6rem] px-6 pt-7 pb-7 text-center [--glass-blur:20px] [--glass-tint:0.74] sm:px-10 sm:pt-9 sm:pb-9">
+        <div className="sj-glass pointer-events-auto mx-auto w-full max-w-[36rem] rounded-[1.6rem] px-6 pt-7 pb-7 text-center [--glass-tint:0.74] sm:px-10 sm:pt-9 sm:pb-9">
           <Image
             src="/brand/sweet-june-honeysuckle.png"
             alt=""

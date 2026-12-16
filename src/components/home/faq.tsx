@@ -1,4 +1,5 @@
 import Image from "next/image"
+import Link from "next/link"
 import { QuoteButton } from "@/components/site/quote-button"
 import { faqLine, faqs, faqTitle } from "@/lib/faq"
 import { site } from "@/lib/site"
@@ -57,8 +58,11 @@ export function Faq() {
             </a>
             .
           </p>
-          <div className="mt-6">
+          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4">
             <QuoteButton />
+            <Link href="/faqs" className={link}>
+              See every question
+            </Link>
           </div>
         </div>
 

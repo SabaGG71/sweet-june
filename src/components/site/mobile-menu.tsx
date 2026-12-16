@@ -6,7 +6,7 @@ import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from 
 import { countyPages, navLeft, navRight, site } from "@/lib/site"
 import { QuoteButton } from "./quote-button"
 
-export function MobileMenu() {
+export function MobileMenu({ quoteHref }: { quoteHref?: string } = {}) {
   const [open, setOpen] = useState(false)
   const links = [...navLeft, ...navRight]
   return (
@@ -21,7 +21,7 @@ export function MobileMenu() {
       </SheetTrigger>
       <SheetContent
         side="right"
-        className="sj-glass w-[min(24rem,100vw)] border-white/50 bg-paper/70 p-0 shadow-none [--glass-blur:28px]"
+        className="sj-glass sj-glass-deep border-white/50 data-[side=right]:w-[max(75%,17.5rem)] bg-paper/70 p-0 shadow-none"
       >
         <SheetTitle className="sr-only">Menu</SheetTitle>
         <SheetDescription className="sr-only">Pages on the Sweet June site</SheetDescription>
@@ -50,7 +50,7 @@ export function MobileMenu() {
           </ul>
           <div className="mt-auto pt-10">
             <div onClick={() => setOpen(false)}>
-              <QuoteButton size="lg" className="w-full" />
+              <QuoteButton size="lg" href={quoteHref} className="w-full px-3" />
             </div>
             <a href={`tel:${site.phone.tel}`} className="mt-4 block text-center text-[0.98rem] font-medium text-sage-deep">
               Call or text {site.phone.display}

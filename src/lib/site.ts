@@ -40,6 +40,7 @@ export const navLeft: NavLink[] = [
 export const navRight: NavLink[] = [
   { label: "Where we serve", href: "/#where-we-serve" },
   { label: "FAQs", href: "/faqs" },
+  { label: "Contact", href: "/bookthecart" },
 ]
 
 export const countyPages: NavLink[] = [

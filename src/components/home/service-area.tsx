@@ -52,6 +52,12 @@ type Pin = { county: string; el: HTMLElement; name: HTMLElement; at: [number, nu
 type Rect = { x: number; y: number; w: number; h: number }
 const hits = (a: Rect, b: Rect) => a.x < b.x + b.w + 3 && b.x < a.x + a.w + 3 && a.y < b.y + b.h + 2 && b.y < a.y + a.h + 2
 
+// where a county name may slide to clear a city dot, nearest first (a step
+// up or down costs a little more than the same step sideways)
+const slides: [number, number][] = [-48, -36, -24, -12, 0, 12, 24, 36, 48]
+  .flatMap((sx) => [-30, -24, -18, -12, -6, 0, 6, 12, 18, 24, 30].map((sy): [number, number] => [sx, sy]))
+  .sort((a, b) => Math.abs(a[0]) * 0.8 + Math.abs(a[1]) - (Math.abs(b[0]) * 0.8 + Math.abs(b[1])))
+
 export function ServiceArea() {
   const mapEl = useRef<HTMLDivElement>(null)
   const panel = useRef<HTMLDivElement>(null)
@@ -101,9 +107,16 @@ export function ServiceArea() {
     if (zoomBox.current) furniture.push(rel(zoomBox.current))
     const credit = container.querySelector(".leaflet-control-attribution")
     if (credit) furniture.push(rel(credit))
-    const taken: Rect[] = [...furniture, ...fixed.current.map(rel)]
+    const marks = fixed.current.map(rel)
+    const taken: Rect[] = [...furniture, ...marks]
+    const list = [...pins.current.values()]
+    const dots = list.map((pin) => {
+      const p = m.latLngToContainerPoint(pin.at)
+      return { x: p.x - 8, y: p.y - 8, w: 16, h: 16 }
+    })
 
     const countyNames = [...names.current.values(), laName.current].filter((x): x is HTMLElement => Boolean(x))
+    const placed: Rect[] = []
     for (const el of countyNames) {
       el.style.marginLeft = "0px"
       el.style.marginTop = "0px"
@@ -116,6 +129,37 @@ export function ServiceArea() {
       if (r.x + dx + r.w > box.width - 4) dx = box.width - 4 - (r.x + r.w)
       if (r.y < 4) dy = 4 - r.y
       else if (r.y + r.h > box.height - 4) dy = box.height - 4 - (r.y + r.h)
+      // a county name never sits on a city dot: slide it the shortest way
+      // until it clears them; where the dots are packed too tight for that
+      // (Orange County on a phone), to wherever it covers the least of them
+      const solid = [...furniture, ...marks, ...placed]
+      const covered = (s: Rect) =>
+        dots.reduce((sum, d) => {
+          const w = Math.min(s.x + s.w, d.x + d.w + 3) - Math.max(s.x, d.x - 3)
+          const h = Math.min(s.y + s.h, d.y + d.h + 2) - Math.max(s.y, d.y - 2)
+          return sum + (w > 0 && h > 0 ? w * h : 0)
+        }, 0)
+      let slide: [number, number] | undefined
+      let least = Infinity
+      for (const [sx, sy] of slides) {
+        const s = { ...r, x: r.x + dx + sx, y: r.y + dy + sy }
+        if (!inside(s) || solid.some((o) => hits(o, s))) continue
+        const c = covered(s)
+        if (c === 0) {
+          slide = [sx, sy]
+          break
+        }
+        // a small overlap close by beats a smaller one far from its county
+        const score = c + 2 * (Math.abs(sx) * 0.8 + Math.abs(sy))
+        if (score < least) {
+          least = score
+          slide = [sx, sy]
+        }
+      }
+      if (slide) {
+        dx += slide[0]
+        dy += slide[1]
+      }
       if (dx || dy) {
         el.style.marginLeft = `${dx}px`
         el.style.marginTop = `${dy}px`
@@ -125,14 +169,11 @@ export function ServiceArea() {
         el.style.visibility = "hidden"
         continue
       }
+      placed.push(r)
       taken.push(r)
     }
 
-    const list = [...pins.current.values()]
-    for (const pin of list) {
-      const p = m.latLngToContainerPoint(pin.at)
-      taken.push({ x: p.x - 8, y: p.y - 8, w: 16, h: 16 })
-    }
+    taken.push(...dots)
     list.sort((a, b) => Number(b.county === chosen.current) - Number(a.county === chosen.current))
     for (const pin of list) {
       const p = m.latLngToContainerPoint(pin.at)

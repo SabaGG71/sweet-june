@@ -1,7 +1,7 @@
 "use client"
 
 import { useId, useState } from "react"
-import { faqs } from "@/lib/faq"
+import { faqs as homeFaqs, type Faq } from "@/lib/faq"
 import { cn } from "@/lib/utils"
 
 // The questions, each on its own soft milk card that lifts a little when
@@ -9,13 +9,13 @@ import { cn } from "@/lib/utils"
 // answer slides open under it (grid rows 0 to 1, so it takes exactly its own
 // height); a closed answer stays in the page for search but out of reach of
 // the keyboard and screen readers. With less motion it simply opens.
-export function FaqList() {
+export function FaqList({ items = homeFaqs }: { items?: Faq[] } = {}) {
   const [open, setOpen] = useState(0)
   const base = useId()
 
   return (
     <ul className="grid gap-2.5 lg:gap-3">
-      {faqs.map((f, i) => {
+      {items.map((f, i) => {
         const on = open === i
         const q = `${base}-q${i}`
         const a = `${base}-a${i}`

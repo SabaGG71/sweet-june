@@ -152,7 +152,7 @@ export function ReviewsBoard({ groups, first, google }: { groups: ReviewGroup[];
           style={{ objectPosition: "50% 78%" }}
         />
         <div className="relative px-5 py-10 sm:px-12 sm:py-14 lg:px-[clamp(2rem,4.6vw,4.5rem)] lg:py-[clamp(3.5rem,5.2vw,5.25rem)]">
-          <div className="sj-glass mx-auto max-w-[26.5rem] rounded-[1.15rem] px-5 pt-8 pb-6 text-center [--glass-blur:18px] [--glass-tint:0.78] sm:px-8 lg:pt-7">
+          <div className="sj-glass mx-auto max-w-[26.5rem] rounded-[1.15rem] px-5 pt-8 pb-6 text-center [--glass-tint:0.78] sm:px-8 lg:pt-7">
             <WavyFrame inset={10} amplitude={2.3} wavelength={26} radius={10} strokeWidth={1.3} className="text-honey" />
 
             <h2 id="reviews-title" className="font-display text-[2.05rem] leading-none tracking-[0.12em] text-sage-ink uppercase">

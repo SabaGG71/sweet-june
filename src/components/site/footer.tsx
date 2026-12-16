@@ -11,8 +11,8 @@ import { countyPages, navLeft, site } from "@/lib/site"
 // the platform credit is gone and a small "Designed by LocalEyes" pill
 // links to LocalEyes (house rule 20). No quote link: every quote call is a
 // button, and the closing call sits right above. Their logo as is.
-const explore = [...navLeft, { label: "FAQs", href: "/faqs" }]
-const onThisPage = [
+const explore = [...navLeft, { label: "FAQs", href: "/faqs" }, { label: "Contact", href: "/bookthecart" }]
+const whatWeDo = [
   { label: "Our catering services", href: "/#services" },
   { label: "Gallery", href: "/#gallery" },
   { label: "Where we serve", href: "/#where-we-serve" },
@@ -89,10 +89,10 @@ export function Footer() {
             </nav>
             <nav aria-labelledby="footer-page">
               <h2 id="footer-page" className={head}>
-                On this page
+                What we do
               </h2>
               <ul className="mt-4 space-y-2.5 text-[0.98rem]">
-                {onThisPage.map((l) => (
+                {whatWeDo.map((l) => (
                   <li key={l.href}>
                     <Link href={l.href} className={link}>
                       {l.label}

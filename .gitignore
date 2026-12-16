@@ -42,3 +42,4 @@ next-env.d.ts
 
 # the client's original photos (big files, exported into public/photos)
 /media
+!.env.example
