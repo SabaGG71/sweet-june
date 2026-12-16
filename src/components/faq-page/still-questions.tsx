@@ -1,6 +1,7 @@
 import Image from "next/image"
 import Link from "next/link"
 import { QuoteButton } from "@/components/site/quote-button"
+import { h2Small } from "@/components/site/type"
 import { WhatToExpect } from "@/components/site/what-to-expect"
 import { site } from "@/lib/site"
 
@@ -9,12 +10,12 @@ import { site } from "@/lib/site"
 // answer (their own photo behind the cart) and the ways to reach them, on
 // the right what happens once you ask for a quote.
 export function StillQuestions() {
-  const link = "font-semibold text-sage-deep underline decoration-sage-deep/30 underline-offset-4 transition-colors hover:decoration-sage-deep"
+  const link = "font-semibold text-hazelnut underline decoration-hazelnut/30 underline-offset-4 transition-colors hover:decoration-hazelnut"
   return (
-    <section aria-labelledby="still-title" className="bg-sage-mist px-5 py-16 sm:px-8 lg:px-10 lg:py-24">
+    <section aria-labelledby="still-title" className="bg-oat px-5 py-16 sm:px-8 lg:px-10 lg:py-24">
       <div className="mx-auto grid max-w-[80rem] gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-20">
         <div>
-          <div className="relative aspect-[5/4] overflow-hidden rounded-[1.4rem] bg-paper-2">
+          <div className="relative aspect-[5/4] overflow-hidden rounded-[1.4rem] bg-oat-soft">
             <Image
               src="/photos/hero/alexis-and-zach-behind-the-sweet-june-coffee-cart.webp"
               alt="Alexis and Zach of Sweet June Coffee smiling behind their espresso cart on a sunny terrace with palm trees"
@@ -23,8 +24,8 @@ export function StillQuestions() {
               className="object-cover"
             />
           </div>
-          <h2 id="still-title" className="mt-8 font-display text-[clamp(2rem,8vw,2.5rem)] leading-[0.98] tracking-[0.01em] text-sage-ink uppercase lg:text-[clamp(2.3rem,2.8vw,2.7rem)]">
-            Still have questions?
+          <h2 id="still-title" className={`${h2Small} mt-8 text-espresso`}>
+            Still Have Questions?
           </h2>
           <p className="mt-4 max-w-[28rem] text-[1.02rem] leading-[1.7] text-ink-2">
             Ask Alexis and Zach.{" "}

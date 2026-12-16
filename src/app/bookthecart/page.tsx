@@ -22,7 +22,7 @@ export default function ContactPage() {
   return (
     <>
       <Header quoteHref="#quote" />
-      <main>
+      <main id="main" className="scroll-mt-28">
         <ContactHero />
         <BeforeYouBook />
         <WhereWeServe />

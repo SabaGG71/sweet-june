@@ -7,7 +7,7 @@ import sharp from "sharp"
 
 const SRC = "media/logos"
 const OUT = "public/logos/clients"
-const INK = [63, 71, 45] // --sage-ink
+const INK = [56, 54, 41] // olive, for the marine panel
 
 // order = the old site's order
 export const LOGOS = [

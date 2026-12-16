@@ -2,13 +2,16 @@
 
 import Image from "next/image"
 import { useId, useState } from "react"
+import { h2, script } from "@/components/site/type"
 import { faqTopics } from "@/lib/faq"
+import { checkerboardBand } from "@/lib/textures"
 import { cn } from "@/lib/utils"
 
 // The FAQ page's main piece (Saba, 2026-12-14: "a creative, different
-// design"): the questions set as Sweet June's own menu sign, the one with the
-// checkered border that ends "Sip the sweet life" (their photo is in the hero
-// above). Each topic is a menu section, each question a menu line, with a
+// design"): the questions set as a Sweet June menu sign, framed in the brand
+// guide's checkerboard (2026-12-16) and signed with their logo and its
+// "grounded in good things". Each topic is a menu section, its name in script
+// as on the sign at /menu, each question a menu line, with a
 // dotted leader running to a plus where a menu has its price. Picking a line
 // opens its answer under it; any number can be open, like reading down a
 // menu. Two columns on desktop, one on phones. Closed answers stay in the
@@ -27,28 +30,22 @@ export function AnswerMenu() {
   return (
     <section id="answers" aria-labelledby="answers-title" className="scroll-mt-20 px-3 pb-16 sm:px-8 lg:scroll-mt-24 lg:px-10 lg:pb-24">
       <div className="mx-auto max-w-[80rem]">
-        {/* the sign: a white frame, a honey checkered band, the milk card */}
-        <div className="rounded-[1.6rem] bg-white p-2.5 shadow-[0_2px_4px_rgba(63,71,45,0.06),0_40px_80px_-48px_rgba(63,71,45,0.5)] ring-1 ring-line/60 sm:p-3.5">
-          <div className="rounded-[1.1rem] bg-[repeating-conic-gradient(var(--honey)_0_25%,var(--milk)_0_50%)] bg-[length:16px_16px] p-4 sm:bg-[length:18px_18px] sm:p-[18px]">
-            <div className="rounded-[0.7rem] bg-milk px-5 pt-9 pb-8 sm:px-10 sm:pt-12 lg:px-16 lg:pt-14 lg:pb-12">
+        {/* the sign: a white frame, the checkered band, the milk card */}
+        {/* as wide as whole squares come out, so the band isn't cut at its edge */}
+        <div className="mx-auto w-[calc(round(down,100%-2*var(--rim),34px)+2*var(--rim))] rounded-[1.6rem] bg-white p-(--rim) shadow-[0_2px_4px_rgba(58,31,21,0.06),0_40px_80px_-48px_rgba(58,31,21,0.5)] ring-1 ring-line/60 [--rim:0.625rem] sm:[--rim:0.875rem]">
+          <div className="rounded-[1.1rem] p-[17px] sm:p-[34px]" style={checkerboardBand(17)}>
+            <div className="rounded-[0.5rem] bg-milk px-5 pt-9 pb-8 sm:px-10 sm:pt-12 lg:px-16 lg:pt-14 lg:pb-12">
               <header className="text-center">
-                <h2 id="answers-title" className="font-display text-[clamp(2.4rem,9vw,3rem)] leading-none tracking-[0.12em] text-sage-ink uppercase lg:text-[3.6rem]">
-                  The FAQ menu
+                <p className={`${script} text-hazelnut`}>Choose a question</p>
+                <h2 id="answers-title" className={`${h2} mt-1 text-espresso`}>
+                  The FAQ Menu
                 </h2>
-                <p className="mx-auto mt-4 flex max-w-[30rem] items-center justify-center gap-3 text-[0.7rem] font-semibold tracking-[0.22em] text-sage-deep uppercase">
-                  <span aria-hidden className="h-px flex-1 bg-line" />
-                  Pick a question
-                  <span aria-hidden className="h-px flex-1 bg-line" />
-                </p>
               </header>
 
               <div className="mt-10 gap-x-16 lg:mt-14 lg:columns-2 xl:gap-x-20">
                 {faqTopics.map((topic) => (
                   <div key={topic.id} id={topic.id} className="mb-10 scroll-mt-28 break-inside-avoid lg:mb-12">
-                    <h3 className="flex items-center gap-2.5 border-b-2 border-sage-ink/80 pb-2.5 text-[0.78rem] font-semibold tracking-[0.24em] text-sage-ink uppercase">
-                      <span aria-hidden className="text-[0.95rem] leading-none text-honey">✺</span>
-                      {topic.name}
-                    </h3>
+                    <h3 className={`${script} border-b-2 border-espresso/80 pb-1.5 text-hazelnut`}>{topic.name}</h3>
                     <ul>
                       {topic.faqs.map((f) => {
                         const on = open.has(f.id)
@@ -62,16 +59,16 @@ export function AnswerMenu() {
                               aria-expanded={on}
                               aria-controls={a}
                               onClick={() => toggle(f.id)}
-                              className="group/q flex w-full cursor-pointer items-end gap-3 rounded-[0.4rem] py-3.5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-deep"
+                              className="group/q flex w-full cursor-pointer items-end gap-3 rounded-[0.4rem] py-3.5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hazelnut"
                             >
-                              <span className="font-display text-[1.18rem] leading-[1.25] text-sage-ink lg:text-[1.28rem]">{f.q}</span>
-                              {/* the menu's dotted leader, out to the "price" */}
-                              <span aria-hidden className="mb-[0.42rem] min-w-6 flex-1 border-b-2 border-dotted border-sage/45 max-sm:border-transparent" />
+                              <span className="font-display text-[1.18rem] leading-[1.25] text-balance text-espresso max-sm:flex-1 lg:text-[1.28rem]">{f.q}</span>
+                              {/* the menu's dotted leader, out to the "price"; no room for one on phones */}
+                              <span aria-hidden className="mb-[0.42rem] hidden min-w-6 flex-1 border-b-2 border-dotted border-agave/60 sm:block" />
                               <span
                                 aria-hidden
                                 className={cn(
                                   "mb-0.5 grid size-7 shrink-0 place-items-center rounded-full transition-colors duration-300",
-                                  on ? "bg-honey text-milk" : "bg-sage-mist text-sage-deep group-hover/q:bg-honey-soft",
+                                  on ? "bg-honey text-milk" : "bg-oat-soft text-hazelnut group-hover/q:bg-honey-soft",
                                 )}
                               >
                                 <svg viewBox="0 0 16 16" className="size-3">
@@ -98,7 +95,7 @@ export function AnswerMenu() {
                               )}
                             >
                               <div className="overflow-hidden">
-                                <p className="max-w-[34rem] pr-10 pb-5 text-[0.98rem] leading-[1.65] text-pretty text-ink-2">{f.a}</p>
+                                <p className="max-w-[34rem] pb-5 text-[0.98rem] sm:pr-10 leading-[1.65] text-pretty text-ink-2">{f.a}</p>
                               </div>
                             </div>
                           </li>
@@ -110,11 +107,14 @@ export function AnswerMenu() {
               </div>
 
               {/* the sign's own sign-off */}
-              <p className="mt-2 flex items-center justify-center gap-3 text-[0.72rem] font-semibold tracking-[0.28em] text-sage-ink uppercase">
-                <Image src="/brand/sweet-june-honeysuckle.png" alt="" aria-hidden width={500} height={500} unoptimized className="size-9" />
-                Sip the sweet life
-                <span aria-hidden className="text-[0.95rem] leading-none tracking-normal text-honey">✺</span>
-              </p>
+              <Image
+                src="/brand/sweet-june-coffee-grounded-in-good-things-logo-espresso.webp"
+                alt="Sweet June Coffee, grounded in good things"
+                width={804}
+                height={345}
+                unoptimized
+                className="mx-auto mt-3 h-[4.75rem] w-auto lg:h-[5.75rem]"
+              />
             </div>
           </div>
         </div>

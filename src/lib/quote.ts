@@ -13,13 +13,10 @@
 //   city pages' wording. Unlimited means espresso drinks. The machine is
 //   never named;
 // - the add-ons: their FlashQuotes add-ons (Custom Branded Cups, Custom
-//   Branded Cart, Matcha, Latte Art Printer), never called included;
-// - the base: /faqs, "We are based in Laguna Niguel, CA".
+//   Branded Cart, Matcha, Latte Art Printer), never called included.
 // Travel, space and power are in How it works, so they are not repeated here.
 // No prices anywhere: the sample sheet shows what a quote covers, not a total.
 export const quoteLine = "Tell us about your event and we’ll email you a free quote within 24 hours."
-
-export const quoteBase = "Laguna Niguel, California"
 
 /** the blanks on the sample sheet, the things the form asks first */
 export const quoteFields = ["Date", "Place", "Guests", "Hours"]

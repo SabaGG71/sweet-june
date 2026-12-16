@@ -12,14 +12,14 @@ import { cn } from "@/lib/utils"
 export function CartIncludes() {
   const [open, setOpen] = useState(false)
   const id = useId()
-  const label = "What comes with the cart"
+  const label = "What Comes with the Cart"
 
   return (
     <div>
       {/* folded on a phone it needs no rule under it: the footer's rule follows */}
       <h3
         className={cn(
-          "border-line text-[0.62rem] font-semibold tracking-[0.2em] text-sage-deep uppercase lg:border-b",
+          "border-line font-display text-[1.3rem] leading-[1.15] text-espresso lg:border-b",
           open && "border-b",
         )}
       >
@@ -28,7 +28,7 @@ export function CartIncludes() {
           aria-expanded={open}
           aria-controls={id}
           onClick={() => setOpen((v) => !v)}
-          className="flex w-full cursor-pointer items-center justify-between gap-4 rounded-[0.3rem] py-3 text-left tracking-[0.2em] uppercase focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-deep lg:hidden"
+          className="flex w-full cursor-pointer items-center justify-between gap-4 rounded-[0.3rem] py-3 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hazelnut lg:hidden"
         >
           {label}
           <svg aria-hidden viewBox="0 0 16 16" className="size-3.5 shrink-0">
@@ -46,7 +46,7 @@ export function CartIncludes() {
               className="flex items-baseline justify-between gap-4 border-b border-line/80 py-2 text-[0.95rem] leading-[1.4] text-ink lg:py-[0.45rem]"
             >
               <span>{item}</span>
-              <span className="shrink-0 text-[0.56rem] font-semibold tracking-[0.2em] text-sage-deep uppercase">Included</span>
+              <span className="shrink-0 text-[0.84rem] font-medium text-hazelnut">Included</span>
             </li>
           ))}
         </ul>

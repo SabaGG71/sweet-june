@@ -24,7 +24,7 @@ export type County = {
 /** LA County: named in their FAQ and old H1, drawn and named, no pages yet */
 export const losAngeles = { name: "Los Angeles County", label: [34.12, -118.22] as [number, number] }
 
-export const serviceTitle = "Where we serve"
+export const serviceTitle = "Where We Serve"
 export const serviceLine = "Based in Laguna Niguel, we travel all over Southern California."
 export const serviceFee = "A travel fee may apply past 60 miles."
 

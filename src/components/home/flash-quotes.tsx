@@ -114,7 +114,7 @@ export function FlashQuotes({ formId, title }: { formId: string; title: string }
       {slow && !loaded && (
         <p className="absolute inset-x-0 bottom-6 px-8 text-center text-[0.95rem] text-ink-2">
           Taking a while?{" "}
-          <a href={formUrl} target="_blank" rel="noopener" className="font-semibold text-sage-deep underline underline-offset-4">
+          <a href={formUrl} target="_blank" rel="noopener" className="font-semibold text-hazelnut underline underline-offset-4">
             Open the form on its own page
           </a>
         </p>
@@ -122,7 +122,7 @@ export function FlashQuotes({ formId, title }: { formId: string; title: string }
       <div ref={box} className="relative w-full" />
       <noscript>
         <p className="px-8 py-10 text-center text-[0.95rem] text-ink-2">
-          <a href={formUrl} className="font-semibold text-sage-deep underline underline-offset-4">
+          <a href={formUrl} className="font-semibold text-hazelnut underline underline-offset-4">
             Open our quote form
           </a>
         </p>

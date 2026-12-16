@@ -1,3 +1,4 @@
+import { h2 } from "@/components/site/type"
 import { galleryLine, galleryTitle } from "@/lib/gallery"
 import { GalleryGrid } from "./gallery-grid"
 
@@ -11,10 +12,7 @@ export function GalleryWall() {
     <section id="gallery" aria-labelledby="gallery-title" className="scroll-mt-20 px-5 pt-16 pb-20 sm:px-8 lg:scroll-mt-24 lg:px-10 lg:pt-24 lg:pb-28">
       <div className="mx-auto max-w-[86rem]">
         <div className="text-center">
-          <h2
-            id="gallery-title"
-            className="mx-auto max-w-[46rem] font-display text-[clamp(2.2rem,9vw,2.8rem)] leading-[0.98] tracking-[0.01em] text-balance text-sage-ink uppercase lg:text-[clamp(2.6rem,3.4vw,3.2rem)]"
-          >
+          <h2 id="gallery-title" className={`${h2} mx-auto max-w-[46rem] text-espresso`}>
             {galleryTitle}
           </h2>
           <p className="mt-3 text-[1.04rem] leading-[1.6] text-ink-2">{galleryLine}</p>

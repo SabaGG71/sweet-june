@@ -80,17 +80,17 @@ function html(b: Booking) {
   const body = rows(b)
     .map(
       ([k, v]) =>
-        `<tr><td style="padding:10px 16px 10px 0;color:#6c7062;font-size:13px;vertical-align:top;white-space:nowrap">${esc(k)}</td>` +
-        `<td style="padding:10px 0;color:#2c3026;font-size:15px;line-height:1.5;white-space:pre-wrap">${esc(v)}</td></tr>`,
+        `<tr><td style="padding:10px 16px 10px 0;color:#78604f;font-size:13px;vertical-align:top;white-space:nowrap">${esc(k)}</td>` +
+        `<td style="padding:10px 0;color:#3a1f15;font-size:15px;line-height:1.5;white-space:pre-wrap">${esc(v)}</td></tr>`,
     )
     .join("")
   return (
-    `<div style="font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;background:#f7f3ea;padding:24px">` +
-    `<div style="max-width:560px;margin:0 auto;background:#fffdf8;border:1px solid #e4ddcc;border-radius:14px;padding:24px 28px">` +
-    `<p style="margin:0 0 4px;color:#56603f;font-size:12px;letter-spacing:.18em;text-transform:uppercase">New booking request</p>` +
-    `<h1 style="margin:0 0 16px;color:#3f472d;font-size:22px;font-weight:600">${esc(b.name)}, ${esc(b.eventType)}</h1>` +
+    `<div style="font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;background:#faf6ed;padding:24px">` +
+    `<div style="max-width:560px;margin:0 auto;background:#fffcf6;border:1px solid #ddd2c2;border-radius:14px;padding:24px 28px">` +
+    `<p style="margin:0 0 4px;color:#6b492e;font-size:14px;font-weight:600">New booking request</p>` +
+    `<h1 style="margin:0 0 16px;color:#3a1f15;font-size:22px;font-weight:600">${esc(b.name)}, ${esc(b.eventType)}</h1>` +
     `<table style="border-collapse:collapse;width:100%">${body}</table>` +
-    `<p style="margin:20px 0 0;color:#6c7062;font-size:13px">Reply to this email to answer ${esc(b.name)} directly.</p>` +
+    `<p style="margin:20px 0 0;color:#78604f;font-size:13px">Reply to this email to answer ${esc(b.name)} directly.</p>` +
     `</div></div>`
   )
 }

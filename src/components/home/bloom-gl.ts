@@ -4,7 +4,8 @@
 // and the new photo settling into place. While a photo holds, it drifts in
 // very slowly. The photos themselves are the <img> elements already on the
 // page, so the browser picks the size and the first frame matches the image
-// the server sent.
+// the server sent. Each photo is made ready while the one before it holds; if
+// one can't be read, the slider goes back to its plain crossfade.
 
 export type BloomSlide = {
   img: () => HTMLImageElement | null
@@ -117,6 +118,8 @@ type Item = {
   origin: [number, number]
   since: number // when it arrived, for the settle and the drift
   settle: boolean // arrived by a bloom (the first photo just drifts)
+  busy: boolean // being made ready
+  misses: number // times it could not be read
 }
 
 const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
@@ -179,6 +182,8 @@ export function createBloom(
     origin: [s.focus[0], 1 - s.focus[1]],
     since: 0,
     settle: false,
+    busy: false,
+    misses: 0,
   }))
 
   let W = 0
@@ -193,6 +198,7 @@ export function createBloom(
   let raf = 0
   let drewFirst = false
   let lost = false
+  let retry = 0
   const cleanups: (() => void)[] = []
 
   function upload(i: number) {
@@ -206,9 +212,14 @@ export function createBloom(
     gl!.texParameteri(gl!.TEXTURE_2D, gl!.TEXTURE_MAG_FILTER, gl!.LINEAR)
     gl!.texParameteri(gl!.TEXTURE_2D, gl!.TEXTURE_WRAP_S, gl!.CLAMP_TO_EDGE)
     gl!.texParameteri(gl!.TEXTURE_2D, gl!.TEXTURE_WRAP_T, gl!.CLAMP_TO_EDGE)
+    let read = true
+    gl!.getError() // what is left from before isn't this photo's
     try {
       gl!.texImage2D(gl!.TEXTURE_2D, 0, gl!.RGB, gl!.RGB, gl!.UNSIGNED_BYTE, img)
     } catch {
+      read = false
+    }
+    if (!read || gl!.getError() !== gl!.NO_ERROR) {
       gl!.deleteTexture(tex)
       return false
     }
@@ -218,25 +229,35 @@ export function createBloom(
     return true
   }
 
-  // upload each photo as soon as its <img> has loaded, so a bloom never waits
-  slides.forEach((s, i) => {
-    const img = s.img()
-    if (!img) return
-    const onLoad = () => {
+  // Waits for a photo, decodes it and uploads it. Only the first photo has been
+  // painted by now, and Safari hands WebGL an empty picture for any it hasn't
+  // painted: without decode() they bloomed in black (found 2026-12-16).
+  function prepare(i: number) {
+    const item = items[i]
+    const img = slides[i].img()
+    if (item.tex || item.busy || lost || !img) return
+    item.busy = true
+    const done = () => {
+      item.busy = false
       if (lost) return
-      upload(i)
+      if (!upload(i)) {
+        if (++item.misses > 3) giveUp()
+        else retry = window.setTimeout(() => prepare(i), 300 * item.misses)
+        return
+      }
       if (wanted !== cur) begin(wanted)
       else if (!drewFirst) {
         items[cur].since = performance.now()
         wake()
       }
     }
-    if (img.complete && img.naturalWidth) queueMicrotask(onLoad)
+    const decode = () => img.decode().then(done, done)
+    if (img.complete && img.naturalWidth) decode()
     else {
-      img.addEventListener("load", onLoad)
-      cleanups.push(() => img.removeEventListener("load", onLoad))
+      img.addEventListener("load", decode, { once: true })
+      cleanups.push(() => img.removeEventListener("load", decode))
     }
-  })
+  }
 
   // object-fit: cover plus object-position, as a window into the texture
   function rect(item: Item, focus: readonly [number, number]): [number, number, number, number] {
@@ -257,7 +278,8 @@ export function createBloom(
   }
 
   function begin(i: number) {
-    if (!upload(i) || !items[cur].tex) return false
+    if (!items[i].tex) return prepare(i)
+    if (!items[cur].tex) return
     const now = performance.now()
     from = cur
     cur = i
@@ -268,7 +290,6 @@ export function createBloom(
     items[i].settle = true
     start = now
     wake()
-    return true
   }
 
   function draw(now: number) {
@@ -276,7 +297,10 @@ export function createBloom(
     const to = items[cur]
     if (!to.tex) return false
     const t = from >= 0 ? clamp01((now - start) / DURATION) : 1
-    if (t >= 1) from = -1
+    if (t >= 1 && from >= 0) {
+      from = -1
+      prepare((cur + 1) % items.length) // only now, so it never holds up a bloom
+    }
     const f = from >= 0 ? items[from] : to
 
     gl!.viewport(0, 0, W, H)
@@ -310,6 +334,7 @@ export function createBloom(
     if (!drewFirst) {
       drewFirst = true
       events.onFirstFrame()
+      prepare((cur + 1) % items.length)
     }
     return from >= 0 || now - to.since < DRIFT_MS
   }
@@ -324,18 +349,22 @@ export function createBloom(
     if (!raf && awake && !lost) raf = requestAnimationFrame(frame)
   }
 
-  const onLost = (e: Event) => {
-    e.preventDefault()
+  function giveUp() {
     lost = true
     cancelAnimationFrame(raf)
     raf = 0
     events.onLost()
+  }
+  const onLost = (e: Event) => {
+    e.preventDefault()
+    giveUp()
   }
   canvas.addEventListener("webglcontextlost", onLost)
   cleanups.push(() => canvas.removeEventListener("webglcontextlost", onLost))
 
   // the first photo starts its drift from the moment it is first drawn
   items[0].since = performance.now()
+  prepare(0)
 
   return {
     show(i) {
@@ -364,7 +393,9 @@ export function createBloom(
       }
     },
     destroy() {
+      lost = true
       cancelAnimationFrame(raf)
+      window.clearTimeout(retry)
       cleanups.forEach((c) => c())
       items.forEach((it) => it.tex && gl.deleteTexture(it.tex))
       gl.deleteBuffer(buf)

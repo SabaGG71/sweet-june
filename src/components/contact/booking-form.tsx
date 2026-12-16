@@ -33,7 +33,7 @@ const clock = () => Date.now()
 
 const ERROR = "#9c4426"
 const control =
-  "mt-2 block w-full rounded-[0.85rem] border border-line bg-milk px-4 text-[1rem] text-ink shadow-[0_1px_2px_rgba(44,48,38,0.04)] transition-colors placeholder:text-ink-3/70 hover:border-sage/70 focus-visible:border-sage-deep focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-sage-deep aria-[invalid=true]:border-[#9c4426] aria-[invalid=true]:bg-[#fdf6f2]"
+  "mt-2 block w-full rounded-[0.85rem] border border-line bg-milk px-4 text-[1rem] text-ink shadow-[0_1px_2px_rgba(58,31,21,0.04)] transition-colors placeholder:text-ink-3/70 hover:border-agave/70 focus-visible:border-hazelnut focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-hazelnut aria-[invalid=true]:border-[#9c4426] aria-[invalid=true]:bg-[#fdf6f2]"
 
 const check = (fd: FormData): BookingErrors => {
   const parsed = bookingSchema.safeParse(readBooking(fd))
@@ -115,7 +115,7 @@ export function BookingForm() {
         <input {...field("name")} type="text" autoComplete="name" required className={cn(control, "h-[3.25rem]")} />
       </Field>
       <Field label="Email" name="email" error={errors.email}>
-        <input {...field("email")} type="email" inputMode="email" autoComplete="email" required className={cn(control, "h-[3.25rem]")} />
+        <input {...field("email")} type="email" inputMode="email" autoComplete="email" spellCheck={false} required className={cn(control, "h-[3.25rem]")} />
       </Field>
       <Field label="Phone" optional name="phone" error={errors.phone}>
         <input {...field("phone")} type="tel" autoComplete="tel" className={cn(control, "h-[3.25rem]")} />
@@ -126,7 +126,7 @@ export function BookingForm() {
             {...field("eventType")}
             required
             defaultValue=""
-            className={cn(control, "h-[3.25rem] cursor-pointer appearance-none pr-11 invalid:text-ink-3/80 [&>option]:text-ink")}
+            className={cn(control, "h-[3.25rem] cursor-pointer appearance-none pr-11 invalid:text-ink-3/80 [&>option]:bg-milk [&>option]:text-ink")}
           >
             <option value="" disabled>
               Pick one
@@ -135,7 +135,7 @@ export function BookingForm() {
               <option key={t}>{t}</option>
             ))}
           </select>
-          <svg aria-hidden viewBox="0 0 16 16" className="pointer-events-none absolute right-4 bottom-[1.2rem] size-3.5 text-sage-deep">
+          <svg aria-hidden viewBox="0 0 16 16" className="pointer-events-none absolute right-4 bottom-[1.2rem] size-3.5 text-hazelnut">
             <path d="M3.5 6 8 10.5 12.5 6" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </div>
@@ -149,10 +149,10 @@ export function BookingForm() {
         />
       </Field>
       <Field label="Number of guests" name="guests" error={errors.guests}>
-        <input {...field("guests")} type="number" inputMode="numeric" min={1} step={1} placeholder="About how many?" required className={cn(control, "h-[3.25rem]")} />
+        <input {...field("guests")} type="number" inputMode="numeric" min={1} step={1} placeholder="About how many?" autoComplete="off" required className={cn(control, "h-[3.25rem]")} />
       </Field>
       <Field label="Event location" name="location" error={errors.location}>
-        <input {...field("location")} type="text" placeholder="City or zip code" required className={cn(control, "h-[3.25rem]")} />
+        <input {...field("location")} type="text" placeholder="City or zip code" autoComplete="off" required className={cn(control, "h-[3.25rem]")} />
       </Field>
       <Field label="Tell us about your event" optional name="message" error={errors.message} className="sm:col-span-2">
         <textarea
@@ -189,7 +189,7 @@ export function BookingForm() {
         <button
           type="submit"
           aria-disabled={pending || undefined}
-          className="group/send inline-flex h-14 shrink-0 items-center justify-center gap-2.5 rounded-[0.85rem] bg-sage-deep px-7 text-[1.02rem] font-medium text-white transition-[background-color,transform] duration-200 hover:bg-sage-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-deep active:translate-y-px aria-disabled:cursor-progress aria-disabled:bg-sage-ink max-sm:w-full"
+          className="group/send inline-flex h-14 shrink-0 items-center justify-center gap-2.5 rounded-[0.85rem] bg-hazelnut px-7 text-[1.02rem] font-medium whitespace-nowrap text-milk max-[22rem]:px-4 transition-[background-color,transform] duration-200 hover:bg-espresso focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hazelnut active:translate-y-px aria-disabled:cursor-progress aria-disabled:bg-espresso max-sm:w-full"
         >
           {pending ? "Sending your request…" : "Send my booking request"}
           {!pending && (
@@ -198,7 +198,7 @@ export function BookingForm() {
             </svg>
           )}
         </button>
-        <p className="text-[0.92rem] leading-[1.5] text-ink-2 max-sm:text-center">We’ll email you a free custom quote within 24 hours.</p>
+        <p className="text-[0.92rem] leading-[1.5] text-balance text-ink-2 max-sm:text-center">We’ll email you a free custom quote within 24 hours.</p>
       </div>
       <p className="sr-only" aria-live="polite">
         {pending ? "Sending your request" : ""}
@@ -225,7 +225,7 @@ function Field({
   return (
     <div className={className}>
       <div className="flex items-baseline justify-between gap-3">
-        <label htmlFor={`booking-${name}`} className="text-[0.92rem] font-medium text-sage-ink">
+        <label htmlFor={`booking-${name}`} className="text-[0.92rem] font-medium text-espresso">
           {label}
         </label>
         {optional && <span className="text-[0.8rem] text-ink-3">Optional</span>}
@@ -247,22 +247,22 @@ function Field({
 function ThankYou({ email, date, preview }: { email: string; date: string; preview: boolean }) {
   return (
     <div className="rounded-[1.6rem] bg-milk px-6 py-10 text-center ring-1 ring-line/70 sm:px-10" role="status">
-      <Image src="/brand/sweet-june-honeysuckle.png" alt="" aria-hidden width={500} height={500} unoptimized className="mx-auto size-14" />
-      <h2 ref={(el) => el?.focus()} tabIndex={-1} className="mt-4 font-display text-[clamp(2rem,4vw,2.6rem)] leading-[1.05] text-sage-ink uppercase outline-none">
-        Thank you!
+      <Image src="/brand/drawings/cheers-espresso.webp" alt="" aria-hidden width={784} height={557} unoptimized className="mx-auto h-[5.5rem] w-auto" />
+      <h2 ref={(el) => el?.focus()} tabIndex={-1} className="mt-4 font-display text-[clamp(2.4rem,4.6vw,3.1rem)] leading-[1.05] text-espresso outline-none">
+        Thank You!
       </h2>
       <p className="mx-auto mt-4 max-w-[30rem] text-[1.05rem] leading-[1.7] text-pretty text-ink-2">
         We have your request for {longDate(date)}. Your custom quote will be ready in 24 hours or less, and we’ll email it to{" "}
-        <span className="font-semibold break-all text-sage-ink">{email}</span>.
+        <span className="font-semibold break-all text-espresso">{email}</span>.
       </p>
       <p className="mt-3 text-[0.98rem] leading-[1.6] text-ink-2">
         Questions in the meantime? Call or text{" "}
-        <a href={`tel:${site.phone.tel}`} className="font-semibold whitespace-nowrap text-sage-deep underline decoration-sage-deep/30 underline-offset-4 hover:decoration-sage-deep">
+        <a href={`tel:${site.phone.tel}`} className="font-semibold whitespace-nowrap text-hazelnut underline decoration-hazelnut/30 underline-offset-4 hover:decoration-hazelnut">
           {site.phone.display}
         </a>
         .
       </p>
-      <p className="mt-6 font-display text-[1.35rem] text-sage-ink">Alexis &amp; Zach</p>
+      <p className="mt-6 font-display text-[1.35rem] text-espresso">Alexis &amp; Zach</p>
       {preview && (
         <p className="mx-auto mt-5 max-w-88 rounded-[0.7rem] bg-honey-soft/60 px-3 py-2 text-[0.8rem] text-ink-2">
           Preview only: Resend isn’t connected yet, so no email went out.

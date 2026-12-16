@@ -32,7 +32,7 @@ export default function FaqPage() {
   return (
     <>
       <Header />
-      <main>
+      <main id="main" className="scroll-mt-28">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
         <FaqHero />
         <AnswerMenu />

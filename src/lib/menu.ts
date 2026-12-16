@@ -19,7 +19,7 @@ export const menuIntro =
 export const menuParts: MenuPart[] = [
   {
     id: "espresso-bar",
-    name: "Espresso bar",
+    name: "Espresso Bar",
     note: "Unlimited at every booking",
     drinks: [
       { name: "Lattes", text: "Rich, smooth espresso and steamed milk with one of our house-made syrups." },
@@ -29,12 +29,12 @@ export const menuParts: MenuPart[] = [
   },
   {
     id: "other-drinks",
-    name: "Other drinks",
+    name: "Other Drinks",
     note: "Also on the standard menu",
     drinks: [
-      { name: "Masala chai", text: "Bold black tea, aromatic spices and creamy milk. Comfort with every sip." },
-      { name: "Hot chocolate", text: "Velvety chocolate sauce and steamed milk, rich and indulgent." },
-      { name: "Herbal teas", text: "A soothing, caffeine-free blend of carefully selected botanicals." },
+      { name: "Masala Chai", text: "Bold black tea, aromatic spices and creamy milk. Comfort with every sip." },
+      { name: "Hot Chocolate", text: "Velvety chocolate sauce and steamed milk, rich and indulgent." },
+      { name: "Herbal Teas", text: "A soothing, caffeine-free blend of carefully selected botanicals." },
     ],
   },
   {
@@ -43,20 +43,20 @@ export const menuParts: MenuPart[] = [
     note: "Add them to your menu",
     drinks: [
       { name: "Matcha", text: "High-quality green tea powder and milk. Vibrant, smooth and energizing." },
-      { name: "Cold brew", text: "Naturally sweet coffee, steeped for hours. Bold flavor without the acidity." },
-      { name: "Strawberry matcha", seasonal: true, text: "Earthy matcha with the sweet, fruity essence of fresh strawberries." },
+      { name: "Cold Brew", text: "Naturally sweet coffee, steeped for hours. Bold flavor without the acidity." },
+      { name: "Strawberry Matcha", seasonal: true, text: "Earthy matcha with the sweet, fruity essence of fresh strawberries." },
     ],
   },
   {
     id: "syrups",
-    name: "House-made syrups",
+    name: "House-made Syrups",
     note: "You choose three for your event",
     drinks: [
       { name: "Vanilla" },
-      { name: "Honey cinnamon" },
+      { name: "Honey Cinnamon" },
       { name: "Caramel" },
       { name: "Mocha" },
-      { name: "Orange cardamom" },
+      { name: "Orange Cardamom" },
       { name: "Lavender" },
     ],
   },
@@ -65,7 +65,7 @@ export const menuParts: MenuPart[] = [
 /** the last part is a photo of its own: the sign they made for a bride and groom */
 export const signature = {
   id: "signature-drinks",
-  name: "Signature drinks",
+  name: "Signature Drinks",
   note: "An upgrade, made just for your day",
   text: "Create your own signature coffee drink from our wide range of syrups, milks and flavorings. We’ll feature it at your event.",
   seen: "On this sign: a vanilla latte for the bride, a honey lavender latte for the groom.",

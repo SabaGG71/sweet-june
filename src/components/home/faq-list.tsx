@@ -25,8 +25,8 @@ export function FaqList({ items = homeFaqs }: { items?: Faq[] } = {}) {
             className={cn(
               "rounded-[1.3rem] ring-1 transition-[background-color,box-shadow,translate] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
               on
-                ? "-translate-y-0.5 bg-white shadow-[0_2px_4px_rgba(63,71,45,0.05),0_22px_44px_-28px_rgba(63,71,45,0.5)] ring-line/80"
-                : "bg-milk shadow-[0_2px_4px_rgba(63,71,45,0),0_22px_44px_-28px_rgba(63,71,45,0)] ring-line/60 hover:bg-white",
+                ? "-translate-y-0.5 bg-white shadow-[0_2px_4px_rgba(58,31,21,0.05),0_22px_44px_-28px_rgba(58,31,21,0.5)] ring-line/80"
+                : "bg-milk shadow-[0_2px_4px_rgba(58,31,21,0),0_22px_44px_-28px_rgba(58,31,21,0)] ring-line/60 hover:bg-white",
             )}
           >
             <h3>
@@ -36,16 +36,16 @@ export function FaqList({ items = homeFaqs }: { items?: Faq[] } = {}) {
                 aria-expanded={on}
                 aria-controls={a}
                 onClick={() => setOpen(on ? -1 : i)}
-                className="group/faq flex w-full cursor-pointer items-center justify-between gap-5 rounded-[1.3rem] px-5 py-3.5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-deep sm:px-6 lg:px-7 lg:py-5"
+                className="group/faq flex w-full cursor-pointer items-center justify-between gap-5 rounded-[1.3rem] px-5 py-3.5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hazelnut sm:px-6 lg:px-7 lg:py-5"
               >
-                <span className="font-display text-[1.2rem] leading-[1.2] text-sage-ink lg:text-[1.38rem]">
+                <span className="font-display text-[1.2rem] leading-[1.2] text-espresso lg:text-[1.38rem]">
                   {f.q}
                 </span>
                 <span
                   aria-hidden
                   className={cn(
                     "grid size-9 shrink-0 place-items-center rounded-full transition-colors duration-300",
-                    on ? "bg-honey-soft text-sage-ink" : "bg-sage-mist text-sage-deep group-hover/faq:bg-sage-soft",
+                    on ? "bg-honey-soft text-espresso" : "bg-oat-soft text-hazelnut group-hover/faq:bg-agave-soft",
                   )}
                 >
                   <svg viewBox="0 0 16 16" className="size-3.5">

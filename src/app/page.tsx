@@ -22,7 +22,7 @@ export default function Home() {
   return (
     <>
       <Header />
-      <main>
+      <main id="main" className="scroll-mt-28">
         <Hero />
         <ClientLogos />
         <Reviews />

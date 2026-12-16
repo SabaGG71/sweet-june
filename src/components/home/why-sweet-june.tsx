@@ -1,4 +1,6 @@
+import Image from "next/image"
 import { QuoteButton } from "@/components/site/quote-button"
+import { h3 } from "@/components/site/type"
 import { whyDetails, whyLine, whyLineText, whyStory } from "@/lib/why"
 import { WhyLine } from "./why-line"
 
@@ -15,20 +17,30 @@ export function WhySweetJune() {
         <WhyLine line={whyLine} text={whyLineText} />
 
         <div className="mt-12 grid grid-cols-1 gap-y-12 lg:mt-20 lg:grid-cols-12 lg:gap-x-10">
-          <div className="lg:col-span-5">
-            <h3 className="text-[0.72rem] font-semibold tracking-[0.24em] text-sage-deep uppercase">How it started</h3>
-            <p className="mt-4 max-w-[30rem] text-[1.06rem] leading-[1.72] text-pretty text-ink-2 lg:text-[1.1rem]">{whyStory}</p>
+          <div className="relative lg:col-span-5">
+            <h3 className={`${h3} text-espresso`}>How It Started</h3>
+            <p className="mt-3.5 max-w-[30rem] text-[1.04rem] leading-[1.7] text-pretty text-ink-2 lg:text-[1.06rem]">{whyStory}</p>
             <div className="mt-8">
               <QuoteButton />
             </div>
+            {/* one of the brand's five drawings; each stands once on this page */}
+            <Image
+              src="/brand/drawings/plant-espresso.webp"
+              alt=""
+              aria-hidden
+              width={604}
+              height={1002}
+              unoptimized
+              className="pointer-events-none absolute right-6 bottom-0 hidden h-[13rem] w-auto select-none lg:block xl:right-12"
+            />
           </div>
 
           <div className="max-w-[44rem] lg:col-span-6 lg:col-start-7">
-            <h3 className="text-[0.72rem] font-semibold tracking-[0.24em] text-sage-deep uppercase">The details</h3>
+            <h3 className={`${h3} text-espresso`}>The Details</h3>
             <dl className="mt-4 border-b border-line">
               {whyDetails.map((d) => (
-                <div key={d.term} className="grid grid-cols-[6.25rem_1fr] gap-x-5 border-t border-line py-4 sm:grid-cols-[8.5rem_1fr] sm:gap-x-6 lg:py-[1.1rem]">
-                  <dt className="pt-[0.3rem] text-[0.7rem] font-semibold tracking-[0.2em] text-sage-deep uppercase">{d.term}</dt>
+                <div key={d.term} className="grid grid-cols-[6.25rem_1fr] gap-x-5 border-t border-line py-4 sm:grid-cols-[8rem_1fr] sm:gap-x-6 lg:py-[1.1rem]">
+                  <dt className="text-[1rem] leading-[1.6] font-semibold text-hazelnut">{d.term}</dt>
                   <dd className="text-[1rem] leading-[1.6] text-pretty text-ink-2">{d.text}</dd>
                 </div>
               ))}

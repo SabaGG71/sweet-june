@@ -1,22 +1,21 @@
 "use client"
 
-import Image from "next/image"
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type KeyboardEvent, type ReactNode } from "react"
 import { Stars } from "@/components/site/stars"
-import { WavyFrame } from "@/components/site/wavy-frame"
 import type { Review, ReviewGroup } from "@/lib/reviews"
+import { checkerboard } from "@/lib/textures"
 import { cn } from "@/lib/utils"
 
-const PHOTO = "/photos/reviews/iced-matcha-and-iced-latte-in-sweet-june-coffee-cups.webp"
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 
 type Google = { rating: number; count: number; url: string }
 
-// The reviews section. Sweet June's own menu sign (wavy line, caps, two
-// headings) remade as a frosted acrylic sign that reads REVIEWS, standing
-// over their own photo of two drinks in Sweet June cups. Each line on the
-// sign is a phrase from a real Google review; picking one circles it in
-// honey and shows that whole review beside the sign, the phrase underlined.
+// The reviews section. The oval from Sweet June's logo, as large as a sign,
+// lying on the painted checkerboard of their brand guide (2026-12-16; before
+// that it was a glass sign over a photo of cups with their old logo). Each
+// line on the sign is a phrase from a real Google review; picking one circles
+// it in honey and shows that whole review beside the sign, the phrase
+// underlined.
 // One review at a time. The sign is a radio group: arrow keys move along it.
 // The reviews move on by themselves every six seconds (Saba, 2026-12-09:
 // "switch automatically, in 6 seconds or so"): a honey ring round the pause
@@ -141,23 +140,19 @@ export function ReviewsBoard({ groups, first, google }: { groups: ReviewGroup[];
       }}
       className="grid grid-cols-1 gap-x-14 gap-y-10 lg:grid-cols-12 xl:gap-x-20"
     >
-      {/* the sign, over their photo */}
-      <div className="relative isolate min-w-0 overflow-hidden rounded-[1.35rem] bg-sage-mist lg:col-span-6 lg:rounded-[1.6rem]">
-        <Image
-          src={PHOTO}
-          alt="An iced matcha and an iced latte in clear cups with round Sweet June Coffee Co. stickers, on a brick ledge in front of green leaves"
-          fill
-          sizes="(min-width: 1024px) 46vw, 92vw"
-          className="object-cover"
-          style={{ objectPosition: "50% 78%" }}
-        />
-        <div className="relative px-5 py-10 sm:px-12 sm:py-14 lg:px-[clamp(2rem,4.6vw,4.5rem)] lg:py-[clamp(3.5rem,5.2vw,5.25rem)]">
-          <div className="sj-glass mx-auto max-w-[26.5rem] rounded-[1.15rem] px-5 pt-8 pb-6 text-center [--glass-tint:0.78] sm:px-8 lg:pt-7">
-            <WavyFrame inset={10} amplitude={2.3} wavelength={26} radius={10} strokeWidth={1.3} className="text-honey" />
-
-            <h2 id="reviews-title" className="font-display text-[2.05rem] leading-none tracking-[0.12em] text-sage-ink uppercase">
+      {/* the sign: their logo's oval, on the checkerboard */}
+      <div
+        className="relative grid min-w-0 place-items-center overflow-hidden rounded-[1.25rem] px-3 py-8 sm:px-12 sm:py-12 lg:col-span-6 lg:px-8 lg:py-[clamp(2.5rem,4vw,3.75rem)]"
+        style={checkerboard}
+      >
+        <div className="relative w-full max-w-[27.5rem] rounded-[7.5rem] bg-milk px-4 pt-12 pb-11 text-center max-[22rem]:pb-14 shadow-[0_2px_6px_rgba(58,31,21,0.25),0_30px_60px_-24px_rgba(24,8,2,0.75)] sm:rounded-[11rem] sm:px-8 sm:pt-14 sm:pb-12">
+          <span aria-hidden className="pointer-events-none absolute inset-2.5 rounded-[6.9rem] border-[1.5px] border-espresso sm:inset-3 sm:rounded-[10.3rem]" />
+          <div className="relative">
+            <h2 id="reviews-title" className="font-display text-[2.5rem] leading-none tracking-[0.02em] text-espresso uppercase">
               Reviews
             </h2>
+            {/* the short rule under the name, as in the logo */}
+            <span aria-hidden className="mx-auto mt-4 block h-[1.5px] w-28 bg-espresso" />
 
             <div
               role="radiogroup"
@@ -168,10 +163,10 @@ export function ReviewsBoard({ groups, first, google }: { groups: ReviewGroup[];
             >
               {groups.map((g) => (
                 <div key={g.label}>
-                  <p aria-hidden className="text-[0.7rem] font-semibold tracking-[0.24em] text-sage-ink uppercase">
+                  <p aria-hidden className="text-[0.95rem] font-medium text-hazelnut">
                     {g.label}
                   </p>
-                  <div className="mt-2 flex flex-col items-center">
+                  <div className="mt-1 flex flex-col items-center">
                     {g.reviews.map((r) => {
                       const i = all.indexOf(r)
                       const on = i === index
@@ -188,7 +183,7 @@ export function ReviewsBoard({ groups, first, google }: { groups: ReviewGroup[];
                           tabIndex={on ? 0 : -1}
                           onClick={() => pick(i, { reveal: true })}
                           className={cn(
-                            "rounded-md px-3 py-[0.3rem] font-display text-[1.04rem] leading-[1.22] tracking-[0.05em] text-sage-ink uppercase focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-deep lg:text-[1.06rem]",
+                            "rounded-md px-3 py-[0.28rem] font-display text-[1.22rem] leading-[1.2] text-espresso focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hazelnut lg:text-[1.3rem]",
                           )}
                         >
                           <span className="relative inline-block max-w-[22rem] text-balance">
@@ -203,13 +198,12 @@ export function ReviewsBoard({ groups, first, google }: { groups: ReviewGroup[];
               ))}
             </div>
 
-            <p id="reviews-hint" className="mt-6 text-[0.66rem] font-semibold tracking-[0.22em] text-ink-2 uppercase">
+            <p id="reviews-hint" className="mt-6 text-[0.9rem] leading-[1.5] text-ink-2 max-[22rem]:text-[0.82rem]">
               Pick a line to read the review
             </p>
-            <p className="mt-1 text-[0.66rem] tracking-[0.22em] text-ink-2 uppercase">
+            <p className="text-[0.9rem] leading-[1.5] text-ink-2 max-[22rem]:text-[0.82rem]">
               {google.rating.toFixed(1)} on Google · {google.count} reviews
             </p>
-            <p className="mt-3 font-display text-[0.84rem] tracking-[0.18em] text-sage-ink uppercase">Sweet June Coffee</p>
           </div>
         </div>
       </div>
@@ -239,9 +233,9 @@ export function ReviewsBoard({ groups, first, google }: { groups: ReviewGroup[];
             href={google.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-2 rounded-[0.3rem] text-[0.95rem] font-semibold text-sage-deep hover:text-sage-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-deep"
+            className="group inline-flex items-center gap-2 rounded-[0.3rem] text-[0.95rem] font-semibold text-hazelnut hover:text-espresso focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hazelnut"
           >
-            <span className="underline-offset-4 group-hover:underline">Read all {google.count} reviews on Google</span>
+            <span className="underline decoration-hazelnut/35 underline-offset-4 transition-colors group-hover:decoration-hazelnut">Read all {google.count} reviews on Google</span>
             <svg viewBox="0 0 16 16" aria-hidden className="size-3.5 fill-none stroke-current" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
               <path d="M5 11 11 5M6 5h5v5" />
             </svg>
@@ -255,7 +249,7 @@ export function ReviewsBoard({ groups, first, google }: { groups: ReviewGroup[];
               type="button"
               onClick={() => setChoice(!playing)}
               aria-label={playing ? "Stop moving through the reviews" : "Move through the reviews by themselves"}
-              className="relative grid size-10 cursor-pointer place-items-center rounded-full text-sage-deep transition-colors hover:bg-sage-deep/[0.07] hover:text-sage-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-deep"
+              className="relative grid size-10 cursor-pointer place-items-center rounded-full text-hazelnut transition-colors hover:bg-hazelnut/[0.07] hover:text-espresso focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hazelnut"
             >
               {/* the six seconds, filling round the button */}
               <svg aria-hidden viewBox="0 0 40 40" className="absolute inset-0 size-full -rotate-90">
@@ -293,25 +287,27 @@ export function ReviewsBoard({ groups, first, google }: { groups: ReviewGroup[];
 
 function ReviewText({ review, animate }: { review: Review; animate: boolean }) {
   const length = review.text.join(" ").length
+  // short ones large, long ones smaller, so on phones they come out closer in
+  // height and less is left empty under a short one
   const size =
     length <= 180
-      ? "text-[clamp(1.55rem,2.5vw,2.3rem)] leading-[1.18]"
+      ? "text-[clamp(2.05rem,2.75vw,2.6rem)] leading-[1.14]"
       : length <= 450
-        ? "text-[clamp(1.18rem,1.6vw,1.55rem)] leading-[1.4]"
-        : "text-[clamp(1.04rem,1.2vw,1.2rem)] leading-[1.58]"
+        ? "text-[clamp(1.4rem,1.75vw,1.7rem)] leading-[1.34]"
+        : "text-[clamp(1.08rem,1.32vw,1.32rem)] leading-[1.42] lg:leading-[1.5]"
   const [y, m] = review.date.split("-")
   return (
     <article className={animate ? "sj-review-in" : undefined}>
-      <p className="flex flex-wrap items-baseline gap-x-2.5 text-[0.74rem] font-semibold tracking-[0.2em] text-sage-deep uppercase">
+      <p className="flex flex-wrap items-baseline gap-x-2.5 text-[0.98rem] font-semibold text-hazelnut">
         <span>{review.event}</span>
-        <span aria-hidden className="text-line">
+        <span aria-hidden className="text-agave">
           ·
         </span>
-        <span className="font-medium text-ink-3">
+        <span className="font-normal text-ink-3">
           {MONTHS[Number(m) - 1]} {y}
         </span>
       </p>
-      <blockquote className={cn("mt-5 font-display text-pretty text-ink-2", size)}>
+      <blockquote className={cn("mt-4 font-display text-pretty text-ink-2", size)}>
         {review.text.map((para, k) => (
           <p key={k} className={k ? "mt-[0.65em]" : undefined}>
             {underline(para, review.line, animate)}
@@ -339,7 +335,7 @@ function underline(para: string, line: string, animate: boolean): ReactNode {
   return (
     <>
       {para.slice(0, at)}
-      <span className={cn("sj-quoted text-sage-ink", animate && "sj-quoted-in")}>{para.slice(at, at + line.length)}</span>
+      <span className={cn("sj-quoted text-espresso", animate && "sj-quoted-in")}>{para.slice(at, at + line.length)}</span>
       {para.slice(at + line.length)}
     </>
   )
@@ -422,7 +418,7 @@ function StepButton({ label, onClick, children }: { label: string; onClick: () =
       type="button"
       onClick={onClick}
       aria-label={label}
-      className="grid size-10 place-items-center rounded-full text-sage-deep transition-colors hover:bg-sage-deep/[0.07] hover:text-sage-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-deep"
+      className="grid size-10 place-items-center rounded-full text-hazelnut transition-colors hover:bg-hazelnut/[0.07] hover:text-espresso focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hazelnut"
     >
       <svg viewBox="0 0 16 16" aria-hidden className="size-[1.05rem] fill-none stroke-current" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
         {children}

@@ -1,18 +1,18 @@
 import { cn } from "@/lib/utils"
 import { QUOTE_HREF, QUOTE_LABEL, QUOTE_LABEL_SHORT } from "@/lib/site"
 
-// The one quote button (house rules 13 and 14): same words everywhere, a solid
-// deep-sage button, always going to a quote form: the homepage's by default,
+// The one quote button (house rules 13 and 14): same words everywhere, solid
+// Hazelnut on light grounds and milk on coloured ones, always going to a quote form: the homepage's by default,
 // the one on the same page where a page has its own (the contact page).
 export function QuoteButton({
   short = false,
-  tone = "sage",
+  tone = "hazelnut",
   size = "md",
   href = QUOTE_HREF,
   className,
 }: {
   short?: boolean
-  tone?: "sage" | "milk"
+  tone?: "hazelnut" | "milk"
   size?: "sm" | "md" | "lg"
   href?: string
   className?: string
@@ -21,12 +21,12 @@ export function QuoteButton({
     <a
       href={href}
       className={cn(
-        "group/quote inline-flex shrink-0 items-center justify-center gap-2.5 rounded-[0.8rem] font-medium tracking-[0.005em] whitespace-nowrap transition-[background-color,color,transform] duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-deep active:translate-y-px",
+        "group/quote inline-flex shrink-0 items-center justify-center gap-2.5 rounded-[0.8rem] font-medium tracking-[0.005em] whitespace-nowrap transition-[background-color,color,transform] duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hazelnut active:translate-y-px",
         size === "sm" && "h-10 px-4 text-[0.9rem]",
         size === "md" && "h-12 px-5.5 text-[0.98rem]",
         size === "lg" && "h-14 px-7 text-[1.05rem]",
-        tone === "sage" && "bg-sage-deep text-white hover:bg-sage-ink",
-        tone === "milk" && "bg-milk text-sage-ink hover:bg-white",
+        tone === "hazelnut" && "bg-hazelnut text-milk hover:bg-espresso",
+        tone === "milk" && "bg-milk text-espresso hover:bg-white",
         className,
       )}
     >

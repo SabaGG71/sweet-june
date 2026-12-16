@@ -2,9 +2,9 @@ import { proof } from "@/lib/proof"
 import { firstReview, googleReviewsUrl, reviewGroups } from "@/lib/reviews"
 import { ReviewsBoard } from "./reviews-board"
 
-// Reviews (Saba, 2026-12-08: real reviews, creative). Their menu sign as a
-// pane of glass that lists phrases from real Google reviews; the whole review
-// shows beside it. Rating and count from proof.ts, never rounded up.
+// Reviews (Saba, 2026-12-08: real reviews, creative). Their logo's oval as a
+// sign that lists phrases from real Google reviews; the whole review shows
+// beside it. Rating and count from proof.ts, never rounded up.
 export function Reviews() {
   const google = proof.google
   if (!google) return null

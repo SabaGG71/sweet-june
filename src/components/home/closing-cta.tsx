@@ -4,6 +4,7 @@ import Image from "next/image"
 import { useState } from "react"
 import { QuoteButton } from "@/components/site/quote-button"
 import { Stars } from "@/components/site/stars"
+import { h2Small, script } from "@/components/site/type"
 import { galleryPhotos, type GalleryPhoto } from "@/lib/gallery"
 import { proof } from "@/lib/proof"
 import { site } from "@/lib/site"
@@ -37,7 +38,7 @@ function Row({ photos, reverse, paused }: { photos: GalleryPhoto[]; reverse?: bo
         photos.map((p) => (
           <div
             key={`${copy}-${p.id}`}
-            className="relative mr-2.5 h-[10.5rem] shrink-0 overflow-hidden rounded-[0.9rem] bg-paper-2 sm:h-[13rem] lg:mr-3.5 lg:h-[16.5rem] lg:rounded-[1.1rem]"
+            className="relative mr-2.5 h-[10.5rem] shrink-0 overflow-hidden rounded-[0.9rem] bg-oat sm:h-[13rem] lg:mr-3.5 lg:h-[16.5rem] lg:rounded-[1.1rem]"
             style={{ aspectRatio: `${p.w} / ${p.h}` }}
           >
             <Image src={p.src} alt="" fill sizes="(min-width: 1024px) 22rem, (min-width: 640px) 17.5rem, 14rem" className="object-cover" />
@@ -51,7 +52,7 @@ function Row({ photos, reverse, paused }: { photos: GalleryPhoto[]; reverse?: bo
 export function ClosingCta() {
   const [paused, setPaused] = useState(false)
   const google = proof.google
-  const link = "font-semibold text-sage-deep underline decoration-sage-deep/30 underline-offset-4 transition-colors hover:decoration-sage-deep"
+  const link = "font-semibold text-hazelnut underline decoration-hazelnut/30 underline-offset-4 transition-colors hover:decoration-hazelnut"
 
   return (
     <section aria-labelledby="cta-title" className="relative overflow-hidden pt-6 pb-16 lg:pt-10 lg:pb-28">
@@ -68,20 +69,9 @@ export function ClosingCta() {
           lower row on phones (where it is taller than the wall) */}
       <div className="relative z-10 -mt-[9.5rem] px-4 sm:-mt-[11rem] lg:pointer-events-none lg:absolute lg:inset-x-0 lg:top-10 lg:bottom-28 lg:mt-0 lg:grid lg:place-items-center">
         <div className="sj-glass pointer-events-auto mx-auto w-full max-w-[36rem] rounded-[1.6rem] px-6 pt-7 pb-7 text-center [--glass-tint:0.74] sm:px-10 sm:pt-9 sm:pb-9">
-          <Image
-            src="/brand/sweet-june-honeysuckle.png"
-            alt=""
-            aria-hidden
-            width={500}
-            height={500}
-            unoptimized
-            className="mx-auto -mt-1 h-12 w-12 select-none sm:h-14 sm:w-14"
-          />
-          <h2
-            id="cta-title"
-            className="mt-2 font-display text-[clamp(2rem,8.4vw,2.6rem)] leading-[0.98] tracking-[0.01em] text-balance text-sage-ink uppercase lg:text-[clamp(2.5rem,3.2vw,3rem)]"
-          >
-            Let’s caffeinate your next event
+          <p className={`${script} text-hazelnut`}>All over Southern California</p>
+          <h2 id="cta-title" className={`${h2Small} mt-1 text-espresso`}>
+            Let’s Caffeinate Your Next Event
           </h2>
           <p className="mx-auto mt-4 max-w-[26rem] text-[1.02rem] leading-[1.6] text-pretty text-ink-2">
             Tell us your date and we’ll email you a free quote within 24 hours.
@@ -91,9 +81,11 @@ export function ClosingCta() {
           </div>
           <div className="mt-5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-[0.86rem] text-ink-2">
             {google && (
-              <span className="inline-flex items-center gap-2">
+              <span className="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
                 <Stars />
-                {google.rating.toFixed(1)} on Google · {google.count} reviews
+                <span className="whitespace-nowrap">
+                  {google.rating.toFixed(1)} on Google · {google.count} reviews
+                </span>
               </span>
             )}
             <span aria-hidden className="hidden text-line sm:inline">
@@ -114,7 +106,7 @@ export function ClosingCta() {
         type="button"
         onClick={() => setPaused((p) => !p)}
         aria-label={paused ? "Move the photos again" : "Stop the moving photos"}
-        className="sj-glass absolute top-8 right-3 z-20 grid size-10 cursor-pointer place-items-center rounded-full text-sage-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-deep motion-reduce:hidden lg:top-auto lg:right-8 lg:bottom-[7.6rem]"
+        className="sj-glass absolute top-8 right-3 z-20 grid size-10 cursor-pointer place-items-center rounded-full text-espresso focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hazelnut motion-reduce:hidden lg:top-auto lg:right-8 lg:bottom-[7.6rem]"
       >
         <svg aria-hidden viewBox="0 0 16 16" className="size-3 fill-current">
           {paused ? <path d="M5 3.2v9.6L12.6 8z" /> : <path d="M4 3h2.6v10H4zM9.4 3H12v10H9.4z" />}

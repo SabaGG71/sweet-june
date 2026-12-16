@@ -74,6 +74,9 @@ export const PHOTOS = [
   { src: "client-2026-12-13/cart-deck-white-house.jpeg", out: "gallery/sweet-june-coffee-cart-on-a-sunny-deck" },
   // brand activations in Our catering services: the RYZE cart, cut 4 by 5
   { src: "client-2026-12-13/ryze-mushroom-coffee-cart.jpeg", out: "services/sweet-june-coffee-cart-for-ryze-mushroom-coffee" },
+  // the cup with their new logo, from page 12 of their brand guide
+  // (2026-12-16), without the dark line down its left edge
+  { src: "brand-2026-12-16/from-the-guide/new-cup.jpeg", out: "brand/sweet-june-coffee-cup-beside-a-monstera", crop: [0.0115, 0, 0.9885, 1] },
 ]
 
 const only = process.argv[2]

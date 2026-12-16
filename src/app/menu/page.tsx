@@ -14,7 +14,7 @@ import { site } from "@/lib/site"
 // each part of the menu, then a small FAQ about the drinks (Saba, 2026-12-16),
 // the closing photo wall and the footer.
 export const metadata: Metadata = {
-  title: "Coffee Cart Catering | Sweet June Menu",
+  title: "Coffee Cart Catering | Sweet June Menu | Sweet June Coffee",
   description:
     "Elevate your event with Sweet June’s customizable coffee cart. Enjoy our unlimited espresso bar, personalized menu items, all featuring house-made syrups.",
   alternates: { canonical: "/menu" },
@@ -31,15 +31,18 @@ export default function MenuPage() {
         "@type": "MenuSection",
         name: p.name,
         description: p.note,
-        hasMenuItem: p.drinks.map((d) => ({ "@type": "MenuItem", name: d.name, ...(d.text && { description: d.text }) })),
+        hasMenuItem: p.drinks.map((d) => {
+          const text = [d.seasonal && "Seasonal.", d.text].filter(Boolean).join(" ")
+          return { "@type": "MenuItem", name: d.name, ...(text && { description: text }) }
+        }),
       })),
-      { "@type": "MenuSection", name: signature.name, description: signature.text },
+      { "@type": "MenuSection", name: signature.name, description: `${signature.note}. ${signature.text}` },
     ],
   }
   return (
     <>
       <Header />
-      <main>
+      <main id="main" className="scroll-mt-28">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
         <MenuSign>
           <MenuQuestions />

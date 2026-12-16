@@ -211,7 +211,7 @@ export function GalleryGrid() {
               onClick={() => open(i)}
               aria-label={`Open photo: ${p.caption}`}
               className={cn(
-                "group/tile absolute inset-0 cursor-zoom-in overflow-hidden rounded-[1rem] bg-paper-2 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-sage-deep",
+                "group/tile absolute inset-0 cursor-zoom-in overflow-hidden rounded-[1rem] bg-oat focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-hazelnut",
                 index === i && "invisible",
               )}
             >
@@ -224,7 +224,7 @@ export function GalleryGrid() {
                 className="object-cover transition-[scale] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none [@media(hover:hover)]:group-hover/tile:scale-[1.04]"
               />
               {/* the caption on a glass slip, on hover and on keyboard focus */}
-              <span className="sj-glass pointer-events-none absolute bottom-3 left-3 rounded-full [--glass-tint:0.85] px-3.5 py-1.5 text-left text-[0.8rem] leading-tight font-medium text-sage-ink opacity-0 transition-[opacity,translate] duration-500 group-focus-visible/tile:translate-y-0 group-focus-visible/tile:opacity-100 [@media(hover:hover)]:translate-y-1 [@media(hover:hover)]:group-hover/tile:translate-y-0 [@media(hover:hover)]:group-hover/tile:opacity-100">
+              <span className="sj-glass pointer-events-none absolute bottom-3 left-3 rounded-full [--glass-tint:0.85] px-3.5 py-1.5 text-left text-[0.8rem] leading-tight font-medium text-espresso opacity-0 transition-[opacity,translate] duration-500 group-focus-visible/tile:translate-y-0 group-focus-visible/tile:opacity-100 [@media(hover:hover)]:translate-y-1 [@media(hover:hover)]:group-hover/tile:translate-y-0 [@media(hover:hover)]:group-hover/tile:opacity-100">
                 {p.caption}
               </span>
             </button>
@@ -242,7 +242,7 @@ export function GalleryGrid() {
             if (all) list.current?.scrollIntoView({ block: "start", behavior: still() ? "auto" : "smooth" })
             setAll(!all)
           }}
-          className="inline-flex h-12 cursor-pointer items-center gap-2.5 rounded-[0.8rem] bg-milk px-5.5 text-[0.98rem] font-medium text-sage-ink ring-1 ring-line transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-deep"
+          className="inline-flex h-12 cursor-pointer items-center gap-2.5 rounded-[0.8rem] bg-milk px-5.5 text-[0.98rem] font-medium text-espresso ring-1 ring-line transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hazelnut"
         >
           {all ? "Show fewer photos" : `Show all ${photos.length} photos`}
           <svg aria-hidden viewBox="0 0 16 16" className="size-3.5">
@@ -265,20 +265,20 @@ export function GalleryGrid() {
           e.preventDefault()
           close()
         }}
-        className="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none overflow-hidden border-0 bg-transparent p-0 backdrop:bg-transparent"
+        className="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none overflow-hidden overscroll-contain border-0 bg-transparent p-0 backdrop:bg-transparent"
       >
         {current && (
           <>
             <div ref={shade} onClick={close} className="absolute inset-0 bg-paper/80 backdrop-blur-xl" />
 
-            <p className="absolute top-6 left-5 text-[0.7rem] font-semibold tracking-[0.2em] text-sage-deep uppercase tabular-nums md:left-8">
+            <p className="absolute top-6 left-5 text-[0.95rem] font-medium text-hazelnut tabular-nums md:left-8">
               {index! + 1} / {photos.length}
             </p>
             <button
               type="button"
               onClick={close}
               aria-label="Close"
-              className="absolute top-4 right-4 grid size-11 cursor-pointer place-items-center rounded-full bg-milk text-sage-ink shadow-[0_8px_20px_-10px_rgba(44,48,38,0.45)] ring-1 ring-line/70 transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-deep md:right-6"
+              className="absolute top-4 right-4 grid size-11 cursor-pointer place-items-center rounded-full bg-milk text-espresso shadow-[0_8px_20px_-10px_rgba(58,31,21,0.45)] ring-1 ring-line/70 transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hazelnut md:right-6"
             >
               <svg aria-hidden viewBox="0 0 16 16" className="size-4">
                 <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
@@ -294,7 +294,7 @@ export function GalleryGrid() {
                 swipe.current = null
                 if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1)
               }}
-              className="absolute touch-pan-y overflow-hidden rounded-[1rem] bg-paper-2 shadow-[0_40px_90px_-40px_rgba(44,48,38,0.55)]"
+              className="absolute touch-pan-y overflow-hidden rounded-[1rem] bg-oat shadow-[0_40px_90px_-40px_rgba(58,31,21,0.55)]"
             >
               <Image
                 key={current.id}
@@ -326,7 +326,7 @@ export function GalleryGrid() {
                 onClick={() => go(step)}
                 aria-label={label}
                 className={cn(
-                  "absolute bottom-5 grid size-11 cursor-pointer place-items-center rounded-full bg-milk text-sage-ink shadow-[0_8px_20px_-10px_rgba(44,48,38,0.45)] ring-1 ring-line/70 transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-deep md:top-1/2 md:bottom-auto md:size-12 md:-translate-y-1/2",
+                  "absolute bottom-5 grid size-11 cursor-pointer place-items-center rounded-full bg-milk text-espresso shadow-[0_8px_20px_-10px_rgba(58,31,21,0.45)] ring-1 ring-line/70 transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hazelnut md:top-1/2 md:bottom-auto md:size-12 md:-translate-y-1/2",
                   side,
                 )}
               >
@@ -345,8 +345,8 @@ export function GalleryGrid() {
                   aria-label={`Show photo: ${p.caption}`}
                   aria-current={i === index}
                   className={cn(
-                    "relative size-11 cursor-pointer overflow-hidden rounded-[0.5rem] transition-[opacity,box-shadow] duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-deep xl:size-13",
-                    i === index ? "opacity-100 ring-2 ring-sage-deep ring-offset-2 ring-offset-paper" : "opacity-55 hover:opacity-90",
+                    "relative size-11 cursor-pointer overflow-hidden rounded-[0.5rem] transition-[opacity,box-shadow] duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hazelnut xl:size-13",
+                    i === index ? "opacity-100 ring-2 ring-hazelnut ring-offset-2 ring-offset-paper" : "opacity-55 hover:opacity-90",
                   )}
                 >
                   <Image src={p.src} alt="" fill sizes="56px" className="object-cover" />

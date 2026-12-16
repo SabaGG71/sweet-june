@@ -8,13 +8,14 @@ import { createBloom, type Bloom } from "./bloom-gl"
 
 const HOLD = 6800 // ms each photo stays, its bloom included
 
-// The hero's photo slideshow. Every photo is a real <img> (the first one is
+// The hero's photo slideshow, in a plain frame with soft corners (no arch:
+// Saba, 2026-12-16). Every photo is a real <img> (the first one is
 // server-rendered and preloaded, so it is the LCP); a WebGL canvas on top
-// blooms each new photo in (bloom-gl.ts). Without WebGL, or for visitors who
-// prefer less motion, the photos simply crossfade and nothing plays by itself.
-// Autoplay pauses on hover, on keyboard focus, off screen and with the pause
-// button (WCAG 2.2.2). Swipe on touch, arrow keys on the controls, which sit
-// on the photo in a small pane of glass.
+// blooms each new photo in (bloom-gl.ts). Without WebGL, or for visitors who prefer less
+// motion, the photos simply crossfade and nothing plays by itself. Autoplay
+// pauses on hover, on keyboard focus, off screen and with the pause button
+// (WCAG 2.2.2). Swipe on touch, arrow keys on the controls, which sit on the
+// photo in a small pane of glass.
 export function HeroSlider({ slides, className }: { slides: HeroSlide[]; className?: string }) {
   const n = slides.length
   const [index, setIndex] = useState(0)
@@ -115,7 +116,7 @@ export function HeroSlider({ slides, className }: { slides: HeroSlide[]; classNa
     >
       <div
         ref={frameRef}
-        className="relative aspect-[4/5] w-full touch-pan-y overflow-hidden rounded-[1.35rem] bg-paper-2 select-none lg:aspect-auto lg:h-[clamp(32rem,calc(100svh-12.75rem),50rem)] lg:rounded-[1.6rem]"
+        className="relative aspect-[4/5] w-full touch-pan-y overflow-hidden rounded-[1.35rem] bg-oat select-none lg:aspect-auto lg:h-[clamp(32rem,calc(100svh-12.75rem),50rem)] lg:rounded-[1.6rem]"
         onPointerDown={(e) => {
           if (e.pointerType !== "mouse") swipe.current = { x: e.clientX, y: e.clientY }
         }}
@@ -177,14 +178,14 @@ export function HeroSlider({ slides, className }: { slides: HeroSlide[]; classNa
               onClick={() => go(i)}
               aria-label={`Photo ${i + 1} of ${n}: ${s.caption}`}
               aria-current={i === index ? "true" : undefined}
-              className="group relative block h-4 w-full outline-none"
+              className="group relative block h-4 w-full rounded-[0.25rem] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-hazelnut"
             >
-              <span className="absolute inset-x-0 top-1/2 h-[2px] -translate-y-1/2 rounded-full bg-sage-deep/[0.14] transition-colors group-hover:bg-sage-deep/30 group-focus-visible:bg-sage-deep/45" />
+              <span className="absolute inset-x-0 top-1/2 h-[2px] -translate-y-1/2 rounded-full bg-hazelnut/20 transition-colors group-hover:bg-hazelnut/35" />
               <span
                 key={i === index ? `on-${index}` : "off"}
                 onAnimationEnd={i === index && autoplay ? next : undefined}
                 className={cn(
-                  "absolute inset-x-0 top-1/2 h-[2px] origin-left -translate-y-1/2 rounded-full bg-sage-deep",
+                  "absolute inset-x-0 top-1/2 h-[2px] origin-left -translate-y-1/2 rounded-full bg-hazelnut",
                   i === index ? (autoplay ? "sj-progress" : "") : "scale-x-0",
                 )}
                 style={i === index && autoplay ? { animationDuration: `${HOLD}ms`, animationPlayState: running ? "running" : "paused" } : undefined}
@@ -197,11 +198,20 @@ export function HeroSlider({ slides, className }: { slides: HeroSlide[]; classNa
       <figcaption className="mt-2.5 flex items-center gap-4">
         <p aria-live={running ? "off" : "polite"} className="flex min-w-0 items-baseline gap-3 sm:gap-4">
           <span className="shrink-0 whitespace-nowrap tabular-nums">
-            <span className="font-display text-[1.45rem] leading-none text-sage-ink">{String(index + 1).padStart(2, "0")}</span>
+            <span className="font-display text-[1.45rem] leading-none text-espresso">{String(index + 1).padStart(2, "0")}</span>
             <span className="ml-1.5 text-[0.8rem] text-ink-3">/ {String(n).padStart(2, "0")}</span>
           </span>
-          <span key={index} className="sj-caption-in min-w-0 text-[0.95rem] leading-snug text-pretty text-ink-2">
-            {slide.caption}
+          {/* every caption keeps its place here unseen, so the longest one sets the
+              height and the page under the photo never moves as they change */}
+          <span className="grid min-w-0 text-[0.95rem] leading-snug text-pretty text-ink-2">
+            {slides.map((s) => (
+              <span key={s.src} aria-hidden className="invisible col-start-1 row-start-1">
+                {s.caption}
+              </span>
+            ))}
+            <span key={index} className="sj-caption-in col-start-1 row-start-1">
+              {slide.caption}
+            </span>
           </span>
         </p>
       </figcaption>
@@ -216,7 +226,7 @@ function Control({ label, onClick, hidden, children }: { label: string; onClick:
       type="button"
       onClick={onClick}
       aria-label={label}
-      className="grid size-9 place-items-center rounded-full text-sage-ink transition-colors outline-none hover:bg-white/60 focus-visible:bg-white/60 focus-visible:ring-2 focus-visible:ring-sage-deep/50 sm:size-10"
+      className="grid size-9 place-items-center rounded-full text-espresso transition-colors outline-none hover:bg-white/60 focus-visible:bg-white/60 focus-visible:ring-2 focus-visible:ring-hazelnut/50 sm:size-10"
     >
       <svg viewBox="0 0 16 16" aria-hidden className="size-[1.05rem] fill-none stroke-current" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
         {children}

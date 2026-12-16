@@ -5,34 +5,40 @@ import { lineWidth, PHOTO, setLine, type SignLetter } from "@/lib/sign-type"
 // The words on Sweet June's own menu sign. The photo is theirs (the framed
 // menu with the thick wavy line, a latte in front, on the cart's counter)
 // with the printed words taken off, so the same sheet can be printed again
-// with each part of the menu. MENU, the milk line and SWEET JUNE COFFEE
-// stand where the real ones stood. One part is inked at a time, letter by
-// letter (globals.css, .sj-ink); the others wait unseen.
+// with each part of the menu. Menu, the milk line and Sweet June Coffee
+// stand where the real ones stood. Since the brand kit (2026-12-16) the sheet
+// is set the way its guide sets type: the part's name in script, the drinks
+// under it in Calgary Drawn. One part is inked at a time, letter by letter
+// (globals.css, .sj-ink); the others wait unseen.
 
 /** the clear width between the two sides of the printed wavy line */
 const CLEAR = 560
-/** halfway between MENU and the milk line */
-const MIDDLE = 474
+/** halfway between Menu and the milk line */
+const MIDDLE = 470
+/** the part's name, in script: its size, and how wide it may run */
+const NAME = { size: 54, width: 470 }
 
-type Line = { size: number; sans?: "font-medium" | "font-semibold"; letters: SignLetter[] }
+type Line = { size: number; face: "font-display" | "font-script" | "font-sans font-medium"; letters: SignLetter[] }
 
 const stays: Line[] = [
-  { size: 68, letters: setLine("Menu", { y: 166, size: 68, font: "serif", track: 0.02 }) },
-  { size: 21, sans: "font-medium", letters: setLine("Serving whole & oat milk", { y: 790, size: 21, font: "sans", track: 0.17 }) },
-  { size: 36, letters: setLine("Sweet June Coffee", { y: 886, size: 36, font: "serif", track: 0.01 }) },
+  { size: 96, face: "font-display", letters: setLine("Menu", { y: 176, size: 96, font: "display" }) },
+  { size: 26, face: "font-sans font-medium", letters: setLine("Serving whole & oat milk", { y: 792, size: 26, font: "sans" }) },
+  { size: 50, face: "font-display", letters: setLine("Sweet June Coffee", { y: 886, size: 50, font: "display" }) },
 ]
 
 const parts = menuParts.map((p) => {
   // as large as the longest name can stand clear of the wavy line, less when
   // the list is long
-  const longest = Math.max(...p.drinks.map((d) => lineWidth("serif", d.name, 0.02)))
-  const size = Math.min(p.drinks.length > 4 ? 52 : 76, CLEAR / longest)
-  const first = size * 0.74 + 36
-  const step = size * 1.22
-  const top = MIDDLE - (18 + first + step * (p.drinks.length - 1)) / 2 + 18
+  const longest = Math.max(...p.drinks.map((d) => lineWidth("display", d.name)))
+  const size = Math.min(p.drinks.length > 4 ? 62 : 88, CLEAR / longest)
+  const name = Math.min(NAME.size, NAME.width / lineWidth("script", p.name))
+  const rise = name * 0.6
+  const first = size * 0.7 + 42
+  const step = size * 1.18
+  const top = MIDDLE - (rise + first + step * (p.drinks.length - 1)) / 2 + rise
   const lines: Line[] = [
-    { size: 25, sans: "font-semibold", letters: setLine(p.name, { y: top, size: 25, font: "sans", track: 0.24 }) },
-    ...p.drinks.map((d, i) => ({ size, letters: setLine(d.name, { y: top + first + step * i, size, font: "serif", track: 0.02 }) })),
+    { size: name, face: "font-script", letters: setLine(p.name, { y: top, size: name, font: "script" }) },
+    ...p.drinks.map((d, i): Line => ({ size, face: "font-display", letters: setLine(d.name, { y: top + first + step * i, size, font: "display" }) })),
   ]
   return { id: p.id, lines }
 })
@@ -40,7 +46,7 @@ const parts = menuParts.map((p) => {
 function Lines({ lines }: { lines: Line[] }) {
   const before = lines.map((_, i) => lines.slice(0, i).reduce((n, l) => n + l.letters.length, 0))
   return lines.map((l, i) => (
-    <g key={i} fontSize={l.size} className={l.sans ? `font-sans ${l.sans}` : "font-display"}>
+    <g key={i} fontSize={l.size} className={l.face}>
       {l.letters.map((t, k) => (
         <text key={k} transform={t.matrix} style={{ "--c": before[i] + k } as CSSProperties}>
           {t.c}

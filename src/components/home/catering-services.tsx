@@ -3,6 +3,7 @@
 import Image from "next/image"
 import { type CSSProperties, useEffect, useRef, useState } from "react"
 import { QuoteButton } from "@/components/site/quote-button"
+import { h2, script } from "@/components/site/type"
 import { services, servicesLine } from "@/lib/services"
 import { cn } from "@/lib/utils"
 
@@ -12,14 +13,12 @@ import { cn } from "@/lib/utils"
 // a card with its name on the left and a card with its line on the right
 // (Saba: "put this side in cards, beautifully, and move it a bit away from the
 // photo", "the right side different too", "colourful", but "not different
-// colours like this"). So the cards are their sage: light at rest, the
-// chosen service's two cards deep sage with milk type, and the honeysuckle
-// from their logo in the name card's corner (from 1280px up, and on phones;
-// the cards in between are too narrow for it). Both columns of cards stand
-// well away from the photo, so the threads have room to curve: three threads
-// leave the three name cards, meet at one point on the left edge of the
-// photo, pass behind it, leave its right edge at the same point and spread out
-// again to the three line cards (Saba's sketch in words); the chosen
+// colours like this"). The cards are cream on oat, the chosen service's two
+// espresso with oat type (the brand kit, 2026-12-16). Both columns of cards
+// stand well away from the photo, so the threads have room to curve: three
+// threads leave the three name cards, meet at one point on the left edge of
+// the photo, pass behind it, leave its right edge at the same point and spread
+// out again to the three line cards (Saba's sketch in words); the chosen
 // service's thread is drawn over its own in honey. Pointing at, tapping or
 // tabbing to a service chooses it and shows its photo. Below 1024px the frame
 // sits on top, each service is one card under it and there are no threads.
@@ -29,36 +28,10 @@ import { cn } from "@/lib/utils"
 // The chosen card's shadow, and the same shadow without colour at rest, so it
 // can fade (written out for phones and for desktop: Tailwind only builds class
 // names it can read whole)
-const lifted = "shadow-[0_1px_2px_rgba(63,71,45,0.08),0_22px_44px_-22px_rgba(63,71,45,0.45)]"
-const resting = "shadow-[0_1px_2px_rgba(63,71,45,0),0_22px_44px_-22px_rgba(63,71,45,0)]"
-const liftedLg = "lg:shadow-[0_1px_2px_rgba(63,71,45,0.08),0_22px_44px_-22px_rgba(63,71,45,0.45)]"
-const restingLg = "lg:shadow-[0_1px_2px_rgba(63,71,45,0),0_22px_44px_-22px_rgba(63,71,45,0)]"
-
-// The honeysuckle from Sweet June's logo, as a mask filled with the card's colour
-const sprigMask: CSSProperties = {
-  maskImage: "url(/brand/sweet-june-honeysuckle.png)",
-  WebkitMaskImage: "url(/brand/sweet-june-honeysuckle.png)",
-  maskSize: "contain",
-  WebkitMaskSize: "contain",
-  maskRepeat: "no-repeat",
-  WebkitMaskRepeat: "no-repeat",
-  maskPosition: "top right",
-  WebkitMaskPosition: "top right",
-}
-
-function Sprig({ on, className }: { on: boolean; className?: string }) {
-  return (
-    <span
-      aria-hidden
-      style={sprigMask}
-      className={cn(
-        "pointer-events-none absolute -top-1 -right-2 aspect-square h-[4.75rem] transition-[background-color,opacity] duration-500 xl:-top-2 xl:-right-3 xl:h-[8.5rem]",
-        on ? "bg-honey-soft opacity-60" : "bg-sage-deep opacity-20",
-        className,
-      )}
-    />
-  )
-}
+const lifted = "shadow-[0_1px_2px_rgba(58,31,21,0.08),0_22px_44px_-22px_rgba(58,31,21,0.5)]"
+const resting = "shadow-[0_1px_2px_rgba(58,31,21,0),0_22px_44px_-22px_rgba(58,31,21,0)]"
+const liftedLg = "lg:shadow-[0_1px_2px_rgba(58,31,21,0.08),0_22px_44px_-22px_rgba(58,31,21,0.5)]"
+const restingLg = "lg:shadow-[0_1px_2px_rgba(58,31,21,0),0_22px_44px_-22px_rgba(58,31,21,0)]"
 
 // where the threads run, measured from the cards and the frame (desktop only)
 type Threads = { w: number; h: number; left: string[]; right: string[] }
@@ -118,28 +91,24 @@ export function CateringServices() {
     <section
       id="services"
       aria-labelledby="services-title"
-      className="sj-services bg-sage-mist px-5 pt-10 pb-12 sm:px-8 lg:px-10 lg:pt-20 lg:pb-20"
+      className="sj-services bg-oat px-5 pt-10 pb-12 sm:px-8 lg:px-10 lg:pt-20 lg:pb-20"
     >
       <div className="mx-auto max-w-[86rem]">
         <div className="text-center">
-          {/* the old homepage's ranking H2 stays inside the heading, as its second line */}
-          <h2>
-            <span
-              id="services-title"
-              className="block font-display text-[clamp(2.2rem,9vw,2.8rem)] leading-[0.98] tracking-[0.01em] text-balance text-sage-ink uppercase lg:text-[clamp(2.6rem,3.4vw,3.2rem)]"
-            >
-              Our catering services
+          {/* the old homepage's ranking H2 stays inside the heading: it is the
+              line of script over it */}
+          <h2 className="flex flex-col-reverse items-center">
+            <span id="services-title" className={`${h2} block text-espresso`}>
+              Our Catering Services
             </span>{" "}
-            <span className="mt-3 block text-[0.7rem] leading-[1.7] font-semibold tracking-[0.22em] text-balance text-sage-deep uppercase">
-              {servicesLine}
-            </span>
+            <span className={`${script} mb-1.5 block text-hazelnut max-sm:text-[clamp(1.1rem,5.3vw,1.5rem)]`}>{servicesLine}</span>
           </h2>
         </div>
 
         {/* desktop: name cards | gap | frame | gap | line cards */}
         <div
           ref={grid}
-          className="relative mt-9 grid grid-cols-1 lg:mt-14 lg:grid-cols-[minmax(0,1fr)_var(--gap)_var(--frame)_var(--gap)_minmax(0,1fr)]"
+          className="relative mt-8 grid grid-cols-1 lg:mt-12 lg:grid-cols-[minmax(0,1fr)_var(--gap)_var(--frame)_var(--gap)_minmax(0,1fr)]"
           style={{ "--frame": "clamp(18rem, 27vw, 25rem)", "--gap": "clamp(3.5rem, 7.5vw, 7.5rem)" } as CSSProperties}
         >
           {/* the threads, under the frame so they pass behind the photo */}
@@ -153,8 +122,8 @@ export function CateringServices() {
             >
               {services.map((s, i) => (
                 <g key={s.id} fill="none" strokeLinecap="round">
-                  <path d={threads.left[i]} className="stroke-sage" strokeWidth={1.25} strokeOpacity={0.7} />
-                  <path d={threads.right[i]} className="stroke-sage" strokeWidth={1.25} strokeOpacity={0.7} />
+                  <path d={threads.left[i]} className="stroke-agave" strokeWidth={1.25} />
+                  <path d={threads.right[i]} className="stroke-agave" strokeWidth={1.25} />
                 </g>
               ))}
               {services.map((s, i) => {
@@ -190,7 +159,7 @@ export function CateringServices() {
           {/* the frame: every photo is there, the chosen one shows */}
           <div
             ref={frame}
-            className="relative aspect-[3/2] overflow-hidden rounded-[1rem] bg-paper-2 lg:z-10 lg:col-start-3 lg:row-start-1 lg:aspect-[4/5] lg:self-center lg:rounded-[1.25rem]"
+            className="relative aspect-[3/2] overflow-hidden rounded-[1rem] bg-oat-soft lg:z-10 lg:col-start-3 lg:row-start-1 lg:aspect-[4/5] lg:self-center lg:rounded-[1.25rem]"
           >
             {services.map((s, i) => {
               const on = i === active
@@ -232,12 +201,11 @@ export function CateringServices() {
                   className={cn(
                     // phones: the whole service is one card
                     "group/svc relative isolate overflow-hidden rounded-[1.1rem] px-5 py-4 transition-[background-color,box-shadow] duration-500",
-                    on ? cn("bg-sage-deep", lifted) : cn("bg-[#e1e6d0]", resting),
+                    on ? cn("bg-espresso", lifted) : cn("bg-paper", resting),
                     // desktop: a card each side of the frame
                     "lg:col-span-5 lg:grid lg:grid-cols-subgrid lg:items-stretch lg:overflow-visible lg:rounded-none lg:bg-transparent lg:p-0 lg:shadow-none",
                   )}
                 >
-                  <Sprig on={on} className="lg:hidden" />
                   <h3 className="relative lg:col-start-1 lg:flex">
                     <button
                       ref={(el) => {
@@ -248,25 +216,24 @@ export function CateringServices() {
                       onFocus={() => setActive(i)}
                       className={cn(
                         // a focused service is always the chosen one: on phones its
-                        // ring sits on the deep sage card, on desktop beside it
-                        "relative block w-full cursor-pointer rounded-[0.6rem] text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-milk lg:focus-visible:outline-sage-ink",
+                        // ring sits on the espresso card, on desktop beside it
+                        "relative block w-full cursor-pointer rounded-[0.6rem] text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-oat lg:focus-visible:outline-espresso",
                         "lg:isolate lg:flex lg:flex-col lg:justify-center lg:overflow-hidden lg:rounded-[1.25rem] lg:px-6 lg:py-5 lg:transition-[background-color,box-shadow] lg:duration-500 xl:px-7 xl:py-6",
-                        on ? cn("lg:bg-sage-deep", liftedLg) : cn("lg:bg-[#e1e6d0] lg:group-hover/svc:bg-[#d7ddc2]", restingLg),
+                        on ? cn("lg:bg-espresso", liftedLg) : cn("lg:bg-paper lg:group-hover/svc:bg-milk", restingLg),
                       )}
                     >
-                      <Sprig on={on} className="hidden xl:block" />
                       <span
                         className={cn(
-                          "relative block max-w-[16rem] text-[0.64rem] leading-[1.6] font-semibold tracking-[0.22em] text-balance uppercase transition-colors duration-500",
-                          on ? "text-honey-soft" : "text-sage-deep",
+                          "relative block max-w-[16rem] text-[0.94rem] leading-[1.35] font-medium text-balance transition-colors duration-500",
+                          on ? "text-oat/85" : "text-hazelnut",
                         )}
                       >
                         {s.lead}
                       </span>{" "}
                       <span
                         className={cn(
-                          "relative mt-1 block font-display text-[clamp(1.75rem,7.2vw,2.1rem)] leading-[1.05] text-balance transition-colors duration-500 lg:text-[clamp(1.75rem,2.4vw,2.3rem)]",
-                          on ? "text-milk" : "text-sage-ink",
+                          "relative mt-1 block font-display text-[clamp(1.85rem,7.6vw,2.2rem)] leading-[1.05] text-balance transition-colors duration-500 lg:text-[clamp(1.9rem,2.65vw,2.55rem)]",
+                          on ? "text-oat" : "text-espresso",
                         )}
                       >
                         {s.name}
@@ -279,9 +246,9 @@ export function CateringServices() {
                     }}
                     className={cn(
                       "relative mt-2 max-w-[34rem] text-[0.95rem] leading-[1.6] text-pretty transition-colors duration-500",
-                      on ? "text-milk/90" : "text-ink-2",
+                      on ? "text-oat/90" : "text-ink-2",
                       "lg:col-start-5 lg:mt-0 lg:flex lg:max-w-[25rem] lg:items-center lg:rounded-[1.25rem] lg:px-6 lg:py-5 lg:text-[0.98rem] lg:transition-[color,background-color,box-shadow] xl:px-7 xl:py-6",
-                      on ? cn("lg:bg-sage-deep", liftedLg) : cn("lg:bg-[#e1e6d0]", restingLg),
+                      on ? cn("lg:bg-espresso", liftedLg) : cn("lg:bg-paper", restingLg),
                     )}
                   >
                     {s.text}
@@ -292,7 +259,7 @@ export function CateringServices() {
           </ul>
         </div>
 
-        <div className="mt-9 flex justify-center lg:mt-14">
+        <div className="mt-8 flex justify-center lg:mt-12">
           <QuoteButton />
         </div>
       </div>

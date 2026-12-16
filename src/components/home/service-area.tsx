@@ -4,22 +4,23 @@ import "leaflet/dist/leaflet.css"
 import type * as Leaflet from "leaflet"
 import { Fragment, useCallback, useEffect, useRef, useState } from "react"
 import { cn } from "@/lib/utils"
+import { toneMap } from "@/lib/map-tone"
 import { counties, feeMiles, home, losAngeles, serviceFee, type County } from "@/lib/service-area"
 
 // The map and its county list for Where we serve (lib/service-area.ts).
 // A real street map (Leaflet, keyless OpenStreetMap tiles, credited) toned
-// into Sweet June's paper and sage by an SVG filter, so their own marks carry
-// it: home in Laguna Niguel as the honeysuckle from their logo on a milk
-// badge, the 60-mile line from their FAQ as a dashed ring, and a honey dot
-// for every city they have a page for. On desktop the county list lies on
-// the map as a glass card; on phones it follows the map. Pointing at,
+// into the brand's cream land and Marine water (lib/map-tone.ts), so their own
+// marks carry it: home in Laguna Niguel as their oval logo, the agave sticker
+// from the brand guide, the 60-mile line from their FAQ as a dashed ring, and
+// a Honey dot for every city they have a page for. On desktop the county list
+// lies on the map as a glass card; on phones it follows the map. Pointing at,
 // tapping or tabbing to a county flies the map to it and its cities open up
 // with their names (each a link); "All counties" shows them all again. The map
 // never takes the page's scroll, has its own zoom buttons, and loads only
 // when the section comes near.
-const SAGE_DEEP = "#56603f"
-const SAGE_INK = "#3f472d"
-const HONEY = "#c59b56"
+const ESPRESSO = "#3a1f15"
+const HAZELNUT = "#6b492e"
+const HONEY = "#907243"
 const M_PER_MILE = 1609.344
 
 type L = typeof Leaflet
@@ -32,7 +33,7 @@ const allPoints = (): [number, number][] => [
 ]
 
 // a paper halo, so names stay readable over roads and other names
-const HALO = "0 0 2px #f7f3ea, 0 0 5px #f7f3ea, 0 0 9px #f7f3ea"
+const HALO = "0 0 2px #faf6ed, 0 0 5px #faf6ed, 0 0 9px #faf6ed"
 
 // a city's honey dot, and its name (a link); where the name
 // sits round the dot is worked out after every zoom (placeNames)
@@ -42,8 +43,8 @@ function cityIcon(Lf: L, name: string, href: string) {
     iconSize: [14, 14],
     iconAnchor: [7, 7],
     html: `<div aria-hidden="true" data-on="false" data-dim="false" data-hot="false" data-show="true" class="group/pin relative size-3.5">
-      <span class="absolute inset-0 rounded-full shadow-[0_1px_3px_rgba(44,48,38,0.35)] ring-2 ring-milk transition-[scale,opacity] duration-500 group-data-[dim=true]/pin:opacity-40 group-data-[on=true]/pin:scale-[1.3] group-data-[hot=true]/pin:scale-[1.65]" style="background:${HONEY}"></span>
-      <a href="${href}" tabindex="-1" style="color:${SAGE_INK};left:18px;top:-1px" class="absolute rounded-[0.35rem] bg-milk/90 px-1.5 py-[3px] text-[11px] leading-none font-semibold whitespace-nowrap shadow-[0_1px_6px_-2px_rgba(44,48,38,0.35)] transition-opacity duration-300 group-data-[dim=true]/pin:opacity-45 group-data-[show=false]/pin:pointer-events-none group-data-[show=false]/pin:opacity-0 group-data-[hot=true]/pin:opacity-100">${name}</a>
+      <span class="absolute inset-0 rounded-full shadow-[0_1px_3px_rgba(58,31,21,0.35)] ring-2 ring-milk transition-[scale,opacity] duration-500 group-data-[dim=true]/pin:opacity-40 group-data-[on=true]/pin:scale-[1.3] group-data-[hot=true]/pin:scale-[1.65]" style="background:${HONEY}"></span>
+      <a href="${href}" tabindex="-1" style="color:${ESPRESSO};left:18px;top:-1px" class="absolute rounded-[0.35rem] bg-milk/90 px-1.5 py-[3px] font-sans text-[11.5px] leading-none font-semibold whitespace-nowrap shadow-[0_1px_6px_-2px_rgba(58,31,21,0.35)] transition-opacity duration-300 group-data-[dim=true]/pin:opacity-45 group-data-[show=false]/pin:pointer-events-none group-data-[show=false]/pin:opacity-0 group-data-[hot=true]/pin:opacity-100">${name}</a>
     </div>`,
   })
 }
@@ -229,12 +230,41 @@ export function ServiceArea() {
         m.options.minZoom = Math.max(6, m.getZoom() - 1)
         m.attributionControl.setPrefix(false)
 
-        Lf.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        // the streets, each tile recoloured as it arrives. A tile is 256 px and
+        // reaches 1 px over its neighbours with its edge drawn twice, so no
+        // hairline shows between them when the zoom isn't whole
+        class Streets extends Lf.GridLayer {
+          createTile({ x, y, z }: Leaflet.Coords, done: Leaflet.DoneCallback) {
+            const tile = document.createElement("canvas")
+            tile.width = tile.height = 258
+            Object.assign(tile.style, { margin: "-1px", minWidth: "258px", minHeight: "258px" })
+            const img = new Image()
+            img.crossOrigin = "anonymous"
+            img.src = `https://tile.openstreetmap.org/${z}/${x}/${y}.png`
+            // decode(), not "load": Safari draws nothing from a picture it hasn't decoded
+            img.decode().then(
+              () => {
+                const c = tile.getContext("2d", { willReadFrequently: true })
+                if (!c) return done(new Error("no canvas"), tile)
+                c.drawImage(img, 1, 1)
+                const picture = c.getImageData(1, 1, 256, 256)
+                toneMap(picture.data)
+                c.putImageData(picture, 1, 1)
+                c.drawImage(tile, 1, 1, 256, 1, 1, 0, 256, 1)
+                c.drawImage(tile, 1, 256, 256, 1, 1, 257, 256, 1)
+                c.drawImage(tile, 1, 0, 1, 258, 0, 0, 1, 258)
+                c.drawImage(tile, 256, 0, 1, 258, 257, 0, 1, 258)
+                done(undefined, tile)
+              },
+              (e: Error) => done(e, tile),
+            )
+            return tile
+          }
+        }
+        new Streets({
           attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
           maxZoom: 19,
         }).addTo(m)
-        const tiles = m.getPane("tilePane")
-        if (tiles) tiles.style.filter = "url(#sj-map-tone)"
 
         // the counties' names, written on the map near their cities (Saba
         // turned down tinted county areas: "I didn't like the division")
@@ -242,7 +272,7 @@ export function ServiceArea() {
           Lf.divIcon({
             className: "",
             iconSize: [0, 0],
-            html: `<span aria-hidden="true" class="absolute block w-max max-w-[7.5rem] -translate-x-1/2 -translate-y-1/2 text-center font-display text-[12px] leading-[1.05] tracking-[0.1em] uppercase sm:max-w-[9.5rem] sm:text-[15px] ${extra}" style="color:${SAGE_DEEP};text-shadow:${HALO}">${text}</span>`,
+            html: `<span aria-hidden="true" class="absolute block w-max max-w-[7.5rem] -translate-x-1/2 -translate-y-1/2 text-center font-display text-[15px] leading-[1] sm:max-w-[9.5rem] sm:text-[20px] ${extra}" style="color:${HAZELNUT};text-shadow:${HALO}">${text}</span>`,
           })
         const la = Lf.marker(losAngeles.label, {
           interactive: false,
@@ -264,9 +294,9 @@ export function ServiceArea() {
         // the 60-mile line from their FAQ, its name on its east side (always in view)
         Lf.circle([home.lat, home.lng], {
           radius: feeMiles * M_PER_MILE,
-          color: SAGE_DEEP,
+          color: ESPRESSO,
           weight: 1.5,
-          opacity: 0.55,
+          opacity: 0.5,
           dashArray: "2 7",
           lineCap: "round",
           fill: false,
@@ -278,23 +308,29 @@ export function ServiceArea() {
           icon: Lf.divIcon({
             className: "",
             iconSize: [0, 0],
-            html: `<span aria-hidden="true" class="absolute -translate-x-1/2 -translate-y-1/2 rounded-[0.4rem] bg-paper px-2 py-[3px] text-[10px] leading-none font-semibold tracking-[0.16em] whitespace-nowrap uppercase" style="color:${SAGE_DEEP}">${feeMiles} miles</span>`,
+            html: `<span aria-hidden="true" class="absolute -translate-x-1/2 -translate-y-1/2 rounded-[0.4rem] bg-paper px-2 py-[4px] font-sans text-[12px] leading-none font-semibold whitespace-nowrap" style="color:${HAZELNUT}">${feeMiles} miles</span>`,
           }),
         }).addTo(m)
 
-        // home: the honeysuckle from their logo, as is, on a milk badge
+        // home: their oval logo, olive on agave, as the guide prints its
+        // sticker. On phones it is smaller and its name stands out over the
+        // sea, so neither covers the cities along the coast.
+        const small = m.getContainer().clientWidth < 560
+        const [pinW, pinH] = small ? [44, 50] : [64, 73]
+        const where = small
+          ? "top-1/2 right-full mr-1.5 -translate-y-1/2"
+          : "top-full left-1/2 mt-1.5 -translate-x-1/2"
         const homeMarker = Lf.marker([home.lat, home.lng], {
           keyboard: false,
           interactive: false,
           zIndexOffset: 1000,
           icon: Lf.divIcon({
             className: "",
-            iconSize: [64, 64],
-            iconAnchor: [32, 32],
-            html: `<div aria-hidden="true" class="relative size-[64px]">
-              <span class="absolute inset-0 rounded-full bg-milk shadow-[0_6px_18px_-6px_rgba(44,48,38,0.5)] ring-1 ring-line"></span>
-              <img src="/brand/sweet-june-honeysuckle.png" alt="" style="position:absolute;left:3px;top:2px;width:58px;height:58px;max-width:none" />
-              <span class="absolute top-full left-1/2 mt-1.5 -translate-x-1/2 rounded-[0.4rem] bg-sage-deep px-2 py-[3px] text-[11px] leading-none font-semibold whitespace-nowrap text-milk shadow-[0_2px_8px_-3px_rgba(44,48,38,0.4)]">Home, ${home.name}</span>
+            iconSize: [pinW, pinH],
+            iconAnchor: [pinW / 2, pinH / 2],
+            html: `<div aria-hidden="true" class="relative size-full">
+              <img src="/brand/sweet-june-oval-logo-olive-on-agave.webp" alt="" class="block size-full max-w-none drop-shadow-[0_5px_7px_rgba(58,31,21,0.35)]" />
+              <span class="absolute ${where} rounded-[0.4rem] bg-espresso px-2 py-[4px] font-sans text-[11.5px] leading-[1.15] font-semibold whitespace-nowrap text-milk shadow-[0_2px_8px_-3px_rgba(58,31,21,0.4)]">${small ? "Home" : `Home, ${home.name}`}</span>
             </div>`,
           }),
         }).addTo(m)
@@ -391,40 +427,18 @@ export function ServiceArea() {
 
   return (
     <div className="relative">
-      {/* tones the street map into their paper and sage; water found by its blue */}
-      <svg aria-hidden width="0" height="0" className="absolute">
-        <filter id="sj-map-tone" colorInterpolationFilters="sRGB">
-          <feColorMatrix
-            in="SourceGraphic"
-            type="matrix"
-            values="0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0 0 0 1 0"
-            result="lum"
-          />
-          <feComponentTransfer in="lum" result="land">
-            <feFuncR type="table" tableValues="0.62 0.70 0.78 0.84 0.88 0.91 0.93 0.95 0.962 0.972 0.99" />
-            <feFuncG type="table" tableValues="0.63 0.70 0.77 0.83 0.87 0.90 0.92 0.94 0.948 0.958 0.985" />
-            <feFuncB type="table" tableValues="0.55 0.62 0.69 0.75 0.80 0.84 0.87 0.89 0.912 0.925 0.965" />
-          </feComponentTransfer>
-          <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -9 0 9 0 -0.12" result="wet" />
-          <feFlood floodColor="#d6dfd6" result="water-colour" />
-          <feComposite in="water-colour" in2="wet" operator="in" result="water" />
-          <feMerge>
-            <feMergeNode in="land" />
-            <feMergeNode in="water" />
-          </feMerge>
-        </filter>
-      </svg>
-
       <div
         ref={frame}
-        className="relative isolate scroll-mt-24 overflow-hidden rounded-[1.6rem] bg-[#f1ece0] ring-1 ring-line/70 has-[.leaflet-container:focus-visible]:ring-2 has-[.leaflet-container:focus-visible]:ring-sage-deep">
+        className="relative isolate scroll-mt-24 overflow-hidden rounded-[1.6rem] bg-oat-soft ring-1 ring-line/70 has-[.leaflet-container:focus-visible]:ring-2 has-[.leaflet-container:focus-visible]:ring-hazelnut">
         <div
           ref={mapEl}
           role="region"
           aria-label="Map of the counties and cities Sweet June serves, around Laguna Niguel"
           className="h-[20rem] w-full sm:h-[28rem] lg:h-[clamp(36rem,44vw,41rem)]"
+          // until the tiles arrive; Leaflet's own grey would win over a class
+          style={{ background: "#f4ede1" }}
         />
-        <div ref={zoomBox} className="absolute right-4 bottom-9 z-[1000] flex flex-col overflow-hidden rounded-[0.8rem] bg-milk shadow-[0_8px_20px_-10px_rgba(44,48,38,0.5)] ring-1 ring-line/70">
+        <div ref={zoomBox} className="absolute right-4 bottom-9 z-[1000] flex flex-col overflow-hidden rounded-[0.8rem] bg-milk shadow-[0_8px_20px_-10px_rgba(58,31,21,0.5)] ring-1 ring-line/70">
           {(
             [
               ["Zoom in", "M8 3.5v9M3.5 8h9", 1],
@@ -436,7 +450,7 @@ export function ServiceArea() {
               type="button"
               aria-label={label}
               onClick={() => zoom(step)}
-              className="grid size-10 cursor-pointer place-items-center text-sage-ink transition-colors not-first:border-t not-first:border-line/70 hover:bg-white focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-sage-deep"
+              className="grid size-10 cursor-pointer place-items-center text-espresso transition-colors not-first:border-t not-first:border-line/70 hover:bg-white focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-hazelnut"
             >
               <svg aria-hidden viewBox="0 0 16 16" className="size-4">
                 <path d={d} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
@@ -470,16 +484,16 @@ export function ServiceArea() {
                       choose(county.id)
                       showMap()
                     }}
-                    className="flex w-full cursor-pointer items-center gap-2.5 rounded-[0.4rem] text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-deep"
+                    className="flex w-full cursor-pointer items-center gap-2.5 rounded-[0.4rem] text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hazelnut"
                   >
                     <span
                       aria-hidden
                       className={cn(
                         "size-2.5 shrink-0 rounded-full ring-2 transition-colors duration-300",
-                        on ? "bg-honey ring-honey/30" : "bg-sage/50 ring-transparent",
+                        on ? "bg-honey ring-honey/30" : "bg-agave/50 ring-transparent",
                       )}
                     />
-                    <span className="font-display text-[1.3rem] leading-tight text-sage-ink">{county.name}</span>
+                    <span className="font-display text-[1.3rem] leading-tight text-espresso">{county.name}</span>
                   </button>
                 </h3>
                 <p className="mt-1 pl-5 text-[0.88rem] leading-[1.6] text-ink-2">
@@ -491,7 +505,7 @@ export function ServiceArea() {
                         onPointerLeave={() => glow(c.href, false)}
                         onFocus={() => glow(c.href, true)}
                         onBlur={() => glow(c.href, false)}
-                        className="text-sage-deep underline decoration-sage/35 underline-offset-[3px] transition-colors hover:decoration-sage-deep"
+                        className="text-hazelnut underline decoration-agave/35 underline-offset-[3px] transition-colors hover:decoration-hazelnut"
                       >
                         {c.name}
                       </a>
@@ -501,7 +515,7 @@ export function ServiceArea() {
                   <br />
                   <a
                     href={county.href}
-                    className="text-[0.82rem] font-semibold text-sage-deep underline decoration-sage/35 underline-offset-[3px] hover:decoration-sage-deep"
+                    className="text-[0.82rem] font-semibold text-hazelnut underline decoration-agave/35 underline-offset-[3px] hover:decoration-hazelnut"
                   >
                     {county.all ?? `All of ${county.name}`}
                   </a>
@@ -516,7 +530,7 @@ export function ServiceArea() {
             <button
               type="button"
               onClick={() => setActive(null)}
-              className="shrink-0 cursor-pointer rounded-[0.3rem] text-[0.82rem] font-semibold text-sage-deep underline decoration-sage/35 underline-offset-[3px] hover:decoration-sage-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-deep"
+              className="shrink-0 cursor-pointer rounded-[0.3rem] text-[0.82rem] font-semibold text-hazelnut underline decoration-agave/35 underline-offset-[3px] hover:decoration-hazelnut focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hazelnut"
             >
               All areas
             </button>

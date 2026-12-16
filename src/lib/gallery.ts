@@ -24,7 +24,7 @@ export type GalleryPhoto = {
   pos?: string
 }
 
-export const galleryTitle = "We’ll bring the coffee shop experience to you"
+export const galleryTitle = "We’ll Bring the Coffee Shop Experience to You"
 export const galleryLine = "We can fit almost anywhere."
 
 /** how many tiles show before "Show all photos": phones and tablets, desktop */

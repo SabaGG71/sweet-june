@@ -1,6 +1,8 @@
 import Image from "next/image"
+import { h2Small } from "@/components/site/type"
+import { quoteLine } from "@/lib/quote"
 import { site } from "@/lib/site"
-import { quoteBase, quoteLine } from "@/lib/quote"
+import { olivePaint, stripes } from "@/lib/textures"
 import { CartIncludes } from "./cart-includes"
 import { FlashQuotes } from "./flash-quotes"
 import { QuoteFields } from "./quote-fields"
@@ -9,87 +11,97 @@ import { QuoteFields } from "./quote-fields"
 // (#quote), under Our catering services (it went in under the client logos
 // first; Saba: "this should have been below"). A plain two-column form block
 // was turned down the same day ("a different design from the other
-// sections, not an ordinary one"). So the section is two pieces of paper on
-// a desk: on the left, the
-// quote people get, printed on Sweet June's letterhead (their logo as is),
-// with what comes with the cart marked Included, the add-ons, and how to
-// reach Alexis and Zach in its footer; lying over its right edge, the live
-// FlashQuotes form people fill in, with everything the old site's embed does
-// (components/home/flash-quotes.tsx). What you send, and what you get back.
-// The sheet's blanks (date, place, guests, hours) are drawn over in honey
-// once someone starts on the form. No prices anywhere. On phones the title
-// comes first, then the form, then the rest of the sheet. At 1440 by 900 the
-// title and the form's whole first step show together. Copy: lib/quote.ts.
+// sections, not an ordinary one"). So the section is paper on a desk, and
+// since the brand kit (2026-12-16) the desk is laid the way its guide lays
+// one: olive paint, a print of the cup with the new logo and the agave oval
+// as a sticker. On the left, the quote people get, printed on Sweet June's
+// letterhead (the primary logo, centred), with what comes with the cart marked
+// Included, the add-ons, and how to reach Alexis and Zach in its footer; lying
+// over its right edge, the live FlashQuotes form people fill in, with
+// everything the old site's embed does (components/home/flash-quotes.tsx).
+// What you send, and what you get back. The sheet's blanks (date, place,
+// guests, hours) are drawn over in honey once someone starts on the form. No
+// prices anywhere. On phones the title comes first, then the form, then the
+// rest of the sheet. At 1440 by 900 the title and the form's whole first step
+// show together. Copy: lib/quote.ts.
 export function QuoteSection() {
-  const link = "text-sage-deep underline decoration-sage/50 underline-offset-4 transition-colors hover:decoration-sage-deep"
+  const link = "text-hazelnut underline decoration-hazelnut/35 underline-offset-4 transition-colors hover:decoration-hazelnut"
   return (
     <section
       id="quote"
       aria-labelledby="quote-title"
-      className="scroll-mt-20 overflow-x-clip bg-paper-2 px-5 pt-12 pb-14 sm:px-8 lg:scroll-mt-24 lg:px-10 lg:py-14"
+      className="scroll-mt-18 overflow-x-clip px-5 pt-12 pb-14 sm:px-8 lg:scroll-mt-22 lg:px-10 lg:py-16"
+      style={olivePaint}
     >
       <div className="relative isolate mx-auto grid max-w-[38rem] grid-cols-1 lg:max-w-[61rem] lg:grid-cols-[minmax(0,1fr)_21.5rem] lg:grid-rows-[auto_auto]">
-        {/* the sheet's paper on desktop, under both of its halves */}
+        {/* the sheet's paper on desktop, under both of its halves, striped
+            along its foot like their business card */}
         <div
           aria-hidden
-          className="pointer-events-none hidden rounded-[0.9rem] bg-milk shadow-[0_1px_2px_rgba(63,71,45,0.08),0_30px_60px_-36px_rgba(63,71,45,0.38)] ring-1 ring-line/60 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:block"
-        />
+          className="pointer-events-none hidden flex-col justify-end overflow-hidden rounded-[0.6rem] bg-milk shadow-[0_2px_4px_rgba(0,0,0,0.2),0_34px_60px_-30px_rgba(0,0,0,0.65)] lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:flex"
+        >
+          <div className="h-6" style={stripes(420)} />
+        </div>
 
-        {/* the honeysuckle from their logo, lying on the desk with its stem under the sheet */}
+        {/* a print of the new cup, its edge under the sheet, and the sticker */}
+        <div aria-hidden className="pointer-events-none absolute top-[41%] -left-[8.5rem] -z-10 hidden w-[14rem] -rotate-[5deg] select-none xl:block min-[1400px]:-left-[11rem] min-[1400px]:w-[16rem]">
+          <div className="relative aspect-[4/5] overflow-hidden bg-oat shadow-[0_24px_44px_-20px_rgba(0,0,0,0.7)] ring-[1.5px] ring-oat">
+            <Image
+              src="/photos/brand/sweet-june-coffee-cup-beside-a-monstera.webp"
+              alt=""
+              fill
+              sizes="22rem"
+              className="object-cover"
+              style={{ objectPosition: "66% 50%" }}
+            />
+          </div>
+        </div>
         <Image
-          src="/brand/sweet-june-honeysuckle.png"
+          src="/brand/sweet-june-oval-logo-olive-on-agave.webp"
           alt=""
           aria-hidden
-          width={500}
-          height={500}
+          width={760}
+          height={872}
           unoptimized
-          className="pointer-events-none absolute top-[46%] -left-[7.5rem] -z-10 hidden w-[12rem] rotate-[-68deg] select-none xl:block min-[1400px]:-left-[9.5rem] min-[1400px]:w-[14rem]"
+          className="pointer-events-none absolute -top-3 right-0 w-[4.75rem] rotate-[7deg] select-none lg:-top-5 lg:right-auto lg:-left-7 lg:z-10 lg:w-[6.5rem] lg:-rotate-[8deg] lg:drop-shadow-[0_8px_10px_rgba(40,24,10,0.3)] xl:top-3 xl:-left-[4.4rem] xl:w-[7.25rem]"
         />
 
         {/* the top of the sheet: letterhead, title, the blanks */}
-        <div className="lg:col-start-1 lg:row-start-1 lg:pt-8 lg:pr-[7.5rem] lg:pl-11">
-          <div className="hidden items-center justify-between gap-6 border-b border-line pb-4 lg:flex">
-            <Image
-              src="/brand/sweet-june-coffee-logo.png"
-              alt={site.name}
-              width={962}
-              height={339}
-              unoptimized
-              className="h-[2.35rem] w-auto"
-            />
-            <span className="text-[0.6rem] font-semibold tracking-[0.2em] text-sage-deep uppercase">{quoteBase}</span>
-          </div>
-          <h2
-            id="quote-title"
-            className="font-display text-[clamp(2.2rem,9vw,2.8rem)] leading-[0.98] tracking-[0.01em] text-sage-ink uppercase lg:mt-5 lg:text-[clamp(2.3rem,2.8vw,2.7rem)]"
-          >
-            Your custom quote
+        <div className="lg:col-start-1 lg:row-start-1 lg:pt-9 lg:pr-[7.5rem] lg:pl-11">
+          <Image
+            src="/brand/sweet-june-coffee-cart-southern-california-logo-espresso.webp"
+            alt={site.name}
+            width={1104}
+            height={307}
+            unoptimized
+            className="mx-auto hidden h-[4.1rem] w-auto lg:block"
+          />
+          <h2 id="quote-title" className={`${h2Small} max-lg:pr-20 text-oat lg:mt-7 lg:text-espresso`}>
+            Your Custom Quote
           </h2>
-          <p className="mt-2.5 max-w-[26rem] text-[1.04rem] leading-[1.6] text-pretty text-ink-2">{quoteLine}</p>
+          <p className="mt-2.5 max-w-[26rem] text-[1.02rem] leading-[1.6] text-pretty text-oat/90 lg:text-ink-2">{quoteLine}</p>
           <div className="mt-6 hidden lg:block">
             <QuoteFields />
           </div>
         </div>
 
         {/* the form, lying over the sheet's right edge */}
-        <div className="relative z-10 mt-8 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:-ml-[5rem] lg:w-[26.5rem] lg:self-center">
-          <div className="rounded-[1.6rem] bg-sage-deep p-2.5 shadow-[0_2px_4px_rgba(63,71,45,0.14),0_40px_70px_-34px_rgba(63,71,45,0.6)] max-[379px]:-mx-2 sm:p-3">
-            <p className="px-2 pt-1.5 pb-3 text-[0.62rem] font-semibold tracking-[0.22em] text-honey-soft uppercase sm:pt-2">
-              Your details
-            </p>
-            <div className="overflow-hidden rounded-[1.05rem] bg-white">
+        <div className="relative z-10 mt-7 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:-ml-[5rem] lg:w-[26.5rem] lg:self-center">
+          <div className="rounded-[1.25rem] bg-agave p-2.5 shadow-[0_2px_4px_rgba(0,0,0,0.2),0_40px_70px_-30px_rgba(0,0,0,0.7)] max-[379px]:-mx-2 sm:p-3">
+            <p className="px-2.5 pt-1 pb-2.5 font-display text-[1.4rem] leading-[1.1] text-olive sm:pt-1.5 sm:pb-3">Your Details</p>
+            <div className="overflow-hidden rounded-[0.8rem] bg-white">
               <FlashQuotes formId={site.flashQuotesFormId} title="Sweet June Coffee quote form" />
             </div>
           </div>
         </div>
 
         {/* the rest of the sheet: what comes with the cart, add-ons, footer */}
-        <div className="mt-8 rounded-[0.9rem] bg-milk px-5 pt-2 pb-6 shadow-[0_1px_2px_rgba(63,71,45,0.08),0_24px_48px_-32px_rgba(63,71,45,0.35)] ring-1 ring-line/60 sm:px-7 lg:col-start-1 lg:row-start-2 lg:mt-0 lg:rounded-none lg:bg-transparent lg:pt-7 lg:pr-[7.5rem] lg:pb-8 lg:pl-11 lg:shadow-none lg:ring-0">
+        <div className="mt-6 rounded-[0.6rem] bg-milk px-5 pt-2 pb-6 sm:px-7 lg:col-start-1 lg:row-start-2 lg:mt-0 lg:rounded-none lg:bg-transparent lg:pt-7 lg:pr-[7.5rem] lg:pb-14 lg:pl-11">
           <CartIncludes />
 
           <div className="mt-2 flex flex-wrap items-end justify-between gap-x-6 gap-y-3 border-t border-line pt-4 lg:mt-5">
             <div>
-              <p className="text-[0.9rem] text-ink-2">Rather talk it through?</p>
+              <p className="text-[0.92rem] text-ink-2">Rather talk it through?</p>
               <p className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-[0.95rem] font-semibold">
                 <a href={`tel:${site.phone.tel}`} className={link}>
                   Call {site.phone.display}
@@ -102,7 +114,7 @@ export function QuoteSection() {
                 </a>
               </p>
             </div>
-            <p className="font-display text-[1.05rem] leading-none text-sage-ink">Alexis and Zach</p>
+            <p className="font-display text-[1.3rem] leading-none text-espresso">Alexis and Zach</p>
           </div>
         </div>
       </div>

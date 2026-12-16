@@ -1,127 +1,108 @@
 import Image from "next/image"
 import Link from "next/link"
 import type { ReactNode } from "react"
-import { countyPages, navLeft, site } from "@/lib/site"
+import { countyPages, nav, site } from "@/lib/site"
+import { olivePaint, stripes } from "@/lib/textures"
 
-// The footer (Saba, 2026-12-09: "let's do the footer, everything else is
-// perfect"). The old site's footer, kept and tidied: the brand, the four
-// county pages it linked ("Servicing all Southern California counties"),
-// Instagram, Facebook and email, plus the phone and the base from the old
-// FAQ, and the pages from the header. Socials live only here (house rule 3);
-// the platform credit is gone and a small "Designed by LocalEyes" pill
-// links to LocalEyes (house rule 20). No quote link: every quote call is a
-// button, and the closing call sits right above. Their logo as is.
-const explore = [...navLeft, { label: "FAQs", href: "/faqs" }, { label: "Contact", href: "/bookthecart" }]
+// The footer (Saba, 2026-12-09), laid out since the brand kit (2026-12-16)
+// like the back of their new business card: olive paint, the primary logo
+// large in the middle with how to reach them under it, the card's own line of
+// services, and its striped strip along the foot. The pages stand either side
+// of the logo: the header's, the four county pages the old footer linked, and
+// Instagram and Facebook, which live only here (house rule 3). The platform
+// credit is gone and "Designed by LocalEyes" links to LocalEyes (house rule
+// 20). No quote link: every quote call is a button, and the closing call sits
+// right above.
+// Where We Serve has its own list there
+const explore = nav.filter((l) => l.href !== "/#where-we-serve")
 const whatWeDo = [
-  { label: "Our catering services", href: "/#services" },
+  { label: "Our Catering Services", href: "/#services" },
   { label: "Gallery", href: "/#gallery" },
-  { label: "Where we serve", href: "/#where-we-serve" },
+  { label: "Where We Serve", href: "/#where-we-serve" },
 ]
 
-const link = "text-sage-deep underline decoration-transparent underline-offset-4 transition-colors hover:decoration-sage-deep focus-visible:rounded-[0.2rem] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-deep"
-const head = "text-[0.68rem] font-semibold tracking-[0.22em] text-sage-deep/80 uppercase"
+const focus = "focus-visible:rounded-[0.2rem] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-oat"
+const link = `text-oat underline decoration-transparent underline-offset-4 transition-colors hover:decoration-oat ${focus}`
+const head = "font-display text-[1.35rem] leading-[1.1] text-agave"
 
 function Social({ name, href, children }: { name: string; href: string; children: ReactNode }) {
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className={`group inline-flex items-center gap-2.5 ${link}`}>
-      <span className="grid size-8 place-items-center rounded-full bg-milk text-sage-deep ring-1 ring-line/70 transition-colors group-hover:bg-white">
-        <svg aria-hidden viewBox="0 0 24 24" className="size-4">
-          {children}
-        </svg>
-      </span>
+    <a href={href} target="_blank" rel="noopener noreferrer" className={`inline-flex items-center gap-2.5 ${link}`}>
+      <svg aria-hidden viewBox="0 0 24 24" className="size-5 shrink-0">
+        {children}
+      </svg>
       {name}
       <span className="sr-only">(opens in a new tab)</span>
     </a>
   )
 }
 
+function Links({ id, title, links }: { id: string; title: string; links: { label: string; href: string }[] }) {
+  return (
+    <nav aria-labelledby={id}>
+      <h2 id={id} className={head}>
+        {title}
+      </h2>
+      <ul className="mt-3.5 space-y-2.5 text-[0.98rem]">
+        {links.map((l) => (
+          <li key={l.href}>
+            <Link href={l.href} className={link}>
+              {l.label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )
+}
+
 export function Footer() {
   return (
-    <footer className="px-3 pb-3 sm:px-4 sm:pb-4">
-      <div className="mx-auto max-w-[90rem] rounded-[2rem] bg-sage-mist px-6 pt-12 pb-6 ring-1 ring-line/60 sm:px-10 lg:rounded-[2.4rem] lg:px-14 lg:pt-16">
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,2fr)] lg:gap-16">
-          {/* the brand and how to reach them */}
-          <div>
+    <footer className="text-oat" style={olivePaint}>
+      <div className="mx-auto max-w-[86rem] px-5 pt-12 pb-6 sm:px-8 lg:px-10 lg:pt-20 lg:pb-7">
+        <div className="grid gap-x-6 gap-y-10 md:grid-cols-2 lg:gap-x-12 lg:gap-y-14 xl:grid-cols-[minmax(0,1fr)_auto_minmax(0,1.08fr)] xl:gap-x-16">
+          {/* the card: logo, what they do, how to reach them */}
+          <div className="text-center md:col-span-2 xl:col-span-1 xl:col-start-2 xl:row-start-1 xl:w-[23.5rem] min-[1400px]:w-[29rem]">
             <Image
-              src="/brand/sweet-june-coffee-logo.png"
+              src="/brand/sweet-june-coffee-cart-southern-california-logo-oat.webp"
               alt={site.name}
-              width={962}
-              height={339}
+              width={1404}
+              height={390}
               unoptimized
-              className="h-[4.25rem] w-auto lg:h-[5rem]"
+              className="mx-auto h-auto w-full max-w-[19rem] sm:max-w-[23rem] lg:max-w-[27rem] xl:max-w-none"
             />
-            <p className="mt-5 max-w-[22rem] text-[1rem] leading-[1.6] text-ink-2">
+            <p className="mx-auto mt-7 max-w-[24rem] text-[1rem] leading-[1.6] text-pretty text-oat/90">
               Handcrafted coffee catering in Southern California, based in Laguna Niguel.
             </p>
-            <ul className="mt-6 space-y-2 text-[1rem] font-semibold">
-              <li>
-                <a href={`tel:${site.phone.tel}`} className={link}>
-                  Call {site.phone.display}
-                </a>
-                <span className="font-normal text-ink-2"> or </span>
-                <a href={`sms:${site.phone.tel}`} className={link}>
-                  text us
-                </a>
-              </li>
-              <li>
-                <a href={`mailto:${site.email}`} className={link}>
-                  {site.email}
-                </a>
-              </li>
-            </ul>
+            <p className="mt-5 text-[1.06rem] leading-[1.9] font-semibold">
+              <a href={`tel:${site.phone.tel}`} className={link}>
+                Call {site.phone.display}
+              </a>
+              <span className="font-normal text-oat/90"> or </span>
+              <a href={`sms:${site.phone.tel}`} className={link}>
+                text us
+              </a>
+              <br />
+              <a href={`mailto:${site.email}`} className={link}>
+                {site.email}
+              </a>
+            </p>
           </div>
 
-          {/* where to go next */}
-          <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-4 lg:gap-x-10">
-            <nav aria-labelledby="footer-explore">
-              <h2 id="footer-explore" className={head}>
-                Explore
-              </h2>
-              <ul className="mt-4 space-y-2.5 text-[0.98rem]">
-                {explore.map((l) => (
-                  <li key={l.href}>
-                    <Link href={l.href} className={link}>
-                      {l.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-            <nav aria-labelledby="footer-page">
-              <h2 id="footer-page" className={head}>
-                What we do
-              </h2>
-              <ul className="mt-4 space-y-2.5 text-[0.98rem]">
-                {whatWeDo.map((l) => (
-                  <li key={l.href}>
-                    <Link href={l.href} className={link}>
-                      {l.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-            <nav aria-labelledby="footer-areas">
-              <h2 id="footer-areas" className={head}>
-                Where we serve
-              </h2>
-              <ul className="mt-4 space-y-2.5 text-[0.98rem]">
-                {countyPages.map((l) => (
-                  <li key={l.href}>
-                    <Link href={l.href} className={link}>
-                      {l.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
+          <div className="grid grid-cols-2 gap-x-6 gap-y-10 xl:col-start-1 xl:row-start-1 xl:grid-cols-[auto_auto] xl:justify-between xl:pt-2">
+            <Links id="footer-explore" title="Explore" links={explore} />
+            <Links id="footer-what" title="What We Do" links={whatWeDo} />
+          </div>
+
+          <div className="grid grid-cols-2 gap-x-6 gap-y-10 xl:col-start-3 xl:row-start-1 xl:grid-cols-[auto_auto] xl:justify-between xl:pt-2">
+            <Links id="footer-areas" title="Where We Serve" links={countyPages} />
             <div>
-              <h2 className={head}>Follow along</h2>
-              <ul className="mt-4 space-y-3 text-[0.98rem]">
+              <h2 className={head}>Follow Along</h2>
+              <ul className="mt-3.5 space-y-2.5 text-[0.98rem]">
                 <li>
                   <Social name="Instagram" href={site.socials.instagram}>
-                    <rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" strokeWidth="1.7" />
-                    <circle cx="12" cy="12" r="3.9" fill="none" stroke="currentColor" strokeWidth="1.7" />
+                    <rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" strokeWidth="1.6" />
+                    <circle cx="12" cy="12" r="3.9" fill="none" stroke="currentColor" strokeWidth="1.6" />
                     <circle cx="17.1" cy="6.9" r="1.1" fill="currentColor" />
                   </Social>
                 </li>
@@ -135,19 +116,29 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col-reverse items-start justify-between gap-4 border-t border-line pt-6 text-[0.86rem] text-ink-2 sm:flex-row sm:items-center lg:mt-16">
-          <p>© {site.legalName} Serving Orange, San Diego, Riverside, San Bernardino and Los Angeles counties.</p>
+        {/* the card's own line of what they cater */}
+        <ul className="mt-10 flex flex-wrap justify-center gap-x-9 gap-y-1.5 border-t border-oat/20 pt-7 font-display text-[1.25rem] leading-[1.2] sm:text-[1.45rem] lg:mt-16 lg:gap-x-14 lg:text-[1.65rem]">
+          {["Weddings", "Private Events", "Corporate", "Brand Activations"].map((x) => (
+            <li key={x}>{x}</li>
+          ))}
+        </ul>
+
+        <div className="mt-8 flex flex-col-reverse items-center justify-between gap-4 text-center text-[0.86rem] leading-[1.6] text-oat/85 lg:flex-row lg:text-left">
+          <p className="text-pretty">
+            © {site.name}. Serving Orange, San Diego, Riverside, San Bernardino and Los Angeles counties.
+          </p>
           <a
             href="https://www.localeyesgrowth.com"
             target="_blank"
             rel="noopener"
-            className="inline-flex shrink-0 items-center rounded-full px-3.5 py-1.5 text-[0.8rem] font-medium text-sage-deep ring-1 ring-sage-deep/35 transition-colors hover:bg-white/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-deep"
+            className="inline-flex shrink-0 items-center rounded-full px-3.5 py-1.5 text-[0.82rem] font-medium text-oat ring-1 ring-oat/35 transition-colors hover:bg-oat/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-oat"
           >
             Designed by LocalEyes
             <span className="sr-only">(opens in a new tab)</span>
           </a>
         </div>
       </div>
+      <div aria-hidden className="h-7 lg:h-9" style={stripes(551)} />
     </footer>
   )
 }

@@ -1,22 +1,24 @@
 import Image from "next/image"
-import { BookingForm } from "./booking-form"
+import { script } from "@/components/site/type"
 import { site } from "@/lib/site"
+import { BookingForm } from "./booking-form"
 
 // The contact page's top (Saba, 2026-12-14: "photo + form", side by side;
 // 2026-12-15: the photo less tall): on the left a photo of their own cart at
 // a bridal shower (the cart's SWEET JUNE COFFEE letters in view) with a small
 // glass note from Alexis and Zach on it, and every other way to reach them
-// under it; on the right the old page's H1 and "booking form" line and the
+// under it; on the right the old page's H1, its line "Let Sweet June bring
+// the caffeine to you!" in script over it, its "booking form" line and the
 // booking form (components/contact/booking-form.tsx, sent by Resend; the
 // homepage keeps FlashQuotes). Phones: title, form, then the photo.
 export function ContactHero() {
-  const link = "font-semibold text-sage-deep underline decoration-sage-deep/30 underline-offset-4 transition-colors hover:decoration-sage-deep"
+  const link = "font-semibold text-hazelnut underline decoration-hazelnut/30 underline-offset-4 transition-colors hover:decoration-hazelnut"
   return (
     <section aria-labelledby="contact-title" className="px-5 pt-8 pb-16 sm:px-8 lg:px-10 lg:pt-10 lg:pb-24">
       <div className="mx-auto grid max-w-[82rem] gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)] lg:gap-14 xl:gap-20">
         {/* the cart, and the two people who answer */}
         <div className="max-lg:order-last">
-          <div className="relative aspect-[5/6] overflow-hidden rounded-[1.8rem] bg-paper-2 sm:aspect-auto sm:h-[37rem]">
+          <div className="relative aspect-[5/6] overflow-hidden rounded-[1.8rem] bg-oat sm:aspect-auto sm:h-[37rem]">
             <Image
               src="/photos/hero/sweet-june-coffee-cart-at-a-bridal-shower.webp"
               alt="The Sweet June Coffee cart set up for a bridal shower, with its espresso machine, a framed menu, flowers and the cart's raised wooden letters"
@@ -25,7 +27,7 @@ export function ContactHero() {
               className="object-cover"
               style={{ objectPosition: "50% 86%" }}
             />
-            <div className="sj-glass absolute top-3.5 left-3.5 flex items-center gap-3 rounded-[1.1rem] py-2.5 pr-4 pl-2.5 sm:top-4 sm:left-4">
+            <div className="sj-glass absolute top-3.5 left-3.5 flex max-w-[calc(100%-1.75rem)] items-center gap-3 rounded-[1.1rem] py-2.5 pr-4 pl-2.5 sm:top-4 sm:left-4">
               <span className="relative size-11 shrink-0 overflow-hidden rounded-full ring-1 ring-milk">
                 <Image
                   src="/photos/why/alexis-and-zach-of-sweet-june-coffee-on-the-beach.webp"
@@ -37,8 +39,8 @@ export function ContactHero() {
                 />
               </span>
               <div>
-                <p className="font-display text-[1.12rem] leading-[1.2] text-sage-ink">Hi, we’re Alexis and Zach.</p>
-                <p className="mt-0.5 text-[0.84rem] leading-[1.4] text-ink">We’ll get back to you within 24 hours.</p>
+                <p className="font-display text-[1.12rem] leading-[1.2] text-espresso">Hi, we’re Alexis and Zach.</p>
+                <p className="mt-0.5 text-[0.84rem] leading-[1.4] text-balance text-ink">We’ll get back to you within 24 hours.</p>
               </div>
             </div>
           </div>
@@ -63,14 +65,15 @@ export function ContactHero() {
         </div>
 
         <div>
+          <p className={`${script} text-hazelnut`}>Let Sweet June bring the caffeine to you!</p>
           <h1
             id="contact-title"
-            className="font-display text-[clamp(2.4rem,9vw,3.2rem)] leading-[0.96] tracking-[0.01em] text-balance text-sage-ink uppercase lg:text-[clamp(2.8rem,3.7vw,3.8rem)]"
+            className="mt-2 font-display text-[clamp(2.6rem,11.2vw,3.8rem)] leading-[0.98] tracking-[-0.006em] text-balance text-espresso lg:text-[clamp(3rem,4.1vw,4.1rem)]"
           >
-            Contact us to book our mobile coffee cart
+            Contact Us to Book Our Mobile Coffee Cart
           </h1>
           <p className="mt-4 max-w-[34rem] text-[1.06rem] leading-[1.65] text-pretty text-ink-2">
-            Take a minute to fill out our booking form so we can plan your next event together. Let Sweet June bring the caffeine to you!
+            Take a minute to fill out our booking form so we can plan your next event together.
           </p>
 
           {/* the form: every quote button on this page lands here */}

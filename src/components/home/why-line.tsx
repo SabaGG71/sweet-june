@@ -79,7 +79,7 @@ export function WhyLine({ line, text }: { line: (string | WhyPhoto | "break")[];
       <h2
         id="why-title"
         aria-label={text}
-        className="font-display text-[clamp(2.1rem,9.2vw,2.9rem)] leading-[1.18] tracking-[-0.006em] text-balance text-sage-ink lg:text-[clamp(3rem,4.9vw,4.5rem)] lg:leading-[1.12]"
+        className="font-display text-[clamp(2.15rem,9.6vw,3rem)] leading-[1.18] tracking-[-0.008em] text-balance text-espresso lg:text-[clamp(3.1rem,5.1vw,4.7rem)] lg:leading-[1.12]"
       >
         {words}
       </h2>
@@ -103,14 +103,14 @@ export function WhyLine({ line, text }: { line: (string | WhyPhoto | "break")[];
               width={open.width}
               height={open.height}
               sizes="(min-width: 768px) 44rem, 92vw"
-              className="block h-auto w-full rounded-[1.2rem] bg-paper-2 shadow-[0_30px_60px_-30px_rgb(44_48_38/0.55)]"
+              className="block h-auto w-full rounded-[1.2rem] bg-oat shadow-[0_30px_60px_-30px_rgb(58_31_21/0.55)]"
             />
             <figcaption className="mt-3 flex items-center justify-between gap-4 text-[0.95rem] text-ink-2">
               {open.caption}
               <button
                 type="button"
                 onClick={() => dialog.current?.close()}
-                className="-mr-3 rounded-full px-3 py-1.5 text-[0.9rem] font-medium text-sage-deep underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-sage-deep focus-visible:outline-hidden"
+                className="-mr-3 rounded-full px-3 py-1.5 text-[0.9rem] font-medium text-hazelnut underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-hazelnut focus-visible:outline-hidden"
               >
                 Close
               </button>

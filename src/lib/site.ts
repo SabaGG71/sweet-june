@@ -1,14 +1,14 @@
-// Facts about Sweet June Coffee Co. Every line here comes from their old site
-// (sweetjunecoffee.com, read 2026-12-08) or their Google profile. Never add a
-// number, a review or a logo that isn't theirs.
+// Facts about Sweet June Coffee. Every line here comes from their old site
+// (sweetjunecoffee.com, read 2026-12-08), their Google profile or their brand
+// guide (2026-12-16, which drops the old "Co." and "Sip the sweet life"). Never
+// add a number, a review or a logo that isn't theirs.
 
 export const site = {
   name: "Sweet June Coffee",
-  legalName: "Sweet June Coffee Co.",
   url: "https://www.sweetjunecoffee.com",
   founded: 2024,
   owners: "Alexis & Zach",
-  tagline: "Sip the sweet life",
+  tagline: "Grounded in good things",
   phone: { display: "(949) 371-6795", tel: "+19493716795" },
   email: "sweetjunecoffee@gmail.com",
   socials: {
@@ -31,14 +31,11 @@ export type NavLink = { label: string; href: string }
 // The old nav, kept page for page: Who We Are, Menu, FAQs, The Bottled Latte
 // Crew and the Service Locations folder (four county pages). Socials moved to
 // the footer (house rule 3).
-export const navLeft: NavLink[] = [
-  { label: "Who we are", href: "/aboutus" },
+export const nav: NavLink[] = [
+  { label: "Who We Are", href: "/aboutus" },
   { label: "Menu", href: "/menu" },
   { label: "Bottled Latte Crew", href: "/bottled-latte-crew" },
-]
-
-export const navRight: NavLink[] = [
-  { label: "Where we serve", href: "/#where-we-serve" },
+  { label: "Where We Serve", href: "/#where-we-serve" },
   { label: "FAQs", href: "/faqs" },
   { label: "Contact", href: "/bookthecart" },
 ]

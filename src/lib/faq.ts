@@ -28,13 +28,13 @@
 export type Faq = { id: string; q: string; a: string }
 export type FaqTopic = { id: string; name: string; faqs: Faq[] }
 
-export const faqTitle = "Frequently asked questions"
+export const faqTitle = "Frequently Asked Questions"
 export const faqLine = "You have questions, we have the answers!"
 
 export const faqTopics: FaqTopic[] = [
   {
     id: "basics",
-    name: "The basics",
+    name: "The Basics",
     faqs: [
       {
         id: "who",
@@ -60,7 +60,7 @@ export const faqTopics: FaqTopic[] = [
   },
   {
     id: "menu",
-    name: "On the menu",
+    name: "On the Menu",
     faqs: [
       {
         id: "drinks",
@@ -70,7 +70,7 @@ export const faqTopics: FaqTopic[] = [
       {
         id: "unlimited",
         q: "Is the espresso bar unlimited?",
-        a: "Yes. Every booking comes with an unlimited espresso bar: espresso, cappuccinos, americanos and lattes, hot or iced.",
+        a: "Yes. Every booking comes with an unlimited espresso bar: espresso, cappuccinos, americanos and hot or iced lattes.",
       },
       {
         id: "syrups",
@@ -96,7 +96,7 @@ export const faqTopics: FaqTopic[] = [
   },
   {
     id: "setup",
-    name: "Setup and travel",
+    name: "Setup and Travel",
     faqs: [
       {
         id: "travel",
@@ -117,7 +117,7 @@ export const faqTopics: FaqTopic[] = [
   },
   {
     id: "booking",
-    name: "Quotes and booking",
+    name: "Quotes and Booking",
     faqs: [
       {
         id: "cost",
@@ -138,7 +138,7 @@ export const faqTopics: FaqTopic[] = [
   },
   {
     id: "extras",
-    name: "Make it yours",
+    name: "Make It Yours",
     faqs: [
       {
         id: "branding",
