@@ -118,7 +118,7 @@ export function Footer() {
 
         {/* the card's own line of what they cater */}
         <ul className="mt-10 flex flex-wrap justify-center gap-x-9 gap-y-1.5 border-t border-oat/20 pt-7 font-display text-[1.25rem] leading-[1.2] sm:text-[1.45rem] lg:mt-16 lg:gap-x-14 lg:text-[1.65rem]">
-          {["Weddings", "Private Events", "Corporate", "Brand Activations"].map((x) => (
+          {["Corporate", "Brand Activations", "Weddings", "Private Events"].map((x) => (
             <li key={x}>{x}</li>
           ))}
         </ul>

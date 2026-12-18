@@ -7,13 +7,14 @@ import { z } from "zod"
 // the browser before sending, and again in the server action
 // (app/bookthecart/actions.ts) that emails it by Resend.
 
+// corporate first since 2026-12-17 (Alexis and Zach want more corporate bookings)
 export const eventTypes = [
-  "Wedding",
-  "Baby or bridal shower",
-  "Private party",
   "Corporate or office event",
   "Brand activation",
   "Conference or expo",
+  "Wedding",
+  "Baby or bridal shower",
+  "Private party",
   "School or college",
   "Non-profit",
   "Church event",

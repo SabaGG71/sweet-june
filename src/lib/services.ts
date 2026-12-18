@@ -10,6 +10,9 @@
 // title's h2, and the lines are cut down from the old cards. Paid add-ons are never called
 // included: the branded cart and branded cups are FlashQuotes add-ons. No
 // service has its own page yet; link each one when its page exists.
+// Since 2026-12-17 Corporate Events comes first and is the one open at the
+// start, then Brand Activations (Alexis and Zach: "We want to focus more on
+// corporate events!").
 // Photos (scripts/images/photos.mjs, services/): manifest nos. 01 and 06, and
 // the RYZE cart the client sent on 2026-12-13 (the Vuori photo it replaces
 // was also in the hero).
@@ -31,16 +34,6 @@ export const servicesLine = "Handcrafted coffee catering in Southern California"
 
 export const services: Service[] = [
   {
-    id: "private",
-    lead: "Mobile espresso bar for",
-    name: "Private Events",
-    text: "Bridal and baby showers, weddings and private parties, with a fully catered coffee bar for your guests.",
-    photo: "/photos/services/alexis-and-zach-at-the-sweet-june-espresso-bar-on-a-terrace.webp",
-    alt: "Alexis and Zach at the Sweet June espresso bar on a sunny hillside terrace, chatting over an iced drink in a Sweet June cup",
-    pos: "50% 50%",
-    posLg: "10% 50%",
-  },
-  {
     id: "corporate",
     lead: "Coffee catering for",
     name: "Corporate Events",
@@ -59,5 +52,15 @@ export const services: Service[] = [
     alt: "The Sweet June coffee cart wrapped in an orange RYZE Mushroom Coffee panel, RYZE coffee bags on the counter and a RYZE banner beside it",
     pos: "50% 62%",
     posLg: "50% 50%",
+  },
+  {
+    id: "private",
+    lead: "Mobile espresso bar for",
+    name: "Private Events",
+    text: "Bridal and baby showers, weddings and private parties, with a fully catered coffee bar for your guests.",
+    photo: "/photos/services/alexis-and-zach-at-the-sweet-june-espresso-bar-on-a-terrace.webp",
+    alt: "Alexis and Zach at the Sweet June espresso bar on a sunny hillside terrace, chatting over an iced drink in a Sweet June cup",
+    pos: "50% 50%",
+    posLg: "10% 50%",
   },
 ]

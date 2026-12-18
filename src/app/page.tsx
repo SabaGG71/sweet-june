@@ -1,3 +1,4 @@
+import type { Metadata } from "next"
 import { Header } from "@/components/site/header"
 import { Footer } from "@/components/site/footer"
 import { Hero } from "@/components/home/hero"
@@ -18,6 +19,9 @@ import { ClosingCta } from "@/components/home/closing-cta"
 // should have been below"; it went in under the logos first). Every quote
 // button on the page jumps to it. Then the gallery, Where we serve, the FAQ
 // and the closing call; then the footer.
+// the title and description are the layout's: the old homepage's own
+export const metadata: Metadata = { alternates: { canonical: "/" } }
+
 export default function Home() {
   return (
     <>

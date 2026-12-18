@@ -5,6 +5,8 @@
 // FlashQuotes package or the fact check of 2026-12-08: the story as the About
 // page tells it, nothing that says the owners serve every event, and the paid
 // add-ons (branded cups and cart, signature drink) never called included.
+import { syrupList } from "@/lib/menu"
+
 export type WhyPhoto = {
   id: string
   /** the small cut that stands in the sentence (only .w384/.w640/.w828 exist) */
@@ -81,11 +83,11 @@ export const whyDetails: { term: string; text: string }[] = [
   { term: "Beans", text: "Daily Brew Coffee House, a local coffee shop in Riverside." },
   {
     term: "The bar",
-    text: "Lattes hot or iced, cappuccinos and americanos, as many as your guests want. Chai and hot chocolate are on the menu too.",
+    text: "Lattes hot or iced, cappuccinos and americanos, as many as your guests want. Masala chai is on the menu too.",
   },
   {
     term: "Syrups",
-    text: "House-made in small batches, like vanilla, caramel, mocha, honey cinnamon, orange cardamom and lavender. You pick three.",
+    text: `House-made in small batches, like ${syrupList("and")}. You pick three.`,
   },
   { term: "Milk", text: "Whole and oat, at every event." },
   { term: "The team", text: "A professional barista and one more staff member." },

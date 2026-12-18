@@ -68,16 +68,16 @@ export const reviewGroups: ReviewGroup[] = [
     ],
   },
   {
-    label: "Birthdays & corporate",
+    label: "Corporate & birthdays",
     reviews: [
       {
-        id: "jessica-p",
-        line: "chefs kiss",
-        name: "Jessica P.",
-        event: "Niece's first birthday",
-        date: "2026-01-11",
+        id: "patricia-o",
+        line: "warm and professional",
+        name: "Patricia O.",
+        event: "Client event",
+        date: "2026-08-18",
         text: [
-          "Sweet June was the perfect barista vendor for our niece’s 1st “Farmers Market” Birthday party! Their Honey Cinnamon Latte was chefs kiss",
+          "We hired Sweet June Coffee to run a coffee pop-up for us at a client event. What a great coffee cart service! They were responsive, showed up on time, friendly with our clients, and super efficient. They were warm and professional. I highly recommend and will definitely keep them in our list of go-to vendors in Southern California.",
         ],
       },
       {
@@ -91,20 +91,23 @@ export const reviewGroups: ReviewGroup[] = [
         ],
       },
       {
-        id: "patricia-o",
-        line: "warm and professional",
-        name: "Patricia O.",
-        event: "Client event",
-        date: "2026-08-18",
+        id: "jessica-p",
+        line: "chefs kiss",
+        name: "Jessica P.",
+        event: "Niece's first birthday",
+        date: "2026-01-11",
         text: [
-          "We hired Sweet June Coffee to run a coffee pop-up for us at a client event. What a great coffee cart service! They were responsive, showed up on time, friendly with our clients, and super efficient. They were warm and professional. I highly recommend and will definitely keep them in our list of go-to vendors in Southern California.",
+          "Sweet June was the perfect barista vendor for our niece’s 1st “Farmers Market” Birthday party! Their Honey Cinnamon Latte was chefs kiss",
         ],
       },
     ],
   },
 ]
 
-// opens on Charlene's "20 out of 10"
-export const firstReview = "charlene-n"
+// Since 2026-12-17, when Alexis and Zach chose to lead with corporate events,
+// the second heading reads Corporate & birthdays with the two corporate
+// reviews first, and the sign opens on Patricia's client event (before:
+// Charlene's "20 out of 10")
+export const firstReview = "patricia-o"
 
 export const googleReviewsUrl = "https://search.google.com/local/reviews?placeid=ChIJL3DQ-JeobAsR-PbeKo64Ekg&q=Sweet+June+Coffee+Orange+County+CA&hl=en&gl=US"

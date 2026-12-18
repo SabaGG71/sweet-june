@@ -7,7 +7,9 @@ import { bookingErrors, bookingSchema, longDate, readBooking, type Booking, type
 // Sends a booking request from the contact page to Sweet June by Resend.
 // Set in Vercel (and .env.local to try it locally):
 //   RESEND_API_KEY      the Resend API key
-//   BOOKING_TO_EMAIL    where requests go (comma-separate several)
+//   BOOKING_TO_EMAIL    where requests go (comma-separate several); without
+//                       it they go to the site's own email, the address
+//                       Alexis and Zach asked for on 2026-12-17
 //   BOOKING_FROM_EMAIL  a sender on a domain verified in Resend, such as
 //                       "Sweet June Coffee <bookings@sweetjunecoffee.com>";
 //                       without it Resend's test sender is used, which only
@@ -27,13 +29,13 @@ export async function sendBooking(fd: FormData): Promise<BookingResult> {
   const b = parsed.data
 
   const key = process.env.RESEND_API_KEY
-  const to = process.env.BOOKING_TO_EMAIL?.split(",").map((s) => s.trim()).filter(Boolean)
-  if (!key || !to?.length) {
+  const to = (process.env.BOOKING_TO_EMAIL?.trim() || site.email).split(",").map((s) => s.trim()).filter(Boolean)
+  if (!key || !to.length) {
     if (process.env.NODE_ENV !== "production") {
       console.info("[booking] Resend is not set up yet, so nothing was sent:", b)
       return { status: "sent", preview: true }
     }
-    console.error("[booking] RESEND_API_KEY or BOOKING_TO_EMAIL is missing, a booking request was not sent")
+    console.error("[booking] RESEND_API_KEY is missing, a booking request was not sent")
     return { status: "failed" }
   }
 

@@ -3,6 +3,9 @@
 // the client sent on 2026-12-13 (their gallery exports, WhatsApp-sized, sharp
 // enough at this frame's size). Captions say only what the photo shows, as recorded in the photo
 // research manifest: no invented venues, cities or dates.
+// Since 2026-12-17 the office and brand slides come right after the owners
+// (Alexis and Zach: "We want to focus more on corporate events!"); the
+// office one is manifest no. 13, also in the gallery.
 // focus = object-position (0..1 from the top left), kept for every frame size.
 export type HeroSlide = {
   src: string
@@ -19,16 +22,10 @@ export const heroSlides: HeroSlide[] = [
     focus: [0.5, 0.5],
   },
   {
-    src: "/photos/gallery/sweet-june-coffee-cart-at-a-golf-themed-party.webp",
-    alt: "The Sweet June coffee cart under a white umbrella at a golf-themed baby shower, a sign on its front reading This Baby is TaylorMade, a pink gingham signpost and pink and white balloons",
-    caption: "Golf-themed baby shower",
-    focus: [0.5, 0.55],
-  },
-  {
-    src: "/photos/hero/sweet-june-coffee-cart-at-a-bridal-shower.webp",
-    alt: "The Sweet June coffee cart with raised wooden letters, pink flowers and a custom bridal shower menu",
-    caption: "Bridal shower",
-    focus: [0.5, 0.6],
+    src: "/photos/gallery/sweet-june-coffee-cart-in-an-office-with-glass-walls.webp",
+    alt: "The Sweet June coffee cart in an office with glass walls, SWEET JUNE COFFEE in raised letters on its front, a grinder, an espresso machine and a small menu on the counter",
+    caption: "Office coffee bar",
+    focus: [0.4, 0.55],
   },
   {
     src: "/photos/gallery/sweet-june-coffee-cart-for-ryze-mushroom-coffee.webp",
@@ -37,10 +34,22 @@ export const heroSlides: HeroSlide[] = [
     focus: [0.5, 0.55],
   },
   {
-    src: "/photos/hero/sweet-june-espresso-bar-at-a-garden-party.webp",
-    alt: "View over the Sweet June espresso bar onto a garden party with white tables and a pink balloon arch",
-    caption: "Garden party",
+    src: "/photos/gallery/sweet-june-coffee-cart-at-a-golf-themed-party.webp",
+    alt: "The Sweet June coffee cart under a white umbrella at a golf-themed baby shower, a sign on its front reading This Baby is TaylorMade, a pink gingham signpost and pink and white balloons",
+    caption: "Golf-themed baby shower",
+    focus: [0.5, 0.55],
+  },
+  {
+    src: "/photos/hero/sweet-june-coffee-cart-at-a-vuori-store-pop-up.webp",
+    alt: "The Sweet June coffee cart with a Vuori front panel inside a Vuori store",
+    caption: "Brand pop-up at Vuori",
     focus: [0.5, 0.5],
+  },
+  {
+    src: "/photos/hero/sweet-june-coffee-cart-at-a-bridal-shower.webp",
+    alt: "The Sweet June coffee cart with raised wooden letters, pink flowers and a custom bridal shower menu",
+    caption: "Bridal shower",
+    focus: [0.5, 0.6],
   },
   {
     src: "/photos/gallery/zach-at-a-custom-lexs-coffee-club-cart.webp",
@@ -49,9 +58,9 @@ export const heroSlides: HeroSlide[] = [
     focus: [0.5, 0.45],
   },
   {
-    src: "/photos/hero/sweet-june-coffee-cart-at-a-vuori-store-pop-up.webp",
-    alt: "The Sweet June coffee cart with a Vuori front panel inside a Vuori store",
-    caption: "Brand pop-up at Vuori",
+    src: "/photos/hero/sweet-june-espresso-bar-at-a-garden-party.webp",
+    alt: "View over the Sweet June espresso bar onto a garden party with white tables and a pink balloon arch",
+    caption: "Garden party",
     focus: [0.5, 0.5],
   },
   {

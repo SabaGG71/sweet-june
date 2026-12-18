@@ -12,10 +12,11 @@
 //   speciality coffee, cups, lids, ice", "Unlimited Drink Service", "Small
 //   batch house made syrups", "Whole milk & oat milk", "1 hour set up | 1
 //   hour break down"); unlimited means espresso drinks;
-// - drinks, syrups, upgrades and the seasonal strawberry matcha: the old
-//   /menu page ("an unlimited espresso bar at every booking", "Upon booking
-//   you will select three syrup flavors", the six house-made syrups, matcha,
-//   cold brew and signature drinks under Upgrades);
+// - drinks, syrups and upgrades: the old /menu page ("an unlimited espresso
+//   bar at every booking", "Upon booking you will select three syrup
+//   flavors", matcha, cold brew and signature drinks under Upgrades), with
+//   Alexis and Zach's changes of 2026-12-17 (no strawberry matcha, no hot
+//   chocolate or herbal teas); the syrups are read from lib/menu.ts;
 // - milk, travel, space and power, customizing: the old /faqs page;
 // - branding and add-ons: their FlashQuotes add-ons (branded cart, branded
 //   hot and iced cups, latte art printer "perfect for weddings and branding
@@ -25,6 +26,8 @@
 //   shop in Riverside", never "they roast");
 // - bottled lattes: the old /bottled-latte-crew page.
 // The line under the title is the old /faqs page's own H2.
+import { syrupList } from "@/lib/menu"
+
 export type Faq = { id: string; q: string; a: string }
 export type FaqTopic = { id: string; name: string; faqs: Faq[] }
 
@@ -44,7 +47,7 @@ export const faqTopics: FaqTopic[] = [
       {
         id: "events",
         q: "What kinds of events do you serve?",
-        a: "Weddings, bridal and baby showers, private parties, corporate events, work retreats, employee appreciation days and brand activations.",
+        a: "Corporate events, work retreats, employee appreciation days and brand activations, plus weddings, bridal and baby showers and private parties.",
       },
       {
         id: "included",
@@ -65,7 +68,7 @@ export const faqTopics: FaqTopic[] = [
       {
         id: "drinks",
         q: "What drinks are on the menu?",
-        a: "Lattes, cappuccinos and americanos, plus masala chai, hot chocolate and decaf herbal teas. Matcha, cold brew and a signature drink of your own are upgrades.",
+        a: "Lattes, cappuccinos and americanos, plus masala chai. Matcha, cold brew and a signature drink of your own are upgrades.",
       },
       {
         id: "unlimited",
@@ -75,7 +78,7 @@ export const faqTopics: FaqTopic[] = [
       {
         id: "syrups",
         q: "Which syrups can we choose?",
-        a: "When you book, you pick three of our house-made syrups for your event: vanilla, caramel, mocha, honey cinnamon, orange cardamom or lavender.",
+        a: `When you book, you pick three of our house-made syrups for your event: ${syrupList("or")}.`,
       },
       {
         id: "milk",
@@ -86,11 +89,6 @@ export const faqTopics: FaqTopic[] = [
         id: "signature",
         q: "Can we have a signature drink?",
         a: "Yes. Create your own from our syrups, milks and flavorings, and we’ll put it on your menu. Signature drinks are an upgrade.",
-      },
-      {
-        id: "seasonal",
-        q: "Do you have seasonal drinks?",
-        a: "We do. Strawberry matcha is on our seasonal menu.",
       },
     ],
   },

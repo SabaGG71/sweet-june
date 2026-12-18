@@ -17,6 +17,10 @@ const CLEAR = 560
 const MIDDLE = 470
 /** the part's name, in script: its size, and how wide it may run */
 const NAME = { size: 54, width: 470 }
+/** the most a part may stand, from its name to its last drink: six syrups at
+    62px, as the sheet was first set. A longer list is set smaller, so a month
+    with more syrups still fits between Menu and the milk line */
+const TALL = 490
 
 type Line = { size: number; face: "font-display" | "font-script" | "font-sans font-medium"; letters: SignLetter[] }
 
@@ -28,11 +32,12 @@ const stays: Line[] = [
 
 const parts = menuParts.map((p) => {
   // as large as the longest name can stand clear of the wavy line, less when
-  // the list is long
+  // the list is long, and never taller than TALL
   const longest = Math.max(...p.drinks.map((d) => lineWidth("display", d.name)))
-  const size = Math.min(p.drinks.length > 4 ? 62 : 88, CLEAR / longest)
   const name = Math.min(NAME.size, NAME.width / lineWidth("script", p.name))
   const rise = name * 0.6
+  const fits = (TALL - rise - 42) / (0.7 + 1.18 * (p.drinks.length - 1))
+  const size = Math.min(p.drinks.length > 4 ? 62 : 88, CLEAR / longest, fits)
   const first = size * 0.7 + 42
   const step = size * 1.18
   const top = MIDDLE - (rise + first + step * (p.drinks.length - 1)) / 2 + rise

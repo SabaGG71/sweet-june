@@ -31,7 +31,7 @@ export function Hero() {
           </h1>
 
           <p className="mt-6 max-w-[31rem] text-[1.04rem] leading-[1.65] text-pretty text-ink-2 lg:mt-8 lg:text-[1.08rem] xl:max-w-[39rem]">
-            A handcrafted espresso bar for weddings, showers, corporate events and brand activations. We bring the
+            A handcrafted espresso bar for corporate events, brand activations, weddings and showers. We bring the
             coffee shop to you across Orange County, LA, San Diego, Riverside and the Inland Empire.
           </p>
 
@@ -49,14 +49,15 @@ export function Hero() {
             )}
           </div>
 
-          {/* one real review, verbatim and live on Google (checked 2026-12-08); only
-              on screens tall enough for it, always clear of the button */}
+          {/* one real review, verbatim and live on Google (checked 2026-12-08), from a
+              corporate event since Alexis and Zach chose to lead with those
+              (2026-12-17); only on screens tall enough for it, always clear of the button */}
           <div className="mt-auto hidden pt-9 lg:[@media(min-height:860px)]:block xl:[@media(min-height:781px)]:block">
             <blockquote className="max-w-[27rem] border-t border-line pt-6">
               <p className="font-display text-[1.6rem] leading-[1.2] text-espresso">
-                &ldquo;They were an absolute hit at my daughter&rsquo;s wedding.&rdquo;
+                &ldquo;We hired Sweet June Coffee for a corporate event and it went great!&rdquo;
               </p>
-              <footer className="mt-3 text-[0.86rem] text-ink-3">Dana, Google review</footer>
+              <footer className="mt-3 text-[0.86rem] text-ink-3">Alexa, Google review</footer>
             </blockquote>
           </div>
         </div>
